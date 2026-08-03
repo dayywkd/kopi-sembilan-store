@@ -18,5 +18,18 @@ if ($dbConnection === 'sqlite') {
     }
 }
 
+// Prepare required temporary storage directories for Laravel Blade compilation on Vercel
+$storageDirs = [
+    '/tmp/storage/framework/views',
+    '/tmp/storage/framework/cache',
+    '/tmp/storage/framework/sessions',
+    '/tmp/storage/logs',
+];
+foreach ($storageDirs as $dir) {
+    if (!file_exists($dir)) {
+        @mkdir($dir, 0755, true);
+    }
+}
+
 // Forward Vercel Serverless Function requests to Laravel entrypoint
 require __DIR__ . '/../public/index.php';
