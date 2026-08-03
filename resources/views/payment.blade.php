@@ -90,9 +90,9 @@
 
     @auth
         <div class="mb-6">
-            <a href="{{ route('customer.dashboard') }}" class="inline-flex items-center gap-1.5 text-[10px] font-bold text-neutral-400 hover:text-black transition-colors uppercase tracking-widest">
-                <span class="material-symbols-outlined text-[14px]">arrow_back</span>
-                Kembali ke Dashboard
+            <a href="{{ route('customer.dashboard') }}" class="group inline-flex items-center gap-2 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
+                <span class="material-symbols-outlined text-[14px] transition-transform duration-300 group-hover:-translate-x-1">arrow_back</span>
+                <span>Kembali ke Dashboard</span>
             </a>
         </div>
     @endauth
@@ -166,8 +166,9 @@
                                     <p class="label-tiny text-neutral-400 mb-1">No. Rekening</p>
                                     <div class="flex items-center gap-2">
                                         <p id="rek-bca" class="font-sans text-xl font-bold tracking-wider text-[#121212]">5550305307</p>
-                                        <button onclick="copyToClipboard('5550305307', 'btn-copy-rek-bca')" id="btn-copy-rek-bca" class="p-1.5 border border-[#E5E7EB] hover:border-[#121212] transition-colors group" title="Salin nomor rekening">
-                                            <span class="material-symbols-outlined text-[14px] text-neutral-400 group-hover:text-[#121212] transition-colors">content_copy</span>
+                                        <button onclick="copyToClipboard('5550305307', 'btn-copy-rek-bca')" id="btn-copy-rek-bca" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Salin nomor rekening">
+                                            <span class="material-symbols-outlined text-[14px] text-neutral-600 transition-colors duration-300 group-hover:text-white">content_copy</span>
+                                            <span>SALIN</span>
                                         </button>
                                     </div>
                                 </div>
@@ -201,8 +202,9 @@
                                     <p class="label-tiny text-neutral-400 mb-1">No. Rekening</p>
                                     <div class="flex items-center gap-2">
                                         <p id="rek-bri" class="font-sans text-xl font-bold tracking-wider text-[#121212]">010901031684534</p>
-                                        <button onclick="copyToClipboard('010901031684534', 'btn-copy-rek-bri')" id="btn-copy-rek-bri" class="p-1.5 border border-[#E5E7EB] hover:border-[#121212] transition-colors group" title="Salin nomor rekening">
-                                            <span class="material-symbols-outlined text-[14px] text-neutral-400 group-hover:text-[#121212] transition-colors">content_copy</span>
+                                        <button onclick="copyToClipboard('010901031684534', 'btn-copy-rek-bri')" id="btn-copy-rek-bri" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Salin nomor rekening">
+                                            <span class="material-symbols-outlined text-[14px] text-neutral-600 transition-colors duration-300 group-hover:text-white">content_copy</span>
+                                            <span>SALIN</span>
                                         </button>
                                     </div>
                                 </div>
@@ -228,9 +230,9 @@
                                         {!! $order->formatted_total_paid !!}
                                     </div>
                                 </div>
-                                <button onclick="copyToClipboard('{{ $order->total_paid }}', 'btn-copy-amount')" id="btn-copy-amount" class="px-4 py-3 border border-[#E5E7EB] hover:border-brand-accent hover:bg-brand-accent hover:text-[#FFFFFF] text-xs font-sans font-semibold uppercase tracking-widest transition-colors flex items-center gap-2 whitespace-nowrap text-[#121212]">
-                                    <span class="material-symbols-outlined text-[16px]">content_copy</span>
-                                    Salin Nominal
+                                <button onclick="copyToClipboard('{{ $order->total_paid }}', 'btn-copy-amount')" id="btn-copy-amount" class="group inline-flex items-center gap-2 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_25px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap">
+                                    <span class="material-symbols-outlined text-[16px] text-neutral-600 transition-colors duration-300 group-hover:text-white">content_copy</span>
+                                    <span>Salin Nominal</span>
                                 </button>
                             </div>
                         </div>
@@ -240,8 +242,9 @@
                             <p class="label-tiny text-neutral-400 mb-3">Berita / Keterangan Transfer</p>
                             <div class="flex items-center gap-3 bg-brand-cream border border-[#E5E7EB] px-5 py-4">
                                 <code class="font-mono text-sm text-[#121212] flex-grow">{{ $order->transaction_id }}</code>
-                                <button onclick="copyToClipboard('{{ $order->transaction_id }}', 'btn-copy-id')" id="btn-copy-id" class="p-1.5 border border-[#E5E7EB] hover:border-brand-accent transition-colors group flex-shrink-0">
-                                    <span class="material-symbols-outlined text-[16px] text-neutral-400 group-hover:text-brand-accent transition-colors">content_copy</span>
+                                <button onclick="copyToClipboard('{{ $order->transaction_id }}', 'btn-copy-id')" id="btn-copy-id" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer flex-shrink-0" title="Salin ID Pesanan">
+                                    <span class="material-symbols-outlined text-[14px] text-neutral-600 transition-colors duration-300 group-hover:text-white">content_copy</span>
+                                    <span>SALIN</span>
                                 </button>
                             </div>
                             <p class="font-sans text-[10px] text-neutral-400 mt-2 leading-relaxed">
@@ -305,11 +308,11 @@
                             Setelah melakukan transfer, silakan kirimkan bukti pembayaran Anda langsung ke WhatsApp kami untuk konfirmasi instan.
                         </p>
                         <a id="wa-confirm-btn" href="#" target="_blank" rel="noopener noreferrer"
-                           class="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold py-4 px-4 text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest hover:bg-[#128C7E] transition-colors duration-300 active:scale-[0.98]">
-                            <svg class="fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24">
+                           class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-emerald-500/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                            <svg class="fill-current text-[#25D366] transition-colors duration-300 group-hover:text-white group-hover:scale-110" style="width:20px;height:20px;" viewBox="0 0 24 24">
                                 <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.498 1.452 5.43 1.453 5.414 0 9.82-4.402 9.823-9.817.002-2.624-1.02-5.09-2.88-6.953-1.862-1.863-4.33-2.887-6.954-2.889-5.422 0-9.827 4.404-9.831 9.82-.001 1.943.506 3.841 1.47 5.509l-.965 3.526 3.61-.947zm11.231-6.793c-.302-.152-1.791-.883-2.073-.985-.282-.102-.489-.152-.696.152-.207.304-.799.985-.979 1.187-.18.203-.361.228-.663.077-1.127-.565-1.928-1.01-2.697-2.327-.2-.343.2-.319.574-1.066.06-.122.03-.228-.015-.319-.045-.091-.489-1.18-.671-1.616-.177-.428-.356-.369-.489-.376-.127-.007-.272-.008-.418-.008-.145 0-.382.054-.582.273-.2.22-.763.746-.763 1.82 0 1.073.782 2.107.891 2.254.11.147 1.54 2.349 3.729 3.291.52.224.926.358 1.242.459.522.167 1.002.143 1.379.087.42-.063 1.291-.527 1.472-1.034.18-.506.18-.94.127-1.034-.053-.09-.203-.152-.505-.304z"/>
                             </svg>
-                            Kirim Bukti Transfer via WhatsApp
+                            <span>Kirim Bukti via WhatsApp</span>
                         </a>
 
                         <div class="flex items-center my-4">
@@ -320,8 +323,9 @@
 
                         <form action="{{ route('order.payment.confirm', $order->uuid) }}" method="POST">
                             @csrf
-                            <button type="submit" class="w-full bg-[#121212] hover:bg-neutral-800 text-white font-bold py-4 px-4 text-xs sm:text-sm uppercase tracking-widest transition-colors duration-300 active:scale-[0.98]">
-                                Saya Sudah Bayar
+                            <button type="submit" class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                                <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">check_circle</span>
+                                <span>Saya Sudah Bayar</span>
                             </button>
                         </form>
 
@@ -397,11 +401,11 @@
                             Setelah melakukan scan, silakan kirimkan bukti pembayaran QRIS Anda langsung ke WhatsApp kami untuk konfirmasi instan.
                         </p>
                         <a id="wa-confirm-btn" href="#" target="_blank" rel="noopener noreferrer"
-                           class="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold py-4 px-4 text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest hover:bg-[#128C7E] transition-colors duration-300 active:scale-[0.98]">
-                            <svg class="fill-current" style="width:20px;height:20px;" viewBox="0 0 24 24">
+                           class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-emerald-500/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                            <svg class="fill-current text-[#25D366] transition-colors duration-300 group-hover:text-white group-hover:scale-110" style="width:20px;height:20px;" viewBox="0 0 24 24">
                                 <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.498 1.452 5.43 1.453 5.414 0 9.82-4.402 9.823-9.817.002-2.624-1.02-5.09-2.88-6.953-1.862-1.863-4.33-2.887-6.954-2.889-5.422 0-9.827 4.404-9.831 9.82-.001 1.943.506 3.841 1.47 5.509l-.965 3.526 3.61-.947zm11.231-6.793c-.302-.152-1.791-.883-2.073-.985-.282-.102-.489-.152-.696.152-.207.304-.799.985-.979 1.187-.18.203-.361.228-.663.077-1.127-.565-1.928-1.01-2.697-2.327-.2-.343.2-.319.574-1.066.06-.122.03-.228-.015-.319-.045-.091-.489-1.18-.671-1.616-.177-.428-.356-.369-.489-.376-.127-.007-.272-.008-.418-.008-.145 0-.382.054-.582.273-.2.22-.763.746-.763 1.82 0 1.073.782 2.107.891 2.254.11.147 1.54 2.349 3.729 3.291.52.224.926.358 1.242.459.522.167 1.002.143 1.379.087.42-.063 1.291-.527 1.472-1.034.18-.506.18-.94.127-1.034-.053-.09-.203-.152-.505-.304z"/>
                             </svg>
-                            Kirim Bukti QRIS via WhatsApp
+                            <span>Kirim Bukti QRIS via WhatsApp</span>
                         </a>
 
                         <div class="flex items-center my-4">
@@ -412,8 +416,9 @@
 
                         <form action="{{ route('order.payment.confirm', $order->uuid) }}" method="POST">
                             @csrf
-                            <button type="submit" class="w-full bg-[#121212] hover:bg-neutral-800 text-white font-bold py-4 px-4 text-xs sm:text-sm uppercase tracking-widest transition-colors duration-300 active:scale-[0.98]">
-                                Saya Sudah Bayar
+                            <button type="submit" class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                                <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">check_circle</span>
+                                <span>Saya Sudah Bayar</span>
                             </button>
                         </form>
 
@@ -422,6 +427,131 @@
                         </p>
                     </div>
                 </div>
+            @endif
+
+            @if (in_array($order->status, ['Awaiting Payment', 'Awaiting Verification']))
+                <section class="border border-[#E5E7EB] bg-white p-5 sm:p-7 space-y-5" aria-labelledby="payment-proof-title">
+                    <div class="border-b border-[#E5E7EB] pb-3">
+                        <h2 id="payment-proof-title" class="label-tiny text-neutral-500">
+                            {{ __trans('04 / Unggah Bukti Pembayaran', '04 / Upload Payment Proof') }}
+                        </h2>
+                    </div>
+
+                    @if (session('confirm_success'))
+                        <div class="border border-green-300 bg-green-50 p-4 text-xs font-sans text-green-800 flex items-start gap-3">
+                            <span class="material-symbols-outlined text-green-600 text-xl flex-shrink-0 mt-0.5">check_circle</span>
+                            <div>
+                                <p class="font-bold uppercase tracking-wider text-[11px] text-green-900">{{ __trans('Berhasil Diunggah & Terbaca!', 'Successfully Uploaded & Read!') }}</p>
+                                <p class="text-xs text-green-800 mt-1 leading-relaxed">{{ session('confirm_success') }}</p>
+                            </div>
+                        </div>
+                    @endif
+
+                    @if ($errors->has('payment_proof'))
+                        <div class="border border-red-200 bg-red-50 p-4 text-xs font-sans text-red-700 flex items-center gap-2" role="alert">
+                            <span class="material-symbols-outlined text-red-600 text-lg">error</span>
+                            <span>{{ $errors->first('payment_proof') }}</span>
+                        </div>
+                    @endif
+
+                    {{-- Visual Card for Uploaded Payment Proof --}}
+                    @if ($order->payment_proof_path)
+                        <div class="border border-green-200 bg-green-50/50 p-5 space-y-4">
+                            <div class="flex items-center justify-between border-b border-green-200/70 pb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-green-600 text-lg">verified</span>
+                                    <span class="font-bold text-xs uppercase tracking-wider text-green-900">
+                                        {{ __trans('Bukti Pembayaran Terbaca & Tersimpan', 'Payment Proof Uploaded & Verified') }}
+                                    </span>
+                                </div>
+                                <span class="text-[10px] text-green-700 font-mono">
+                                    {{ $order->payment_proof_uploaded_at ? \Carbon\Carbon::parse($order->payment_proof_uploaded_at)->timezone('Asia/Jakarta')->format('d M Y H:i') : '' }}
+                                </span>
+                            </div>
+
+                            @php
+                                $ext = strtolower(pathinfo($order->payment_proof_path, PATHINFO_EXTENSION));
+                                $isImg = in_array($ext, ['jpg', 'jpeg', 'png', 'webp']);
+                                $fileUrl = asset('storage/' . $order->payment_proof_path);
+                            @endphp
+
+                            <div class="flex flex-col sm:flex-row items-center gap-4">
+                                @if ($isImg)
+                                    <div class="w-24 h-24 sm:w-28 sm:h-28 bg-white border border-green-200 p-1 flex-shrink-0 overflow-hidden shadow-sm">
+                                        <img src="{{ $fileUrl }}" alt="Bukti Pembayaran {{ $order->transaction_id }}" class="w-full h-full object-cover">
+                                    </div>
+                                @else
+                                    <div class="w-20 h-20 bg-white border border-green-200 flex items-center justify-center text-red-600 flex-shrink-0 shadow-sm">
+                                        <span class="material-symbols-outlined text-4xl">picture_as_pdf</span>
+                                    </div>
+                                @endif
+
+                                <div class="space-y-2 text-center sm:text-left flex-grow min-w-0">
+                                    <p class="text-xs font-semibold text-neutral-800 truncate">
+                                        {{ basename($order->payment_proof_path) }}
+                                    </p>
+                                    <p class="text-[11px] text-neutral-600 leading-relaxed">
+                                        {{ __trans('Bukti transfer/QRIS Anda sudah tersimpan dan dapat dibaca oleh sistem.', 'Your transfer/QRIS proof is saved and readable by the system.') }}
+                                    </p>
+                                    <button type="button" onclick="openProofModal()" class="group inline-flex items-center gap-2.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_25px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer mt-1">
+                                        <span class="material-symbols-outlined text-[16px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">visibility</span>
+                                        <span>{{ __trans('Lihat Bukti Foto Penuh', 'View Full Photo') }}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- In-Page Lightbox Modal with Glowing Glassmorphism Back Button --}}
+                        <div id="proof-modal" class="fixed inset-0 top-0 left-0 right-0 bottom-0 w-screen h-screen min-h-screen z-[999999] bg-black/95 backdrop-blur-xl hidden flex flex-col items-center justify-between p-4 sm:p-8 border-none overflow-hidden" onclick="if(event.target === this) closeProofModal()">
+                            {{-- Top Bar with Glassmorphism Back Button --}}
+                            <div class="w-full flex justify-start items-center max-w-5xl mx-auto py-2">
+                                <button type="button" onclick="closeProofModal()" class="group inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/20 text-white px-6 py-3 rounded-full font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:bg-white hover:text-[#121212] hover:border-white hover:shadow-[0_0_30px_rgba(255,255,255,0.75)] hover:scale-105 active:scale-95 cursor-pointer">
+                                    <span class="material-symbols-outlined text-lg transition-transform duration-300 group-hover:-translate-x-1">arrow_back</span>
+                                    <span>{{ __trans('Kembali', 'Back') }}</span>
+                                </button>
+                            </div>
+
+                            {{-- Centered Image Container --}}
+                            <div class="my-auto max-h-[82vh] flex items-center justify-center overflow-auto p-2">
+                                @if ($isImg)
+                                    <img src="{{ $fileUrl }}" alt="Bukti Pembayaran {{ $order->transaction_id }}" class="max-h-[78vh] max-w-[92vw] object-contain border-4 border-white shadow-[0_0_50px_rgba(0,0,0,0.8)] bg-white rounded-sm">
+                                @else
+                                    <iframe src="{{ $fileUrl }}" class="w-[85vw] h-[78vh] border-0 bg-white shadow-2xl rounded-sm"></iframe>
+                                @endif
+                            </div>
+
+                            {{-- Bottom Hint --}}
+                            <div class="text-center text-white/50 text-[10px] uppercase tracking-widest pb-2">
+                                {{ __trans('Tekan tombol Kembali atau tombol ESC untuk menutup', 'Press Back button or ESC key to close') }}
+                            </div>
+                        </div>
+                    @endif
+
+                    <form action="{{ route('order.payment.proof', $order->uuid) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                        @csrf
+                        <label for="payment-proof" class="flex min-h-36 cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-neutral-300 bg-neutral-50 px-5 py-6 text-center transition-colors hover:border-[#121212] focus-within:border-[#121212]">
+                            <span class="material-symbols-outlined text-3xl text-neutral-400">upload_file</span>
+                            <span id="payment-proof-label" class="font-sans text-sm font-semibold text-[#121212]">
+                                {{ $order->payment_proof_path ? __trans('Pilih file baru untuk mengganti', 'Choose a new file to replace') : __trans('Pilih foto bukti transfer atau QRIS', 'Choose transfer or QRIS proof photo') }}
+                            </span>
+                            <span class="font-sans text-[10px] uppercase text-neutral-400">JPG, PNG, WEBP, PDF · MAX 4 MB</span>
+
+                            {{-- Live Client-side Image Thumbnail Preview Container --}}
+                            <div id="live-preview-container" class="hidden mt-2 flex flex-col items-center gap-2">
+                                <img id="live-image-preview" src="#" alt="Preview Foto" class="max-h-32 object-contain border border-neutral-200 p-1 bg-white">
+                                <span id="live-file-info" class="text-xs font-bold text-green-700 bg-green-50 px-3 py-1 border border-green-200"></span>
+                            </div>
+
+                            <input id="payment-proof" name="payment_proof" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" required class="sr-only"
+                                   onchange="handleFileSelect(this)">
+                        </label>
+
+                        <button type="submit" id="upload-proof-btn" class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                            <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">cloud_upload</span>
+                            <span>{{ $order->payment_proof_path ? __trans('Unggah Ulang Bukti', 'Replace Payment Proof') : __trans('Kirim Bukti Pembayaran', 'Submit Payment Proof') }}</span>
+                        </button>
+                    </form>
+                </section>
             @endif
         </div>
 
@@ -508,14 +638,14 @@
 
                 {{-- CTA to Tracking Page --}}
                 <a href="{{ route('order.tracking', $order->uuid) }}"
-                   class="w-full flex items-center justify-center gap-2 border border-[#121212] py-4 text-[#121212] hover:bg-brand-accent hover:border-brand-accent hover:text-[#FFFFFF] transition-all label-tiny text-[10px] font-bold">
-                    <span class="material-symbols-outlined text-[16px]">track_changes</span>
-                    Lihat Status Pesanan
+                   class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">track_changes</span>
+                    <span>Lihat Status Pesanan</span>
                 </a>
                 <a href="{{ route('order.invoice.download', $order->uuid) }}"
-                   class="w-full flex items-center justify-center gap-2 border border-[#E5E7EB] bg-white py-4 text-[#121212] hover:bg-brand-cream transition-all label-tiny text-[10px] font-bold">
-                    <span class="material-symbols-outlined text-[16px]">receipt</span>
-                    Unduh Foto Struk
+                   class="group flex w-full items-center justify-center gap-2.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_25px_rgba(18,18,18,0.35)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">receipt</span>
+                    <span>{{ __trans('Unduh Invoice PDF', 'Download PDF Invoice') }}</span>
                 </a>
             </div>
         </div>
@@ -586,6 +716,66 @@
             document.body.removeChild(el);
         });
     }
+
+    // Live Client-side Image Reader & File Preview Handler
+    function handleFileSelect(input) {
+        const file = input.files[0];
+        const label = document.getElementById('payment-proof-label');
+        const container = document.getElementById('live-preview-container');
+        const imgPreview = document.getElementById('live-image-preview');
+        const fileInfo = document.getElementById('live-file-info');
+
+        if (!file) {
+            if (container) container.classList.add('hidden');
+            return;
+        }
+
+        if (label) label.textContent = file.name;
+
+        const sizeInMB = (file.size / (1024 * 1024)).toFixed(2);
+        if (fileInfo) fileInfo.textContent = `✓ Berkas Terbaca: ${file.name} (${sizeInMB} MB)`;
+
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                if (imgPreview) {
+                    imgPreview.src = e.target.result;
+                    imgPreview.classList.remove('hidden');
+                }
+                if (container) container.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        } else {
+            if (imgPreview) imgPreview.classList.add('hidden');
+            if (container) container.classList.remove('hidden');
+        }
+    }
+
+    // Modal Lightbox for Payment Proof Photo with Back Button
+    function openProofModal() {
+        const modal = document.getElementById('proof-modal');
+        if (modal) {
+            if (modal.parentElement !== document.body) {
+                document.body.appendChild(modal);
+            }
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeProofModal() {
+        const modal = document.getElementById('proof-modal');
+        if (modal) {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeProofModal();
+        }
+    });
 
     // Initialize on DOMContentLoaded
     document.addEventListener('DOMContentLoaded', () => {

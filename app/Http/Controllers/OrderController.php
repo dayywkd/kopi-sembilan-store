@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
 {
@@ -362,17 +364,39 @@ class OrderController extends Controller
     {
         $order = Order::where('uuid', $uuid)->firstOrFail();
 
+        if (!in_array($order->status, ['Awaiting Payment', 'Awaiting Verification'], true)) {
+            throw ValidationException::withMessages([
+                'payment_proof' => __trans(
+                    'Bukti pembayaran tidak dapat diubah karena pesanan sudah diproses.',
+                    'The payment proof cannot be changed because the order has been processed.'
+                ),
+            ]);
+        }
+
         $request->validate([
             'payment_proof' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf,webp', 'max:4096'],
         ]);
 
+        $previousPath = $order->payment_proof_path;
         $path = $request->file('payment_proof')->store('payment-proofs', 'public');
+
         $order->update([
             'payment_proof_path' => $path,
             'payment_proof_uploaded_at' => now(),
+            'status' => 'Awaiting Verification',
         ]);
 
-        return back()->with('success', 'Bukti pembayaran berhasil diunggah. Tim kami akan memverifikasi secara manual.');
+        if ($previousPath && $previousPath !== $path) {
+            Storage::disk('public')->delete($previousPath);
+        }
+
+        return redirect()->back()->with(
+            'confirm_success',
+            __trans(
+                'Bukti pembayaran berhasil diunggah dan terbaca oleh sistem. Menunggu verifikasi tim kami.',
+                'Your payment proof was successfully uploaded and read by the system. Awaiting verification.'
+            )
+        )->with('payment_proof_success', true);
     }
 
     public function confirmPayment($uuid)
@@ -393,7 +417,23 @@ class OrderController extends Controller
     public function downloadInvoice($uuid)
     {
         $order = Order::with('items')->where('uuid', $uuid)->firstOrFail();
-        return view('order.receipt', compact('order'));
+
+        $logoPath = public_path('images/logo_toko_kopi_9.png');
+        $logoBase64 = file_exists($logoPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath)) : '';
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.invoice', compact('order', 'logoBase64'));
+        $pdf->setPaper('a4', 'portrait');
+
+        $filename = 'invoice-' . strtolower($order->transaction_id) . '.pdf';
+
+        return response()->streamDownload(function () use ($pdf) {
+            echo $pdf->output();
+        }, $filename, [
+            'Content-Type' => 'application/pdf',
+            'Cache-Control' => 'no-cache, no-store, must-revalidate, max-age=0',
+            'Pragma' => 'no-cache',
+            'Expires' => '0',
+        ]);
     }
 
     public function showTrackingForm()

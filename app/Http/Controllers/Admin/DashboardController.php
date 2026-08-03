@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Review;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class DashboardController extends Controller
 {
@@ -19,5 +20,15 @@ class DashboardController extends Controller
     {
         $order = Order::with('items')->where('transaction_id', $transaction_id)->firstOrFail();
         return view('admin.print_receipt', compact('order'));
+    }
+
+    public function paymentProof(Order $order)
+    {
+        abort_unless($order->payment_proof_path, 404);
+
+        $disk = Storage::disk('public');
+        abort_unless($disk->exists($order->payment_proof_path), 404);
+
+        return $disk->response($order->payment_proof_path);
     }
 }

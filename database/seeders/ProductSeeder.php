@@ -30,10 +30,14 @@ class ProductSeeder extends Seeder
                     'sizes' => [
                         ['size' => '100gr', 'price' => 78000]
                     ],
-                    'image_path' => 'images/products/solaris_bright.jpg',
+                    'image_path' => '/images/products/padma_card.png',
                     'roast_level' => 'Light',
-                    'altitude' => '1500 - 1700m',
-                    'sensory_notes' => 'Jasmine, Peach, Orange Peel',
+                    'altitude' => '1400 - 1700 MSAL',
+                    'region' => 'Patan Musara, Aceh, Indonesia',
+                    'process' => 'Natural',
+                    'varietal' => 'Ateng, Bourbon, P88',
+                    'sensory_notes' => 'Vibrant Raspberry, Ripe Mango, Cherry, Crisp Apple, Smooth Brown Sugar',
+                    'description' => 'This Padma Arabika presents a bright and expressive filter profile, opening with vibrant raspberry notes that bring lively sweetness and a juicy character to the cup.',
                     'status' => 'AVAILABLE'
                 ]
             );
@@ -47,10 +51,13 @@ class ProductSeeder extends Seeder
                     'sizes' => [
                         ['size' => '100gr', 'price' => 78000]
                     ],
-                    'image_path' => 'images/products/geisha_obsidian.jpg',
+                    'image_path' => '/images/products/maresa_card.png',
                     'roast_level' => 'Medium-Light',
-                    'altitude' => '1450m',
-                    'sensory_notes' => 'Brown Sugar, Honey, Red Apple',
+                    'altitude' => '600 MSAL',
+                    'region' => 'Wonosalam, East Java, Indonesia',
+                    'process' => 'Mossto natural',
+                    'varietal' => 'Dewevrel, Excelsa',
+                    'sensory_notes' => 'Distinctive Sarsaparilla, Strawberry Juice, Mango Candy, Bright Grape, Stevia',
                     'status' => 'AVAILABLE'
                 ]
             );
@@ -64,10 +71,13 @@ class ProductSeeder extends Seeder
                     'sizes' => [
                         ['size' => '100gr', 'price' => 70000]
                     ],
-                    'image_path' => 'images/products/solaris_bright.jpg',
+                    'image_path' => '/images/products/nayara_card.png',
                     'roast_level' => 'Light',
-                    'altitude' => '1600m',
-                    'sensory_notes' => 'Floral, Lime, Sweet Melon',
+                    'altitude' => '1800 MSAL',
+                    'region' => 'Argopuro, East Java, Indonesia',
+                    'process' => 'Hermetically sealed natural',
+                    'varietal' => 'Red cattura & Lini S-795',
+                    'sensory_notes' => 'Vibrant Pineapple, Passion Fruit, Black Plum, Orange, Maple Syrup',
                     'status' => 'AVAILABLE'
                 ]
             );
@@ -171,10 +181,13 @@ class ProductSeeder extends Seeder
                         ['size' => '500gr', 'price' => 80000],
                         ['size' => '1kg', 'price' => 148000]
                     ],
-                    'image_path' => 'images/products/nebula_eclipse.jpg',
+                    'image_path' => '/images/products/damara_card.png',
                     'roast_level' => 'Medium',
-                    'altitude' => '1300m',
-                    'sensory_notes' => 'Brown Sugar, Milk Chocolate, Balanced',
+                    'altitude' => '450 MSAL',
+                    'region' => 'Dampit, East Java, Indonesia',
+                    'process' => 'Natural',
+                    'varietal' => 'Mix',
+                    'sensory_notes' => 'Rich Dark Chocolate, Brown Sugar, Roasted Nut',
                     'status' => 'AVAILABLE'
                 ]
             );

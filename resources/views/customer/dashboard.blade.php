@@ -188,24 +188,27 @@
                             </div>
                             
                             <!-- Action Link -->
-                            <div class="col-span-2 text-right">
+                            <div class="col-span-2 text-right flex items-center justify-end gap-2">
                                 @if ($order->status === 'Awaiting Payment')
                                     @if ($order->uuid)
-                                        <a href="{{ route('order.payment', $order->uuid) }}" class="label-tiny text-[10px] text-black underline underline-offset-4 hover:text-neutral-600 transition-colors font-bold">
-                                            BAYAR
+                                        <a href="{{ route('order.payment', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
+                                            <span>BAYAR</span>
                                         </a>
                                     @else
-                                        <span class="label-tiny text-[10px] text-neutral-400 cursor-not-allowed font-bold">
+                                        <span class="inline-flex items-center gap-1.5 bg-neutral-100 text-neutral-400 px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest cursor-not-allowed">
                                             BAYAR
                                         </span>
                                     @endif
                                 @else
                                     @if ($order->uuid)
-                                        <a href="{{ route('order.tracking', $order->uuid) }}" class="label-tiny text-[10px] text-[#121212] underline underline-offset-4 hover:opacity-75 transition-opacity font-semibold">
-                                            LACAK
+                                        <a href="{{ route('order.tracking', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
+                                            <span>LACAK</span>
+                                        </a>
+                                        <a href="{{ route('order.invoice.download', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-neutral-600 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Unduh Invoice PDF">
+                                            <span>PDF</span>
                                         </a>
                                     @else
-                                        <span class="label-tiny text-[10px] text-neutral-400 cursor-not-allowed font-semibold">
+                                        <span class="inline-flex items-center gap-1.5 bg-neutral-100 text-neutral-400 px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest cursor-not-allowed">
                                             LACAK
                                         </span>
                                     @endif
@@ -233,10 +236,10 @@
                                 </div>
                             </div>
                             
-                            <div class="pt-2 border-t border-neutral-100 flex justify-end">
+                            <div class="pt-2 border-t border-neutral-100 flex justify-end gap-2">
                                 @if ($order->status === 'Awaiting Payment')
                                     @if ($order->uuid)
-                                        <a href="{{ route('order.payment', $order->uuid) }}" class="inline-block bg-black text-white text-center px-4 py-1.5 rounded-full font-bold text-[9px] uppercase tracking-wider hover:bg-neutral-800 transition-colors">
+                                        <a href="{{ route('order.payment', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
                                             Bayar Sekarang
                                         </a>
                                     @else
@@ -246,7 +249,7 @@
                                     @endif
                                 @else
                                     @if ($order->uuid)
-                                        <a href="{{ route('order.tracking', $order->uuid) }}" class="inline-block border border-[#121212] text-[#121212] text-center px-4 py-1.5 rounded-full font-semibold text-[9px] uppercase tracking-wider hover:bg-[#121212] hover:text-white transition-colors">
+                                        <a href="{{ route('order.tracking', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
                                             Lacak Pesanan
                                         </a>
                                     @else

@@ -35,8 +35,8 @@ Route::post('/order/tracking', [OrderController::class, 'findOrder'])->name('ord
 Route::get('/order/payment/{uuid}', [OrderController::class, 'payment'])->name('order.payment');
 Route::get('/order/tracking/{uuid}', [OrderController::class, 'tracking'])->name('order.tracking');
 Route::post('/order/confirm-delivery/{uuid}', [OrderController::class, 'confirmDelivery'])->name('order.confirm_delivery');
-Route::post('/order/payment/{uuid}/proof', [OrderController::class, 'uploadPaymentProof'])->name('order.payment.proof');
-Route::post('/order/payment/{uuid}/confirm', [OrderController::class, 'confirmPayment'])->name('order.payment.confirm');
+Route::post('/order/payment/{uuid}/proof', [OrderController::class, 'uploadPaymentProof'])->name('order.payment.proof')->middleware('throttle:5,1');
+Route::post('/order/payment/{uuid}/confirm', [OrderController::class, 'confirmPayment'])->name('order.payment.confirm')->middleware('throttle:5,1');
 Route::get('/order/invoice/{uuid}/download', [OrderController::class, 'downloadInvoice'])->name('order.invoice.download');
 
 // Halaman Kemitraan Wholesale B2B
@@ -53,14 +53,14 @@ Route::post('/api/validate-coupon', [OrderController::class, 'validateCoupon']);
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register']);
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Lupa Kata Sandi
 Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
-Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
+Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email')->middleware('throttle:5,1');
 Route::get('/reset-password/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
-Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update')->middleware('throttle:5,1');
 
 // Halaman Pelanggan (Protected)
 Route::middleware(['auth'])->prefix('customer')->name('customer.')->group(function () {
@@ -74,12 +74,18 @@ Route::middleware(['auth'])->prefix('customer')->name('customer.')->group(functi
 // Panel Admin (Protected - Filament Handles dashboard and CRUDs)
 Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/order/{transaction_id}/print', [AdminDashboardController::class, 'printReceipt'])->name('order.print');
+    Route::get('/orders/{order}/payment-proof', [AdminDashboardController::class, 'paymentProof'])->name('order.payment-proof');
 });
 
 // Halaman Legal
 Route::view('/privacy-policy', 'legal.privacy_policy')->name('legal.privacy');
 Route::view('/terms-and-conditions', 'legal.terms_of_service')->name('legal.terms');
 Route::view('/refund-policy', 'legal.refund_policy')->name('legal.refund');
+
+// Pratinjau Halaman Maintenance
+Route::get('/maintenance', function () {
+    return response()->view('errors.503', [], 503);
+})->name('maintenance');
 
 // Route Pengujian Halaman Error (Temporer)
 Route::get('/test-error/{code}', function ($code) {

@@ -2,7 +2,7 @@
      id="main-nav" 
      @if(Route::is('about')) data-theme-default="dark" @endif>
     <!-- Kontainer Navbar Menggunakan Flexbox Responsif untuk Alignment yang Sempurna -->
-    <div class="flex lg:grid lg:grid-cols-3 justify-between items-center w-full max-w-[1440px] mx-auto px-6 md:px-16 h-full" id="main-nav-container">
+    <div class="flex lg:grid lg:grid-cols-3 justify-between items-center w-full px-6 md:px-8 lg:px-10 h-full" id="main-nav-container">
         
         <!-- Kolom 1 (Kiri): Logo Brand Toko Kopi 9 -->
         <div class="flex items-center justify-start">

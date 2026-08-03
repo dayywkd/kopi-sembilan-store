@@ -101,8 +101,9 @@
                     <span id="cart-total">Rp. 0</span>
                 </div>
                 
-                <a id="checkout-btn" class="block w-full bg-[#121212] text-white font-bold text-center py-5 uppercase tracking-widest hover:bg-brand-accent hover:border-brand-accent hover:text-white border border-[#121212] transition-all duration-350 active:scale-[0.98] label-tiny" href="{{ route('checkout') }}">
-                    {{ __trans('Lanjutkan ke Pembayaran', 'Proceed to Checkout') }}
+                <a id="checkout-btn" class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer" href="{{ route('checkout') }}">
+                    <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">shopping_bag</span>
+                    <span>{{ __trans('Lanjutkan ke Pembayaran', 'Proceed to Checkout') }}</span>
                 </a>
                 
                 <div class="mt-stack-md flex items-center justify-center space-x-2 text-neutral-400">
@@ -163,7 +164,7 @@
             container.innerHTML = `
                 <div class="py-16 text-center">
                     <p class="font-sans text-neutral-500 mb-8 text-lg">${emptyBagText}</p>
-                    <a href="{{ route('shop') }}" class="inline-block bg-[#121212] text-white px-8 py-4 font-bold label-tiny border border-[#121212] hover:bg-brand-accent hover:border-brand-accent transition-all">${exploreText}</a>
+                    <a href="{{ route('shop') }}" class="group inline-flex items-center justify-center gap-2 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_25px_rgba(18,18,18,0.45)] hover:scale-105 active:scale-95 cursor-pointer">${exploreText}</a>
                 </div>
             `;
             if (checkoutBtn) {

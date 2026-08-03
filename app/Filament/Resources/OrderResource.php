@@ -137,6 +137,10 @@ class OrderResource extends Resource
                     ->label('Tanggal Order')
                     ->dateTime()
                     ->sortable(),
+                Tables\Columns\IconColumn::make('payment_proof_path')
+                    ->label('Bukti Bayar')
+                    ->boolean()
+                    ->getStateUsing(fn (Order $record): bool => filled($record->payment_proof_path)),
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make('status')
@@ -184,6 +188,13 @@ class OrderResource extends Resource
                     ->icon('heroicon-o-printer')
                     ->color('info')
                     ->url(fn (Order $record): string => route('admin.order.print', $record->transaction_id))
+                    ->openUrlInNewTab(),
+                Tables\Actions\Action::make('viewPaymentProof')
+                    ->label('Lihat Bukti')
+                    ->icon('heroicon-o-document-magnifying-glass')
+                    ->color('warning')
+                    ->visible(fn (Order $record): bool => filled($record->payment_proof_path))
+                    ->url(fn (Order $record): string => route('admin.order.payment-proof', $record))
                     ->openUrlInNewTab(),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),

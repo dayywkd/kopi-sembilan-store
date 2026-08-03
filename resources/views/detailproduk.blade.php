@@ -33,7 +33,7 @@
         background-image: none !important;
     }
     .size-pill {
-        border-radius: 0px !important;
+        border-radius: 9999px !important;
     }
     .gallery-thumb {
         border-radius: 0px !important;
@@ -56,11 +56,19 @@
             <!-- Main Image Container -->
             <div class="w-full h-[350px] lg:h-[450px] flex items-center justify-center relative">
                 @if($product->image_path)
-                    <img id="main-product-image" alt="{{ $product->name }}" class="max-w-[80%] max-h-[80%] object-contain transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]" src="{{ $product->image_url }}"/>
+                    <img id="main-product-image" alt="{{ $product->name }}" class="max-w-[90%] max-h-[90%] object-contain transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]" src="{{ $product->image_url }}"/>
                 @else
                     <div class="w-full h-full flex items-center justify-center text-neutral-300 text-xs tracking-widest font-mono">NO IMAGE</div>
                 @endif
 
+                @php
+                    $galleryImages = array_values(array_filter(array_merge(
+                        [$product->image_path ? $product->image_url : null],
+                        $product->images->map(fn ($image) => $image->image_url)->all()
+                    )));
+                @endphp
+
+                @if(count($galleryImages) > 1)
                 <!-- Navigation Arrows -->
                 <div class="absolute inset-0 flex items-center justify-between px-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                     <button type="button" onclick="prevImage()" class="bg-[#FFFFFF]/80 backdrop-blur-md border border-[#E5E7EB] p-2 hover:bg-[#121212] hover:text-[#FFFFFF] transition-colors text-[#121212] pointer-events-auto cursor-pointer">
@@ -70,16 +78,11 @@
                         <span class="material-symbols-outlined text-sm leading-none flex">chevron_right</span>
                     </button>
                 </div>
+                @endif
             </div>
 
             <!-- Thumbnail strip -->
-            @php
-                $galleryImages = array_values(array_filter(array_merge(
-                    [$product->image_path ? $product->image_url : null],
-                    $product->images->map(fn ($image) => $image->image_url)->all()
-                )));
-            @endphp
-            
+            @if(count($galleryImages) > 1)
             <div class="flex flex-row gap-3 w-full justify-center mt-4 flex-wrap">
                 @foreach($galleryImages as $index => $imgUrl)
                     <button type="button" 
@@ -89,6 +92,7 @@
                     </button>
                 @endforeach
             </div>
+            @endif
         </div>
 
         <!-- Right Side: Product Details (40% Desktop Width) -->
@@ -137,10 +141,10 @@
                         </select>
                         
                         <!-- Horizontal Pill Selectors -->
-                        <div class="flex flex-wrap gap-2.5" id="size-pill-container">
+                        <div class="flex flex-wrap gap-3" id="size-pill-container">
                             @foreach ($availableSizes as $index => $sizeOpt)
                                 <button type="button" 
-                                        class="size-pill px-6 py-3 border text-[11px] font-sans font-bold uppercase tracking-widest transition-all duration-150 {{ $index === 0 ? 'bg-[#121212] text-white border-[#121212]' : 'bg-white text-[#121212] border-neutral-200 hover:border-[#121212]' }}"
+                                        class="size-pill px-6 py-3.5 rounded-full border text-xs font-sans font-bold uppercase tracking-widest shadow-sm transition-all duration-300 cursor-pointer {{ $index === 0 ? 'bg-[#121212] text-white border-[#121212] shadow-[0_0_20px_rgba(18,18,18,0.35)] scale-105' : 'bg-white/80 backdrop-blur-md text-[#121212] border-neutral-300/80 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105' }}"
                                         data-value="{{ $sizeOpt['size'] }}" 
                                         data-price="{{ $sizeOpt['price'] }}">
                                     {{ \App\Models\Product::formatSize($sizeOpt['size']) }}
@@ -155,8 +159,9 @@
                             {{ __trans('HABIS', 'SOLD OUT') }}
                         </button>
                     @else
-                        <button id="add-to-bag-btn" class="w-full bg-brand-dark text-white font-bold py-5 uppercase tracking-[0.25em] border border-brand-dark transition-all duration-300 hover:bg-[#222222] hover:border-[#222222] active:scale-[0.98] text-xs">
-                            {{ __trans('Tambah ke Keranjang', 'Add to Bag') }}
+                        <button id="add-to-bag-btn" class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                            <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">add_shopping_cart</span>
+                            <span>{{ __trans('Tambah ke Keranjang', 'Add to Bag') }}</span>
                         </button>
                     @endif
                 </div>
@@ -175,6 +180,12 @@
                                     <span class="opacity-60">{{ __trans('Kategori', 'Category') }}</span>
                                     <span class="font-bold text-[#121212]">{{ $product->category->name }}</span>
                                 </div>
+                                @if($product->bean_type)
+                                <div class="flex justify-between py-1 border-b border-[#F3F4F6]">
+                                    <span class="opacity-60">{{ __trans('Varietas Biji', 'Bean Variety') }}</span>
+                                    <span class="font-bold text-[#121212]">{{ $product->bean_type }}</span>
+                                </div>
+                                @endif
                                 <div class="flex justify-between py-1 border-b border-[#F3F4F6]">
                                     <span class="opacity-60">{{ __trans('Tingkat Roasting', 'Roast Level') }}</span>
                                     <span class="font-bold text-[#121212]">{{ $product->roast_level }}</span>
@@ -183,10 +194,34 @@
                                     <span class="opacity-60">{{ __trans('Ketinggian', 'Altitude') }}</span>
                                     <span class="font-bold text-[#121212]">{{ $product->altitude }}</span>
                                 </div>
+                                @if($product->region)
+                                <div class="flex justify-between py-1 border-b border-[#F3F4F6]">
+                                    <span class="opacity-60">{{ __trans('Wilayah / Region', 'Region') }}</span>
+                                    <span class="font-bold text-[#121212]">{{ $product->region }}</span>
+                                </div>
+                                @endif
+                                @if($product->process)
+                                <div class="flex justify-between py-1 border-b border-[#F3F4F6]">
+                                    <span class="opacity-60">{{ __trans('Proses', 'Process') }}</span>
+                                    <span class="font-bold text-[#121212]">{{ $product->process }}</span>
+                                </div>
+                                @endif
+                                @if($product->varietal)
+                                <div class="flex justify-between py-1 border-b border-[#F3F4F6]">
+                                    <span class="opacity-60">{{ __trans('Varietal', 'Varietal') }}</span>
+                                    <span class="font-bold text-[#121212]">{{ $product->varietal }}</span>
+                                </div>
+                                @endif
                                 <div class="flex flex-col gap-2 pt-2">
                                     <span class="opacity-60">{{ __trans('Catatan Rasa', 'Sensory Notes') }}</span>
                                     <span class="font-bold text-sm text-[#121212] normal-case tracking-normal italic">"{{ $product->sensory_notes }}"</span>
                                 </div>
+                                @if($product->description)
+                                <div class="flex flex-col gap-2 pt-2 border-t border-[#F3F4F6]">
+                                    <span class="opacity-60">{{ __trans('Deskripsi Rasa', 'Tasting Note Profile') }}</span>
+                                    <p class="font-normal text-xs text-neutral-600 normal-case tracking-normal leading-relaxed">{{ $product->description }}</p>
+                                </div>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -391,13 +426,13 @@
             pill.addEventListener('click', () => {
                 // Remove active classes
                 sizePills.forEach(p => {
-                    p.classList.remove('bg-[#121212]', 'text-white', 'border-[#121212]');
-                    p.classList.add('bg-white', 'text-[#121212]', 'border-neutral-200');
+                    p.classList.remove('bg-[#121212]', 'text-white', 'border-[#121212]', 'shadow-[0_0_20px_rgba(18,18,18,0.35)]', 'scale-105');
+                    p.classList.add('bg-white/80', 'backdrop-blur-md', 'text-[#121212]', 'border-neutral-300/80', 'hover:bg-[#121212]', 'hover:text-white', 'hover:border-[#121212]', 'hover:shadow-[0_0_20px_rgba(18,18,18,0.35)]', 'hover:scale-105');
                 });
                 
                 // Add active classes to clicked
-                pill.classList.add('bg-[#121212]', 'text-white', 'border-[#121212]');
-                pill.classList.remove('bg-white', 'text-[#121212]', 'border-neutral-200');
+                pill.classList.add('bg-[#121212]', 'text-white', 'border-[#121212]', 'shadow-[0_0_20px_rgba(18,18,18,0.35)]', 'scale-105');
+                pill.classList.remove('bg-white/80', 'backdrop-blur-md', 'text-[#121212]', 'border-neutral-300/80', 'hover:bg-[#121212]', 'hover:text-white', 'hover:border-[#121212]', 'hover:shadow-[0_0_20px_rgba(18,18,18,0.35)]', 'hover:scale-105');
 
                 const value = pill.getAttribute('data-value');
                 const price = parseInt(pill.getAttribute('data-price')) || {{ (int)$product->price }};

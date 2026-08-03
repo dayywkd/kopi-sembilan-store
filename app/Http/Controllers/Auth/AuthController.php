@@ -37,8 +37,27 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
+        $throttleKey = Str::lower($request->input('email')) . '|' . $request->ip();
+        $levelKey = 'login_lockout_level:' . $throttleKey;
+
+        // Cek jika sedang dalam masa lockout
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = \Illuminate\Support\Facades\RateLimiter::availableIn($throttleKey);
+            $msg = __trans(
+                'Terlalu banyak percobaan login. Silakan coba lagi dalam ' . $seconds . ' detik.',
+                'Too many login attempts. Please try again in ' . $seconds . ' seconds.'
+            );
+
+            return back()
+                ->withErrors(['email' => $msg])
+                ->with('lockout_seconds', $seconds)
+                ->withInput();
+        }
+
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+            \Illuminate\Support\Facades\RateLimiter::clear($throttleKey);
+            \Illuminate\Support\Facades\Cache::forget($levelKey);
 
             // Redirect kondisional sesuai role (Smart Redirect)
             if (Auth::user()->role === 'admin') {
@@ -50,8 +69,29 @@ class AuthController extends Controller
             return redirect()->intended(route('customer.dashboard'));
         }
 
+        // Login gagal: hit rate limiter dengan durasi lockout bertingkat (60s, 120s, 240s, dst)
+        $level = (int) \Illuminate\Support\Facades\Cache::get($levelKey, 1);
+        $decaySeconds = (int) min(60 * pow(2, max(0, $level - 1)), 3600);
+
+        \Illuminate\Support\Facades\RateLimiter::hit($throttleKey, $decaySeconds);
+
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            // Naikkan level lockout untuk kegagalan berikutnya
+            \Illuminate\Support\Facades\Cache::put($levelKey, $level + 1, now()->addHours(24));
+            $seconds = \Illuminate\Support\Facades\RateLimiter::availableIn($throttleKey);
+            $msg = __trans(
+                'Terlalu banyak percobaan login. Silakan coba lagi dalam ' . $seconds . ' detik.',
+                'Too many login attempts. Please try again in ' . $seconds . ' seconds.'
+            );
+
+            return back()
+                ->withErrors(['email' => $msg])
+                ->with('lockout_seconds', $seconds)
+                ->withInput();
+        }
+
         return back()->withErrors([
-            'email' => 'Email atau password yang dimasukkan salah.',
+            'email' => __trans('Email atau password yang dimasukkan salah.', 'The provided email or password is incorrect.'),
         ])->onlyInput('email');
     }
 

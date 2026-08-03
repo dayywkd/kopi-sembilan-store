@@ -225,8 +225,8 @@
             <form action="{{ route('order.confirm_delivery', $order->uuid) }}" method="POST" class="w-full md:w-auto flex-shrink-0">
                 @csrf
                 <button type="submit"
-                        class="w-full md:w-auto flex items-center justify-center gap-2 bg-brand-dark hover:bg-brand-accent text-white font-bold text-xs uppercase tracking-widest px-4 py-3.5 md:px-6 md:py-4 transition-colors duration-300 active:scale-[0.98] md:whitespace-nowrap cursor-pointer text-center">
-                    <span class="material-symbols-outlined text-[18px]">done_all</span>
+                        class="group inline-flex items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-6 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer text-center md:whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">done_all</span>
                     <span>{{ $isPickupOrder ? 'Konfirmasi Pesanan Telah Diambil' : 'Konfirmasi Pesanan Tiba' }}</span>
                 </button>
             </form>
@@ -659,18 +659,18 @@
             @if ($order->status === 'Awaiting Payment')
             <div class="border-t border-[#E5E7EB] pt-8">
                 <a href="{{ route('order.payment', $order->uuid) }}"
-                   class="inline-flex items-center gap-3 w-full justify-center bg-[#121212] text-[#FFFFFF] py-5 font-bold text-xs uppercase tracking-widest hover:bg-brand-accent hover:border-brand-accent hover:text-white border border-[#121212] transition-all duration-300 active:scale-[0.98]">
-                    <span class="material-symbols-outlined text-[20px]">payments</span>
-                    Selesaikan Pembayaran
+                   class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">payments</span>
+                    <span>Selesaikan Pembayaran</span>
                 </a>
             </div>
             @endif
 
             <div class="border-t border-[#E5E7EB] pt-8">
                 <a href="{{ route('order.invoice.download', $order->uuid) }}"
-                   class="inline-flex items-center gap-3 w-full justify-center border border-[#121212] text-[#121212] py-5 font-bold text-xs uppercase tracking-widest hover:bg-[#121212] hover:text-white transition-all duration-300 active:scale-[0.98]">
-                    <span class="material-symbols-outlined text-[20px]">receipt</span>
-                    Unduh Foto Struk
+                   class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">receipt</span>
+                    <span>{{ __trans('Unduh Invoice PDF', 'Download PDF Invoice') }}</span>
                 </a>
             </div>
         </div>
