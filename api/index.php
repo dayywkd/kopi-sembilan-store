@@ -5,8 +5,15 @@ $dbConnection = getenv('DB_CONNECTION') ?: ($_ENV['DB_CONNECTION'] ?? 'sqlite');
 $dbDatabase = getenv('DB_DATABASE') ?: ($_ENV['DB_DATABASE'] ?? '/tmp/database.sqlite');
 
 if ($dbConnection === 'sqlite') {
-    if (!file_exists($dbDatabase)) {
-        @mkdir(dirname($dbDatabase), 0755, true);
+    $dbDir = dirname($dbDatabase);
+    if (!file_exists($dbDir)) {
+        @mkdir($dbDir, 0755, true);
+    }
+
+    $bundledDb = __DIR__ . '/../database/database.sqlite';
+    if (file_exists($bundledDb) && filesize($bundledDb) > 0 && (!file_exists($dbDatabase) || filesize($dbDatabase) === 0)) {
+        @copy($bundledDb, $dbDatabase);
+    } else if (!file_exists($dbDatabase)) {
         @touch($dbDatabase);
     }
 }
