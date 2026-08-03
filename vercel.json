@@ -34,6 +34,7 @@
         }
     ],
     "env": {
+        "APP_KEY": "base64:uCQvO40vmdo6MdCvQi/WgEc+rhZVeaiOyz080qfePrc=",
         "APP_ENV": "production",
         "APP_DEBUG": "false",
         "APP_CONFIG_CACHE": "/tmp/config.php",
