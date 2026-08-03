@@ -1,12 +1,13 @@
 <?php
 
-// Prepare SQLite database in /tmp for Vercel Serverless Function
-if (env('DB_CONNECTION') === 'sqlite') {
-    $dbPath = env('DB_DATABASE', '/tmp/database.sqlite');
-    if (!file_exists($dbPath)) {
-        @touch($dbPath);
-        // Create directory structure if needed
-        @mkdir(dirname($dbPath), 0755, true);
+// Access environment variables using native PHP functions before Laravel boots
+$dbConnection = getenv('DB_CONNECTION') ?: ($_ENV['DB_CONNECTION'] ?? 'sqlite');
+$dbDatabase = getenv('DB_DATABASE') ?: ($_ENV['DB_DATABASE'] ?? '/tmp/database.sqlite');
+
+if ($dbConnection === 'sqlite') {
+    if (!file_exists($dbDatabase)) {
+        @mkdir(dirname($dbDatabase), 0755, true);
+        @touch($dbDatabase);
     }
 }
 
