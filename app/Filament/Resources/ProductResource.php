@@ -64,14 +64,9 @@ class ProductResource extends Resource
                         Forms\Components\FileUpload::make('image_path')
                             ->image()
                             ->directory('images/products')
-                            ->imageResizeMode('force')
-                            ->imageCropAspectRatio('1:1')
                             ->label('Product Image')
                             ->maxSize(10240)
-                            ->validationMessages([
-                                'max' => 'Ukuran file foto terlalu besar (maksimal 10MB).',
-                            ])
-                            ->required(),
+                            ->nullable(),
                         Forms\Components\Toggle::make('is_best_seller')
                             ->default(false),
                     ])->columnSpan(2),
@@ -84,14 +79,9 @@ class ProductResource extends Resource
                                 Forms\Components\FileUpload::make('image_path')
                                     ->image()
                                     ->directory('images/products/gallery')
-                                    ->imageResizeMode('force')
-                                    ->imageCropAspectRatio('1:1')
                                     ->label('Foto Sisi Lain')
                                     ->maxSize(10240)
-                                    ->validationMessages([
-                                        'max' => 'Ukuran file foto terlalu besar (maksimal 10MB).',
-                                    ])
-                                    ->required(),
+                                    ->nullable(),
                                 Forms\Components\TextInput::make('sort_order')
                                     ->numeric()
                                     ->default(0)
@@ -109,16 +99,15 @@ class ProductResource extends Resource
                             ->schema([
                                 Forms\Components\TextInput::make('size')
                                     ->required()
-                                    ->numeric()
-                                    ->suffix('gram')
-                                    ->helperText('Contoh: 250 untuk 250g, 1000 untuk 1kg'),
+                                    ->placeholder('e.g. 100gr, 500gr, 1kg')
+                                    ->helperText('Contoh: 100gr, 250gr, 500gr, 1kg'),
                                 Forms\Components\TextInput::make('price')
                                     ->numeric()
                                     ->prefix('Rp')
                                     ->required(),
                             ])
                             ->default([
-                                ['size' => 100, 'price' => 0]
+                                ['size' => '100gr', 'price' => 0]
                             ])
                             ->columns(2)
                             ->label('Packaging Varian Size & Price')
