@@ -161,13 +161,14 @@
         </div>
     </div>
     
-    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
+    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200"
+         style="background-image: url('{{ asset('images/hero_default.jpg') }}'); background-size: cover; background-position: center;">
         <video
             id="hero-img-target"
             autoplay loop muted playsinline
             preload="none"
+            poster="{{ asset('images/hero_default.jpg') }}"
             class="absolute inset-0 w-full h-full object-cover object-center opacity-95"
-            style="will-change: auto;"
         >
             <source src="{{ asset('videos/home_loop.mp4') }}" type="video/mp4">
         </video>
