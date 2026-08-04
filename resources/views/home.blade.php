@@ -82,15 +82,29 @@
         100% { transform: translateX(-50%); }
     }
 
-    /* Scroll Reveal & Line Masking Effects */
+    /* Scroll Reveal & Line Masking Effects (GPU & Non-GPU Balanced) */
     .reveal-item {
         opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        transform: translateY(20px);
+        transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal-item.is-visible {
         opacity: 1;
         transform: translateY(0);
+    }
+
+    /* Non-GPU Mode: Animasi halus 6px lift + 0.35s fade agar tidak kaku tapi tetap 0% CPU lag */
+    html.no-gpu .reveal-item {
+        transform: translateY(6px) !important;
+        transition: opacity 0.35s ease-out, transform 0.35s ease-out !important;
+        transition-delay: 0ms !important;
+    }
+    html.no-gpu .reveal-item.is-visible {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+    html.no-gpu .marquee-content {
+        animation-duration: 45s !important;
     }
     .delay-1 { transition-delay: 60ms; }
     .delay-2 { transition-delay: 120ms; }
