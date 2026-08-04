@@ -123,6 +123,17 @@
             overflow-x: hidden;
         }
 
+        /* Hardware Layer Isolation: Isolasi layer render agar tidak memicu Full Page Repaint */
+        #main-nav {
+            -webkit-transform: translate3d(0,0,0);
+            transform: translate3d(0,0,0);
+            contain: layout style;
+        }
+        #hero-img-target, video {
+            -webkit-transform: translate3d(0,0,0);
+            transform: translate3d(0,0,0);
+        }
+
         /* GPU Compositing */
         .reveal, .reveal-item, .img-zoom-parallax {
             -webkit-backface-visibility: hidden;
@@ -237,20 +248,26 @@
             }
         }
 
-        // Dynamic Navbar styling on scroll
+        // Throttled & State-Cached Dynamic Navbar styling on scroll (Zero unnecessary DOM mutations & zero repaints)
+        let isNavScrolled = null;
+        let navTicking = false;
+
         function updateNavbar() {
             const nav = document.getElementById('main-nav');
+            if (!nav) return;
+            
+            const scrolled = window.scrollY > 10;
+            if (scrolled === isNavScrolled) return; // Skip if state hasn't changed!
+            isNavScrolled = scrolled;
+
             const logo = document.getElementById('nav-logo');
             const menuCenter = document.getElementById('nav-menu-center');
             const menuRight = document.getElementById('nav-menu-right');
-            
-            if (!nav) return;
-            
             const isDarkDefault = nav.getAttribute('data-theme-default') === 'dark';
             
-            if (window.scrollY > 10) {
+            if (scrolled) {
                 nav.classList.remove('bg-transparent', 'border-transparent');
-                nav.classList.add('bg-[#FFFFFF]/95', 'backdrop-blur-md', 'border-[#F2F2F2]', 'shadow-[0_1px_3px_rgba(0,0,0,0.02)]');
+                nav.classList.add('bg-[#FFFFFF]', 'border-[#F2F2F2]', 'shadow-[0_1px_3px_rgba(0,0,0,0.02)]');
                 
                 if (isDarkDefault) {
                     if (menuCenter) {
@@ -266,7 +283,7 @@
                     }
                 }
             } else {
-                nav.classList.remove('bg-[#FFFFFF]/95', 'backdrop-blur-md', 'border-[#F2F2F2]', 'shadow-[0_1px_3px_rgba(0,0,0,0.02)]');
+                nav.classList.remove('bg-[#FFFFFF]', 'border-[#F2F2F2]', 'shadow-[0_1px_3px_rgba(0,0,0,0.02)]');
                 nav.classList.add('bg-transparent', 'border-transparent');
                 
                 if (isDarkDefault) {
@@ -285,7 +302,15 @@
             }
         }
         
-        window.addEventListener('scroll', updateNavbar);
+        window.addEventListener('scroll', () => {
+            if (!navTicking) {
+                requestAnimationFrame(() => {
+                    updateNavbar();
+                    navTicking = false;
+                });
+                navTicking = true;
+            }
+        }, { passive: true });
         document.addEventListener('DOMContentLoaded', updateNavbar);
 
         function formatSizeJS(size) {
@@ -505,9 +530,31 @@
 
         // ─── Smooth Scroll & GSAP ScrollTrigger Integration ───
         document.addEventListener('DOMContentLoaded', () => {
-            const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+            const ua = navigator.userAgent;
+            const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
 
-            if (typeof Lenis !== 'undefined' && !isSafari) {
+            // Cek ketersediaan WebGL (GPU Hardware Acceleration)
+            let hasGPU = true;
+            try {
+                const canvas = document.createElement('canvas');
+                const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+                if (!gl) {
+                    hasGPU = false;
+                } else {
+                    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+                    if (dbg) {
+                        const renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '';
+                        if (/swiftshader|llvmpipe|software|microsoft basic/i.test(renderer)) {
+                            hasGPU = false;
+                        }
+                    }
+                }
+            } catch(e) {
+                hasGPU = false;
+            }
+
+            // Jika GPU aktif dan bukan Safari -> Jalankan Lenis & GSAP
+            if (hasGPU && typeof Lenis !== 'undefined' && !isSafari) {
                 const lenis = new Lenis({
                     duration: 0.9,
                     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -528,10 +575,8 @@
                     lenis.on('scroll', ScrollTrigger.update);
                 }
             } else {
+                // Jika GPU mati -> Gunakan Native Browser Scroll (0% JS CPU Overhead)
                 document.documentElement.style.scrollBehavior = 'smooth';
-                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-                    gsap.registerPlugin(ScrollTrigger);
-                }
             }
 
             const checkoutSuccess = {{ session('checkout_success') ? 'true' : 'false' }};
