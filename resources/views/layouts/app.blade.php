@@ -98,7 +98,34 @@
                 }
             }
         };
-    </script>    <style>
+    </script>
+
+    <!-- Early WebGL GPU Detector (Runs BEFORE render to prevent CPU 60 FPS video paint loop) -->
+    <script>
+    (function() {
+        var hasGPU = true;
+        try {
+            var canvas = document.createElement('canvas');
+            var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            if (!gl) {
+                hasGPU = false;
+            } else {
+                var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+                if (dbg) {
+                    var renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '';
+                    if (/swiftshader|llvmpipe|software|microsoft basic/i.test(renderer)) {
+                        hasGPU = false;
+                    }
+                }
+            }
+        } catch(e) { hasGPU = false; }
+        if (!hasGPU) {
+            document.documentElement.classList.add('no-gpu');
+        }
+    })();
+    </script>
+
+    <style>
         /* Base Layout */
         html {
             scroll-behavior: smooth;
@@ -121,6 +148,14 @@
         .scroll-container {
             width: 100%;
             overflow-x: hidden;
+        }
+
+        /* Non-GPU Mode: Sembunyikan video decoding loop di CPU, tampilkan static image */
+        html.no-gpu video.hero-video-el {
+            display: none !important;
+        }
+        html.no-gpu img.hero-fallback-img {
+            display: block !important;
         }
 
         /* Hardware Layer Isolation: Isolasi layer render agar tidak memicu Full Page Repaint */
