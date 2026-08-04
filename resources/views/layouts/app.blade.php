@@ -98,44 +98,10 @@
                 }
             }
         };
-    </script>
-
-    <!-- Deteksi GPU / Hardware Acceleration — jalankan SEBELUM render -->
-    <script>
-    (function() {
-        var lite = false;
-
-        // 1. Cek prefers-reduced-motion (low-power mode / aksesibilitas)
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            lite = true;
-        }
-
-        // 2. WebGL check — jika GPU tidak tersedia atau pakai software renderer
-        try {
-            var canvas = document.createElement('canvas');
-            var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-            if (!gl) {
-                lite = true;
-            } else {
-                var dbg = gl.getExtension('WEBGL_debug_renderer_info');
-                if (dbg) {
-                    var renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '';
-                    if (/swiftshader|llvmpipe|software|microsoft basic/i.test(renderer)) {
-                        lite = true;
-                    }
-                }
-            }
-        } catch(e) { lite = true; }
-
-        if (lite) {
-            document.documentElement.classList.add('perf-lite');
-        }
-    })();
-    </script>
-
-    <style>
+    </script>    <style>
         /* Base Layout */
         html {
+            scroll-behavior: smooth;
             -webkit-text-size-adjust: 100%;
         }
         body {
@@ -157,7 +123,7 @@
             overflow-x: hidden;
         }
 
-        /* GPU Compositing hanya pada elemen yang benar-benar beranimasi */
+        /* GPU Compositing */
         .reveal, .reveal-item, .img-zoom-parallax {
             -webkit-backface-visibility: hidden;
             backface-visibility: hidden;
@@ -192,73 +158,6 @@
         .animate-cart-shake {
             animation: cart-shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
             transform-origin: bottom center;
-        }
-
-        /* ═══════════════════════════════════════════════════
-           PERF-LITE MODE — Aktif otomatis jika GPU mati
-           Prinsip: TIDAK ADA transform, TIDAK ADA animasi berat.
-           Hanya opacity fade tipis saja. Website tetap terlihat
-           bagus dan berfungsi 100% di CPU-only rendering.
-           ═══════════════════════════════════════════════════ */
-
-        /* 1. Matikan SEMUA transition & animasi secara global */
-        html.perf-lite *,
-        html.perf-lite *::before,
-        html.perf-lite *::after {
-            animation-duration: 0.001ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.001ms !important;
-            transition-delay: 0ms !important;
-            will-change: auto !important;
-            transform: none !important;
-            -webkit-transform: none !important;
-            backface-visibility: unset !important;
-            -webkit-backface-visibility: unset !important;
-        }
-
-        /* 2. Semua reveal item — langsung terlihat tanpa delay */
-        html.perf-lite .reveal,
-        html.perf-lite .reveal-item,
-        html.perf-lite .img-zoom-parallax img {
-            opacity: 1 !important;
-            transform: none !important;
-        }
-
-        /* 3. Fade tipis khusus elemen yang masuk viewport (tetap ada efek, tapi super ringan) */
-        html.perf-lite .reveal-item:not(.is-visible),
-        html.perf-lite .reveal:not(.active) {
-            opacity: 0 !important;
-            transition: opacity 0.25s ease !important;
-        }
-        html.perf-lite .reveal-item.is-visible,
-        html.perf-lite .reveal.active {
-            opacity: 1 !important;
-            transition: opacity 0.25s ease !important;
-        }
-
-        /* 4. Hover hanya boleh opacity/warna — TIDAK ada transform */
-        html.perf-lite a,
-        html.perf-lite button,
-        html.perf-lite .btn-lasolana-dark,
-        html.perf-lite .btn-lasolana-outline,
-        html.perf-lite .product-card-lasolana,
-        html.perf-lite .product-card-lasolana img {
-            transform: none !important;
-            transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease !important;
-            box-shadow: none !important;
-        }
-
-        /* 5. Matikan marquee — tampilkan teks statis */
-        html.perf-lite .marquee-content {
-            animation: none !important;
-            transform: none !important;
-            white-space: normal !important;
-            display: block !important;
-        }
-
-        /* 6. Pastikan scroll lancar tanpa JS scroll library */
-        html.perf-lite {
-            scroll-behavior: auto !important;
         }
     </style>
     @yield('styles')
@@ -604,40 +503,13 @@
             showToast(toastMsg);
         }
 
-        // ─── Smooth Scroll Setup (Cross-Browser Safe + GPU-Aware) ───
+        // ─── Smooth Scroll & GSAP ScrollTrigger Integration ───
         document.addEventListener('DOMContentLoaded', () => {
-            const ua = navigator.userAgent;
-            const html = document.documentElement;
+            const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
 
-            // Cek apakah GPU lite mode aktif (diset oleh script deteksi di <head>)
-            const isPerfLite = html.classList.contains('perf-lite');
-
-            if (isPerfLite) {
-                // ── PERF-LITE: mode super ringan ──
-                // Tidak ada Lenis, tidak ada GSAP, tidak ada rAF loop berat.
-                // Scroll = native browser. Animasi = opacity fade 0.25s via CSS saja.
-                // IntersectionObserver ringan untuk trigger fade masuk.
-                const obs = new IntersectionObserver((entries) => {
-                    entries.forEach(e => {
-                        if (e.isIntersecting) {
-                            e.target.classList.add('is-visible', 'active');
-                            obs.unobserve(e.target);
-                        }
-                    });
-                }, { threshold: 0.05 });
-                document.querySelectorAll('.reveal, .reveal-item').forEach(el => obs.observe(el));
-                return; // Selesai. Tidak ada lagi yang perlu dijalankan.
-            }
-
-            // ── MODE NORMAL (GPU aktif) ──
-            const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
-            const isEdgeLegacy = /Edge\/\d/.test(ua);
-            const useNativeScroll = isSafari || isEdgeLegacy;
-
-            if (typeof Lenis !== 'undefined' && !useNativeScroll) {
-                // Chromium (Chrome, Brave, Firefox, Edge Chromium) → Lenis penuh
+            if (typeof Lenis !== 'undefined' && !isSafari) {
                 const lenis = new Lenis({
-                    duration: 0.85,
+                    duration: 0.9,
                     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                     smoothWheel: true,
                     wheelMultiplier: 1.0,
@@ -656,7 +528,6 @@
                     lenis.on('scroll', ScrollTrigger.update);
                 }
             } else {
-                // Safari / Edge Legacy → native smooth scroll
                 document.documentElement.style.scrollBehavior = 'smooth';
                 if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
                     gsap.registerPlugin(ScrollTrigger);
