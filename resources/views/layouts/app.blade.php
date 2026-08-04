@@ -92,21 +92,29 @@
         }
     </script>
     
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
-        }
+        /* Safari & Edge Hardware Acceleration & Smooth Compositing Fixes */
         html {
             scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
         }
         body {
             background-color: #FFFFFF;
             color: #121212;
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-overflow-scrolling: touch;
             scrollbar-width: thin;
             scrollbar-color: #E5E7EB #FFFFFF;
             font-family: 'Outfit', sans-serif;
             font-weight: 300;
+        }
+
+        /* WebKit Metal Hardware Layer Isolation for Safari & Edge */
+        .reveal-item, .img-zoom-parallax, video, iframe, img, header, nav, main {
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-transform: translate3d(0, 0, 0);
+            transform: translate3d(0, 0, 0);
         }
         h1, h2, h3, h4, h5, h6, .font-display {
             font-family: 'Adelle Sans Ara', 'Outfit', sans-serif;
@@ -492,12 +500,15 @@
 
         // Lenis Smooth Scroll & GSAP ScrollTrigger Integration
         document.addEventListener('DOMContentLoaded', () => {
-            if (typeof Lenis !== 'undefined') {
+            // Safari has native WebKit smooth momentum scrolling. We let Safari use its native engine to prevent WebKit scroll jitter.
+            const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+            
+            if (typeof Lenis !== 'undefined' && !isSafari) {
                 const lenis = new Lenis({
-                    duration: 1.0,
+                    duration: 0.9,
                     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                     smoothWheel: true,
-                    touchMultiplier: 1.2
+                    touchMultiplier: 1.0
                 });
 
                 function raf(time) {
