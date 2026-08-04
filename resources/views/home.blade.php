@@ -163,22 +163,14 @@
     </div>
     
     <!-- Right Column: Hero Cinematic Video Feature Box with Scroll Parallax -->
-    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end p-8 sm:p-12 img-zoom-parallax border-l border-neutral-200">
-        <video id="hero-img-target" autoplay loop muted playsinline poster="{{ asset('images/hero_gesha_release.png') }}" class="absolute inset-0 w-full h-full object-cover object-center opacity-90 transition-transform duration-1000">
-            <source src="{{ asset('videos/home_loop.mp4') }}" type="video/mp4">
-            <img src="{{ asset('images/hero_gesha_release.png') }}" alt="Specialty Coffee Roastery" class="w-full h-full object-cover">
+    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
+        <video id="hero-img-target" autoplay loop muted playsinline 
+               onloadedmetadata="this.currentTime = 6;" 
+               ontimeupdate="if(this.currentTime < 6 && !this.seeking) this.currentTime = 6;"
+               class="absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-transform duration-1000">
+            <source src="{{ asset('videos/home_loop.mp4#t=6') }}" type="video/mp4">
         </video>
-        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
-        
-        <!-- Floating Edition Card Overlay (La Solana Glassmorphic Card) -->
-        <div class="relative z-10 bg-white/95 backdrop-blur-md p-6 border border-white/20 w-full shadow-2xl">
-            <div class="flex justify-between items-center mb-2">
-                <span class="label-tiny text-neutral-500">RILISAN KHUSUS</span>
-                <span class="text-xs font-mono font-bold text-[#121212]">01 / 2026</span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-[#121212] mb-1">Double Gesha Signature Edition</h3>
-            <p class="text-xs text-neutral-600 line-clamp-2 font-light">Sensory notes of Jasmine, Bergamot, White Peach & Floral Honey.</p>
-        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none"></div>
     </div>
 </section>
 
