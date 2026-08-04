@@ -139,7 +139,7 @@
                 <a href="{{ route('shop') }}" class="btn-lasolana-dark text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
                     JELAJAHI KOLEKSI &rarr;
                 </a>
-                <a href="#about-story" class="btn-lasolana-outline text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
+                <a href="{{ route('about') }}" class="btn-lasolana-outline text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
                     Kisah Roastery
                 </a>
             </div>

@@ -31,16 +31,31 @@ class OrderResource extends Resource
                             ->dehydrated(false)
                             ->formatStateUsing(fn ($state) => $state === 'pickup' ? 'Ambil di Toko (Local Pickup)' : (empty($state) ? 'Kirim Kurir' : 'Kirim Kurir (' . strtoupper($state) . ')')),
                         Forms\Components\Select::make('status')
-                            ->options(function ($get) {
-                                $isPickup = $get('courier') === 'pickup';
+                            ->options(function ($get, $record) {
+                                $courier = $get('courier') ?? ($record ? $record->courier : null);
+                                $address = $record ? $record->shipping_address : '';
+                                $isPickup = ($courier === 'pickup') || str_contains(strtolower($address), 'ambil di toko');
+
+                                if ($isPickup) {
+                                    return [
+                                        'Awaiting Payment'      => 'Awaiting Payment (Menunggu Pembayaran)',
+                                        'Awaiting Verification' => 'Awaiting Verification (Menunggu Verifikasi)',
+                                        'Paid'                  => 'Paid (Lunas)',
+                                        'Packing'               => 'Sedang Dibuat (Pesanan Diproses Barista)',
+                                        'Shipped'               => 'Siap Diambil (Ready For Pickup)',
+                                        'Delivered'             => 'Selesai / Telah Diambil (Picked Up)',
+                                        'Cancelled'             => 'Cancelled (Dibatalkan)',
+                                    ];
+                                }
+
                                 return [
-                                    'Awaiting Payment' => 'Awaiting Payment',
+                                    'Awaiting Payment'      => 'Awaiting Payment (Menunggu Pembayaran)',
                                     'Awaiting Verification' => 'Awaiting Verification (Menunggu Verifikasi)',
-                                    'Paid' => 'Paid (Lunas)',
-                                    'Packing' => $isPickup ? 'Packing (Sedang Disiapkan)' : 'Packing (Sedang Dikemas)',
-                                    'Shipped' => $isPickup ? 'Ready For Pickup (Siap Diambil)' : 'Shipped (Dalam Pengiriman)',
-                                    'Delivered' => $isPickup ? 'Picked Up (Telah Diambil)' : 'Delivered (Pesanan Tiba)',
-                                    'Cancelled' => 'Cancelled',
+                                    'Paid'                  => 'Paid (Lunas)',
+                                    'Packing'               => 'Dikemas (Sedang Dikemas)',
+                                    'Shipped'               => 'Dikirim (Dalam Pengiriman Kurir)',
+                                    'Delivered'             => 'Sampai (Pesanan Tiba / Selesai)',
+                                    'Cancelled'             => 'Cancelled (Dibatalkan)',
                                 ];
                             })
                             ->required(),
@@ -56,7 +71,7 @@ class OrderResource extends Resource
                         Forms\Components\TextInput::make('tracking_number')
                             ->maxLength(255)
                             ->label('Nomor Resi / Tracking Number')
-                            ->hidden(fn ($get) => $get('courier') === 'pickup'),
+                            ->hidden(fn ($get, $record) => ($get('courier') === 'pickup') || ($record && $record->courier === 'pickup')),
                     ])
             ]);
     }
@@ -90,16 +105,23 @@ class OrderResource extends Resource
                 Tables\Columns\TextColumn::make('status')
                     ->badge()
                     ->formatStateUsing(function (string $state, $record): string {
-                        if ($record->courier === 'pickup') {
+                        $isPickup = ($record->courier === 'pickup') || str_contains(strtolower($record->shipping_address ?? ''), 'ambil di toko');
+                        if ($isPickup) {
                             return match ($state) {
-                                'Packing' => 'Packing (Prep)',
-                                'Shipped' => 'Ready For Pickup',
-                                'Delivered' => 'Picked Up',
+                                'Packing' => 'Sedang Dibuat',
+                                'Shipped' => 'Siap Diambil',
+                                'Delivered' => 'Telah Diambil',
                                 default => $state
                             };
                         }
-                        return $state;
+                        return match ($state) {
+                            'Packing' => 'Dikemas',
+                            'Shipped' => 'Dikirim',
+                            'Delivered' => 'Sampai',
+                            default => $state
+                        };
                     })
+
                     ->color(fn (string $state): string => match ($state) {
                         'Awaiting Payment' => 'danger',
                         'Awaiting Verification' => 'warning',

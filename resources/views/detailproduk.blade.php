@@ -54,9 +54,13 @@
             </a>
 
             <!-- Main Image Container -->
-            <div class="w-full h-[350px] lg:h-[450px] flex items-center justify-center relative">
+            <div class="w-full h-[350px] lg:h-[450px] flex items-center justify-center relative cursor-zoom-in" onclick="openLightboxModal()">
                 @if($product->image_path)
-                    <img id="main-product-image" alt="{{ $product->name }}" class="max-w-[90%] max-h-[90%] object-contain transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]" src="{{ $product->image_url }}"/>
+                    <img id="main-product-image" alt="{{ $product->name }}" class="max-w-[90%] max-h-[90%] object-contain transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" src="{{ $product->image_url }}"/>
+                    <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1.5 border border-neutral-200 text-[10px] label-tiny text-neutral-600 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="material-symbols-outlined text-xs">zoom_in</span>
+                        <span>PREVIEW</span>
+                    </div>
                 @else
                     <div class="w-full h-full flex items-center justify-center text-neutral-300 text-xs tracking-widest font-mono">NO IMAGE</div>
                 @endif
@@ -122,7 +126,7 @@
 
                 <!-- Intro Description -->
                 <p class="font-sans font-light text-sm text-neutral-600 leading-relaxed">
-                    {!! __trans('Menghadirkan keunikan rasa dengan dominasi aroma <strong class="text-neutral-900 font-semibold">' . strtolower($product->sensory_notes) . '</strong>. Biji kopi pilihan ini dipanggang dengan presisi tinggi di roastery kami untuk mengeluarkan keseimbangan rasa yang optimal.', 'Delivering a unique flavor experience dominated by sensory notes of <strong class="text-neutral-900 font-semibold">' . strtolower($product->sensory_notes) . '</strong>. These selected coffee beans are precision roasted in our roastery to unlock their optimal flavor balance.') !!}
+                    {{ __trans('Menghadirkan keunikan rasa dengan dominasi aroma ' . strtolower($product->sensory_notes) . '. Biji kopi pilihan ini dipanggang dengan presisi tinggi di roastery kami untuk mengeluarkan keseimbangan rasa yang optimal.', 'Delivering a unique flavor profile with sensory notes of ' . strtolower($product->sensory_notes) . '. These selected coffee beans are precision roasted in our roastery to unlock their optimal flavor balance.') }}
                 </p>
                 
                 <!-- Selection & Action -->
@@ -301,68 +305,51 @@
         </div>
     </section>
 
-    <!-- Product Features Section (Redesigned Editorial Style) -->
-    <section class="border-t border-[#E5E7EB] py-24 px-margin-mobile md:px-margin-desktop bg-white">
-        <div class="max-w-container-max mx-auto text-[#121212]">
-            <div class="text-center mb-16">
-                <span class="font-label-caps text-xs text-neutral-400 font-bold uppercase tracking-[0.2em]">{{ __trans('Keahlian Kami', 'Our Craft') }}</span>
-                <h2 class="font-serif-italic italic text-3xl md:text-4xl font-display text-[#121212] mt-2">{{ __trans('Komitmen pada Kualitas', 'Commitment to Quality') }}</h2>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                <!-- Feature 1: Roasting -->
-                <div class="group relative h-[380px] overflow-hidden flex flex-col justify-end p-8 border border-neutral-100 bg-[#121212]">
-                    <div class="absolute inset-0 z-0 overflow-hidden">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-55" src="{{ asset('images/roasting_bg.jpg') }}" alt="Precision Roasting"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-                    </div>
-                    <div class="relative z-10 space-y-3 text-white">
-                        <h3 class="font-serif-italic italic text-2xl font-display">{{ __trans('Roasting Presisi', 'Precision Roasting') }}</h3>
-                        <p class="font-sans font-light text-neutral-200 text-sm leading-relaxed max-h-0 opacity-0 group-hover:max-h-[100px] group-hover:opacity-100 overflow-hidden transition-all duration-500 ease-in-out">
-                            {{ __trans('Setiap batch kopi dipanggang dalam kuantitas kecil dengan kontrol suhu mikro untuk menghasilkan cita rasa yang presisi dan konsisten.', 'Each batch of coffee is roasted in small quantities with micro temperature control to produce precise and consistent flavor.') }}
-                        </p>
-                        <p class="font-sans font-light text-neutral-400 text-xs tracking-wider group-hover:hidden transition-all duration-300">{{ __trans('Arahkan kursor untuk info detail →', 'Hover for details →') }}</p>
-                    </div>
-                </div>
-
-                <!-- Feature 2: Sourcing -->
-                <div class="group relative h-[380px] overflow-hidden flex flex-col justify-end p-8 border border-neutral-100 bg-[#121212]">
-                    <div class="absolute inset-0 z-0 overflow-hidden">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-55" src="https://images.unsplash.com/photo-1524486361537-8ad15938e1a3?q=80&w=800&auto=format&fit=crop" alt="Regenerative Sourcing"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-                    </div>
-                    <div class="relative z-10 space-y-3 text-white">
-                        <h3 class="font-serif-italic italic text-2xl font-display">{{ __trans('Sourcing Regeneratif', 'Regenerative Sourcing') }}</h3>
-                        <p class="font-sans font-light text-neutral-200 text-sm leading-relaxed max-h-0 opacity-0 group-hover:max-h-[100px] group-hover:opacity-100 overflow-hidden transition-all duration-500 ease-in-out">
-                            {{ __trans('Bekerja sama langsung dengan petani lokal untuk menerapkan pertanian ramah lingkungan demi kelestarian tanah dan masa depan petani.', 'Partnering directly with local farmers to implement eco-friendly agriculture for soil preservation and the farmers\' future.') }}
-                        </p>
-                        <p class="font-sans font-light text-neutral-400 text-xs tracking-wider group-hover:hidden transition-all duration-300">{{ __trans('Arahkan kursor untuk info detail →', 'Hover for details →') }}</p>
-                    </div>
-                </div>
-
-                <!-- Feature 3: Terroir -->
-                <div class="group relative h-[380px] overflow-hidden flex flex-col justify-end p-8 border border-neutral-100 bg-[#121212]">
-                    <div class="absolute inset-0 z-0 overflow-hidden">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-55" src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=800&auto=format&fit=crop" alt="Volcanic Terroir"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-                    </div>
-                    <div class="relative z-10 space-y-3 text-white">
-                        <h3 class="font-serif-italic italic text-2xl font-display">{{ __trans('Terroir Vulkanik', 'Volcanic Terroir') }}</h3>
-                        <p class="font-sans font-light text-neutral-200 text-sm leading-relaxed max-h-0 opacity-0 group-hover:max-h-[100px] group-hover:opacity-100 overflow-hidden transition-all duration-500 ease-in-out">
-                            {{ __trans('Biji kopi single-origin ditanam di ketinggian tinggi pada tanah vulkanik Andosol yang kaya mineral, menghasilkan cita rasa yang unik dan kaya rasa.', 'Single-origin coffee beans are grown at high altitudes in mineral-rich volcanic Andosol soil, producing unique and rich flavors.') }}
-                        </p>
-                        <p class="font-sans font-light text-neutral-400 text-xs tracking-wider group-hover:hidden transition-all duration-300">{{ __trans('Arahkan kursor untuk info detail →', 'Hover for details →') }}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Image Lightbox Preview Modal -->
+    <div id="image-lightbox-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[200] hidden items-center justify-center p-4 transition-opacity duration-300 opacity-0 cursor-pointer" onclick="closeLightboxModal()">
+        <button type="button" onclick="closeLightboxModal()" class="absolute top-6 right-6 text-white/80 hover:text-white text-3xl font-light z-10 cursor-pointer">
+            <span class="material-symbols-outlined text-3xl">close</span>
+        </button>
+        <img id="lightbox-image" src="" alt="Product Large Preview" class="max-w-[92vw] max-h-[88vh] object-contain shadow-2xl transition-transform duration-300 scale-95" onclick="event.stopPropagation()">
+    </div>
 </main>
+
 @endsection
 
 @section('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        // Lightbox Modal Functions
+        window.openLightboxModal = function() {
+            const mainImg = document.getElementById('main-product-image');
+            const lightbox = document.getElementById('image-lightbox-modal');
+            const lightboxImg = document.getElementById('lightbox-image');
+            if (mainImg && lightbox && lightboxImg) {
+                lightboxImg.src = mainImg.src;
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+                setTimeout(() => {
+                    lightbox.classList.remove('opacity-0');
+                    lightboxImg.classList.remove('scale-95');
+                    lightboxImg.classList.add('scale-100');
+                }, 10);
+            }
+        };
+
+        window.closeLightboxModal = function() {
+            const lightbox = document.getElementById('image-lightbox-modal');
+            const lightboxImg = document.getElementById('lightbox-image');
+            if (lightbox && lightboxImg) {
+                lightbox.classList.add('opacity-0');
+                lightboxImg.classList.remove('scale-100');
+                lightboxImg.classList.add('scale-95');
+                setTimeout(() => {
+                    lightbox.classList.remove('flex');
+                    lightbox.classList.add('hidden');
+                }, 300);
+            }
+        };
+
         // Inisialisasi galeri gambar dari backend
         const galleryImages = @json($galleryImages);
         let currentImageIndex = 0;

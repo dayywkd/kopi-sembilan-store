@@ -70,25 +70,30 @@
             </p>
         </div>
 
-        <!-- Circular Category Navigation (Monochrome Rings) -->
-        <div class="flex flex-wrap items-center justify-center gap-6 md:gap-10 my-12">
+        <!-- Premium Text-Only Category Navigation (Dynamic Architectural Pills) -->
+        <div class="flex flex-wrap items-center justify-center gap-3 md:gap-4 my-10 font-sans">
+            @php
+                $isAllActive = !request()->filled('category') || request('category') === 'ALL';
+                $allUrl = route('shop', request()->except('category'));
+            @endphp
+            <!-- 'Semua' Option -->
+            <a href="{{ $allUrl }}" 
+               class="px-6 py-3 text-xs tracking-[0.18em] uppercase font-bold transition-all duration-300 border rounded-full {{ $isAllActive ? 'bg-[#121212] text-white border-[#121212] shadow-lg scale-105' : 'bg-white text-neutral-500 border-neutral-200 hover:border-[#121212] hover:text-[#121212] hover:scale-102' }}">
+                {{ __trans('SEMUA', 'ALL') }}
+            </a>
+
             @foreach ($categories as $cat)
                 @php
-                    $imgPath = $categoryImages[$cat->slug] ?? 'images/products/aurora_medium.jpg';
-                    $isActive = (string)$defaultCategory === (string)$cat->id;
+                    $isActive = (string)request('category') === (string)$cat->id;
                     $targetUrl = $isActive 
                         ? route('shop', request()->except('category')) 
                         : route('shop', array_merge(request()->except('category'), ['category' => $cat->id]));
                     
-                    $displayName = $cat->slug === 'espresso' ? __trans('ESPRESSO', 'ESPRESSO') : ($cat->slug === 'filter' ? __trans('FILTER', 'FILTER') : $cat->name);
+                    $displayName = strtoupper($cat->name);
                 @endphp
-                <a href="{{ $targetUrl }}" class="group flex flex-col items-center">
-                    <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-neutral-50 border {{ $isActive ? 'border-2 border-[#121212] ring-4 ring-neutral-100' : 'border-neutral-200 hover:border-[#121212]' }} flex items-center justify-center overflow-hidden transition-all duration-300">
-                        <img src="{{ asset($imgPath) }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="{{ $displayName }}">
-                    </div>
-                    <span class="text-[10px] md:text-[11px] tracking-widest uppercase mt-3 transition-colors duration-300 {{ $isActive ? 'font-bold text-[#121212] border-b border-[#121212] pb-0.5' : 'font-medium text-neutral-400 group-hover:text-[#121212]' }}">
-                        {{ $displayName }}
-                    </span>
+                <a href="{{ $targetUrl }}" 
+                   class="px-6 py-3 text-xs tracking-[0.18em] uppercase font-bold transition-all duration-300 border rounded-full {{ $isActive ? 'bg-[#121212] text-white border-[#121212] shadow-lg scale-105' : 'bg-white text-neutral-500 border-neutral-200 hover:border-[#121212] hover:text-[#121212] hover:scale-102' }}">
+                    {{ $displayName }}
                 </a>
             @endforeach
         </div>
