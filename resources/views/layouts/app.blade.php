@@ -30,6 +30,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
     
+    <!-- Lenis Smooth Scroll & GSAP ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
     <!-- Tailwind Configuration -->
     <script id="tailwind-config">
         tailwind.config = {
@@ -485,8 +490,32 @@
             showToast(toastMsg);
         }
 
-        // Scroll Reveal Observer
+        // Lenis Smooth Scroll & GSAP ScrollTrigger Integration
         document.addEventListener('DOMContentLoaded', () => {
+            if (typeof Lenis !== 'undefined') {
+                const lenis = new Lenis({
+                    duration: 1.2,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    smoothWheel: true,
+                    touchMultiplier: 1.5
+                });
+
+                function raf(time) {
+                    lenis.raf(time);
+                    requestAnimationFrame(raf);
+                }
+                requestAnimationFrame(raf);
+
+                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                    gsap.registerPlugin(ScrollTrigger);
+                    lenis.on('scroll', ScrollTrigger.update);
+                    gsap.ticker.add((time) => {
+                        lenis.raf(time * 1000);
+                    });
+                    gsap.ticker.lagSmoothing(0, 0);
+                }
+            }
+
             const checkoutSuccess = {{ session('checkout_success') ? 'true' : 'false' }};
             if (checkoutSuccess) {
                 localStorage.removeItem('cart');
@@ -496,7 +525,6 @@
 
             let localCart = JSON.parse(localStorage.getItem('cart')) || [];
             
-            // Restorasi awal dari server ke local storage jika local storage kosong
             if (localCart.length === 0 && Array.isArray(window.serverCart) && window.serverCart.length > 0) {
                 localStorage.setItem('cart', JSON.stringify(window.serverCart));
                 localCart = window.serverCart;
@@ -516,8 +544,8 @@
                     }
                 });
             }, {
-                threshold: 0.15,
-                rootMargin: "0px 0px -50px 0px"
+                threshold: 0.12,
+                rootMargin: "0px 0px -40px 0px"
             });
 
             revealElements.forEach(el => observer.observe(el));

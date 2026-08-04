@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', __trans('Toko Kopi Sembilan | Specialty Coffee | SCA Certified | Roastery', 'Sembilan Coffee Shop | Specialty Coffee | SCA Certified | Roastery'))
-@section('meta_description', __trans('Toko Kopi Sembilan adalah roastery kopi lokal di Tuban yang menyediakan biji kopi pilihan (specialty coffee) berkualitas tinggi dengan standar SCA Certified Roastery.', 'Toko Kopi Sembilan is a local specialty coffee roastery in Tuban offering premium coffee beans with SCA Certified standards.'))
+@section('title', __trans('Toko Kopi Sembilan | Specialty Coffee | SCA Certified | Roastery', 'Toko Kopi Sembilan | Specialty Coffee | SCA Certified | Roastery'))
+@section('meta_description', __trans('Toko Kopi Sembilan adalah roastery kopi lokal di Tuban yang menyediakan biji kopi pilihan (specialty coffee) berkualitas tinggi dengan standar SCA Certified Roastery.', 'Toko Kopi Sembilan is a specialty coffee roastery in Tuban offering premium coffee beans roasted to SCA Certified Roastery standards.'))
 
 @section('styles')
 <style>
-    /* La Solana Architectural Editorial Aesthetic */
-    .hero-title {
-        font-size: clamp(2.75rem, 7.5vw, 6.25rem);
+    /* La Solana Architectural Editorial & Scroll Animation System */
+    .hero-title-lasolana {
+        font-size: clamp(2.75rem, 7vw, 6rem);
         line-height: 0.95;
         letter-spacing: -0.04em;
     }
@@ -37,14 +37,14 @@
     }
     .product-card-lasolana:hover {
         border-color: #121212;
-        transform: translateY(-6px);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        transform: translateY(-8px);
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.08);
     }
     .product-card-lasolana img {
-        transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .product-card-lasolana:hover img {
-        transform: scale(1.04);
+        transform: scale(1.06);
     }
     .btn-lasolana-dark {
         background-color: #121212;
@@ -66,38 +66,81 @@
         background-color: #121212;
         color: #FFFFFF;
     }
+
+    /* Infinite Marquee Banner */
+    .marquee-container {
+        overflow: hidden;
+        white-space: nowrap;
+        user-select: none;
+    }
+    .marquee-content {
+        display: inline-flex;
+        animation: marquee 25s linear infinite;
+    }
+    @keyframes marquee {
+        0% { transform: translateX(0%); }
+        100% { transform: translateX(-50%); }
+    }
+
+    /* Scroll Reveal & Line Masking Effects */
+    .reveal-item {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform, opacity;
+    }
+    .reveal-item.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 100ms; }
+    .delay-2 { transition-delay: 200ms; }
+    .delay-3 { transition-delay: 300ms; }
+    .delay-4 { transition-delay: 400ms; }
+
+    /* Parallax Zoom Container */
+    .img-zoom-parallax {
+        overflow: hidden;
+    }
+    .img-zoom-parallax img {
+        transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transform: scale(1.12);
+    }
+    .img-zoom-parallax.is-visible img {
+        transform: scale(1);
+    }
 </style>
 @endsection
 
 @section('content')
-<!-- Hero Section (La Solana Dual-Split Editorial) -->
-<section class="min-h-screen bg-white pt-24 border-b border-neutral-200 flex flex-col lg:grid lg:grid-cols-12 reveal">
+<!-- Hero Section (La Solana Dual-Split Architectural Layout) -->
+<section class="min-h-screen bg-white pt-24 border-b border-neutral-200 flex flex-col lg:grid lg:grid-cols-12 reveal-item">
     <!-- Left Column: Editorial Typography & Brand Narrative -->
-    <div class="lg:col-span-7 flex flex-col justify-between px-6 sm:px-12 lg:px-20 py-12 lg:py-20 bg-white">
+    <div class="lg:col-span-7 flex flex-col justify-between px-6 sm:px-12 lg:px-20 py-12 lg:py-24 bg-white">
         <div>
             <!-- Top Tagline & Badges -->
-            <div class="flex flex-wrap items-center gap-3 mb-8">
-                <span class="badge-outline bg-neutral-900 text-white border-neutral-900">SCA CERTIFIED</span>
+            <div class="flex flex-wrap items-center gap-3 mb-8 reveal-item delay-1">
+                <span class="badge-outline bg-[#121212] text-white border-[#121212]">SCA CERTIFIED</span>
                 <span class="badge-outline">TUBAN ROASTERY</span>
                 <span class="label-tiny text-neutral-400">EST. 2026</span>
             </div>
             
             <!-- Headline -->
-            <h1 class="hero-title font-display font-bold text-[#121212] mb-8">
-                {!! __trans('Dedikasi Rasa<br/><span class="italic font-normal">Kopi Specialty.</span>', 'Dedicated to<br/><span class="italic font-normal">Specialty Coffee.</span>') !!}
+            <h1 class="hero-title-lasolana font-display font-bold text-[#121212] mb-8 reveal-item delay-2">
+                Dedikasi Rasa<br/><span class="italic font-normal">Kopi Specialty.</span>
             </h1>
             
-            <p class="font-sans text-neutral-600 text-base md:text-lg leading-relaxed mb-10 max-w-xl font-light">
-                {{ __trans('Menyajikan biji kopi pilihan dari berbagai sudut Nusantara. Setiap batch dipanggang secara terukur untuk mengeluarkan profil aroma dan cita rasa paling autentik.', 'Presenting curated coffee beans from across the Indonesian archipelago. Each batch is roasted with precision to extract authentic profiles and taste notes.') }}
+            <p class="font-sans text-neutral-600 text-base md:text-lg leading-relaxed mb-10 max-w-xl font-light reveal-item delay-3">
+                Menyajikan biji kopi pilihan dari berbagai sudut Nusantara. Setiap batch dipanggang secara terukur untuk mengeluarkan profil aroma dan cita rasa paling autentik.
             </p>
             
             <!-- CTAs -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12 reveal-item delay-4">
                 <a href="{{ route('shop') }}" class="btn-lasolana-dark text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
-                    {{ __trans('JELAJAHI KOLEKSI', 'EXPLORE COLLECTION') }} &rarr;
+                    JELAJAHI KOLEKSI &rarr;
                 </a>
                 <a href="#about-story" class="btn-lasolana-outline text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
-                    {{ __trans('Kisah Roastery', 'Our Story') }}
+                    Kisah Roastery
                 </a>
             </div>
         </div>
@@ -113,15 +156,15 @@
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                 </div>
                 <span class="font-bold text-[#121212]">4.9 / 5.0</span>
-                <span class="text-neutral-400">({{ __trans('10.000+ Ulasan Pelanggan', '10,000+ Customer Reviews') }})</span>
+                <span class="text-neutral-400">(10.000+ Ulasan Pelanggan)</span>
             </div>
             <div class="label-tiny text-neutral-400">FRESH ROASTED WEEKLY</div>
         </div>
     </div>
     
-    <!-- Right Column: Hero Visual Feature Box -->
-    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[450px] lg:min-h-full flex items-end p-8 sm:p-12">
-        <img src="{{ asset('images/hero_gesha_release.png') }}" alt="Specialty Coffee Roastery" class="absolute inset-0 w-full h-full object-cover object-center opacity-85 transition-transform duration-1000 hover:scale-105">
+    <!-- Right Column: Hero Visual Feature Box with Scroll Zoom -->
+    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[450px] lg:min-h-full flex items-end p-8 sm:p-12 img-zoom-parallax">
+        <img id="hero-img-target" src="{{ asset('images/hero_gesha_release.png') }}" alt="Specialty Coffee Roastery" class="absolute inset-0 w-full h-full object-cover object-center opacity-90">
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
         
         <!-- Floating Edition Card Overlay -->
@@ -136,38 +179,46 @@
     </div>
 </section>
 
-<!-- La Solana Statement / Manifesto (Monochrome Full-Width Section) -->
-<section class="bg-[#121212] text-white py-24 lg:py-32 reveal">
+<!-- Continuous Running Marquee Banner (Monochrome Architectural Line) -->
+<div class="border-b border-neutral-200 bg-white py-4 marquee-container">
+    <div class="marquee-content gap-12 text-xs font-mono tracking-widest text-[#121212] uppercase font-bold">
+        <span>TOKO KOPI SEMBILAN &middot; SPECIALTY ROASTERY &middot; TUBAN, JAWA TIMUR &middot; SINGLE ORIGIN & SIGNATURE BLENDS &middot; SCA CERTIFIED &middot; FRESH ROASTED WEEKLY &middot;</span>
+        <span>TOKO KOPI SEMBILAN &middot; SPECIALTY ROASTERY &middot; TUBAN, JAWA TIMUR &middot; SINGLE ORIGIN & SIGNATURE BLENDS &middot; SCA CERTIFIED &middot; FRESH ROASTED WEEKLY &middot;</span>
+    </div>
+</div>
+
+<!-- La Solana Statement / Manifesto (Pure Black Monochrome Section) -->
+<section class="bg-[#121212] text-white py-28 lg:py-36 reveal-item">
     <div class="max-w-6xl mx-auto px-6 sm:px-12 text-center space-y-12">
         <p class="label-tiny text-neutral-400">MANIFESTO TOKO KOPI SEMBILAN</p>
         
-        <h2 class="editorial-quote font-display italic font-normal text-white max-w-4xl mx-auto leading-tight">
+        <h2 class="editorial-quote font-display italic font-normal text-white max-w-4xl mx-auto leading-tight reveal-item delay-1">
             "Kami percaya kopi terbaik lahir dari presisi pemanggangan, ketelitian memilih biji, dan penghormatan pada setiap proses."
         </h2>
         
-        <!-- Stats Grid with Fine Borders -->
+        <!-- Stats Grid with Fine Borders & Staggered Scroll Animation -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 border-t border-neutral-800 text-left">
-            <div class="space-y-2 p-6 border-l border-neutral-800">
-                <p class="text-3xl font-display font-bold text-white">88+ SCA</p>
+            <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-2">
+                <p class="text-4xl font-display font-bold text-white">88+ SCA</p>
                 <p class="label-tiny text-neutral-400">STANDAR SKOR SPESIALTI</p>
-                <p class="text-xs text-neutral-500 leading-relaxed font-light">Seluruh biji kopi kami dikurasi dengan kriteria penilaian SCA di atas 88 poin.</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">Seluruh biji kopi kami dikurasi dengan kriteria penilaian SCA di atas 88 poin.</p>
             </div>
-            <div class="space-y-2 p-6 border-l border-neutral-800">
-                <p class="text-3xl font-display font-bold text-white">100% FRESH</p>
+            <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-3">
+                <p class="text-4xl font-display font-bold text-white">100% FRESH</p>
                 <p class="label-tiny text-neutral-400">DIPANGGANG SETIAP MINGGU</p>
-                <p class="text-xs text-neutral-500 leading-relaxed font-light">Biji kopi dipanggang berkala untuk menjaga rasa dan kesegaran terbaik.</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">Biji kopi dipanggang berkala untuk menjaga rasa dan kesegaran terbaik.</p>
             </div>
-            <div class="space-y-2 p-6 border-l border-neutral-800">
-                <p class="text-3xl font-display font-bold text-white">0% ARTIFISIAL</p>
+            <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-4">
+                <p class="text-4xl font-display font-bold text-white">0% ARTIFISIAL</p>
                 <p class="label-tiny text-neutral-400">KARAKTER RASA ALAMI</p>
-                <p class="text-xs text-neutral-500 leading-relaxed font-light">Tanpa tambahan perasa sintesis, murni profil alami terroir kopi Nusantara.</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">Tanpa tambahan perasa sintetis, murni profil alami terroir kopi Nusantara.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Featured Product Exhibition Section (La Solana Grid Layout) -->
-<section class="bg-white py-24 lg:py-32 border-b border-neutral-200 reveal">
+<!-- Featured Product Exhibition Section (La Solana Exhibition Grid) -->
+<section class="bg-white py-28 lg:py-36 border-b border-neutral-200 reveal-item">
     <div class="max-w-7xl mx-auto px-6 sm:px-12">
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-8 border-b border-neutral-200">
@@ -182,8 +233,8 @@
         
         <!-- Product Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            @forelse ($featuredProducts as $product)
-                <div class="product-card-lasolana flex flex-col justify-between p-6">
+            @forelse ($featuredProducts as $index => $product)
+                <div class="product-card-lasolana flex flex-col justify-between p-6 reveal-item delay-{{ ($index % 4) + 1 }}">
                     <div>
                         <!-- Product Image Box -->
                         <a href="{{ route('product.show', $product->slug) }}" class="block aspect-square overflow-hidden bg-neutral-50 mb-6 border border-neutral-100 relative">
@@ -221,7 +272,7 @@
                     <!-- Action Button -->
                     <div>
                         @if ($product->stock <= 0 || $product->status === 'SOLD OUT')
-                            <button disabled class="w-full py-3.5 bg-neutral-200 text-neutral-400 label-tiny text-[10px] cursor-not-allowed border border-neutral-300">
+                            <button disabled class="w-full py-3.5 bg-neutral-200 text-neutral-400 label-tiny text-[10px] font-bold cursor-not-allowed border border-neutral-300">
                                 HABIS
                             </button>
                         @else
@@ -233,20 +284,64 @@
                 </div>
             @empty
                 <div class="col-span-full text-center py-16 bg-neutral-50 border border-dashed border-neutral-200">
-                    <p class="label-tiny text-neutral-400">Belum ada produk unggulan yang ditampilkan.</p>
+                    <p class="label-tiny text-neutral-400">Belum ada produk unggulan yang ditandai sebagai Best Seller.</p>
                 </div>
             @endforelse
         </div>
     </div>
 </section>
 
+<!-- Craft & Roasting Process (Vertical Staggered Timeline Section) -->
+<section class="bg-neutral-50 py-28 lg:py-36 border-b border-neutral-200 reveal-item">
+    <div class="max-w-7xl mx-auto px-6 sm:px-12">
+        <div class="text-center max-w-2xl mx-auto mb-20">
+            <span class="label-tiny text-neutral-400 block mb-2">METODE & TAHAPAN</span>
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-[#121212] italic">
+                Seni Roasting Presisi.
+            </h2>
+            <p class="text-xs text-neutral-500 font-light mt-3 leading-relaxed">
+                Setiap batch biji kopi melalui tiga tahapan pengujian ketat sebelum siap dikemas dan dikirim ke cangkir Anda.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Step 1 -->
+            <div class="bg-white p-8 border border-neutral-200 space-y-4 reveal-item delay-1">
+                <span class="text-xs font-mono font-bold text-neutral-400">01 / KURASI & SORTASI</span>
+                <h3 class="text-xl font-bold text-[#121212]">Seleksi Green Beans</h3>
+                <p class="text-xs text-neutral-600 leading-relaxed font-light">
+                    Memilih varietas biji kopi terbaik dari petani lokal Nusantara dengan mengukur kadar air dan menyeleksi fisik biji kopi secara manual.
+                </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-white p-8 border border-neutral-200 space-y-4 reveal-item delay-2">
+                <span class="text-xs font-mono font-bold text-neutral-400">02 / PRESISI ROASTING</span>
+                <h3 class="text-xl font-bold text-[#121212]">Development Terukur</h3>
+                <p class="text-xs text-neutral-600 leading-relaxed font-light">
+                    Memanggang biji kopi dengan curve profile digital yang dipantau ketat untuk mempertahankan karakter rasa alami terroir kopi.
+                </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-white p-8 border border-neutral-200 space-y-4 reveal-item delay-3">
+                <span class="text-xs font-mono font-bold text-neutral-400">03 / CUPPING & QUALITY CONTROL</span>
+                <h3 class="text-xl font-bold text-[#121212]">Uji Cita Rasa SCA</h3>
+                <p class="text-xs text-neutral-600 leading-relaxed font-light">
+                    Setiap batch diuji melalui metode cupping independen oleh Q-Grader untuk memastikan keseimbangan keasaman, keharuman, dan kerapian body.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- About / Heritage Section (La Solana Architectural Split) -->
-<section id="about-story" class="bg-white py-24 lg:py-32 reveal">
+<section id="about-story" class="bg-white py-28 lg:py-36 reveal-item">
     <div class="max-w-7xl mx-auto px-6 sm:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <!-- Left: Roastery Visual -->
-            <div class="lg:col-span-6 relative h-[480px] lg:h-[580px] border border-neutral-200 overflow-hidden bg-neutral-100">
-                <img src="{{ asset('images/about_1.jpg') }}" alt="Toko Kopi Sembilan Roastery Tuban" class="w-full h-full object-cover transition-transform duration-1000 hover:scale-105">
+            <!-- Left: Roastery Visual with Zoom Effect -->
+            <div class="lg:col-span-6 relative h-[480px] lg:h-[580px] border border-neutral-200 overflow-hidden bg-neutral-100 img-zoom-parallax">
+                <img src="{{ asset('images/about_1.jpg') }}" alt="Toko Kopi Sembilan Roastery Tuban" class="w-full h-full object-cover">
                 <div class="absolute bottom-6 left-6 bg-white p-4 border border-neutral-200 shadow-md">
                     <p class="label-tiny text-[#121212]">TUBAN ROASTERY LAB</p>
                     <p class="text-xs text-neutral-500 font-mono">SCA Certified Roasting Facility</p>
@@ -292,7 +387,7 @@
 </section>
 
 <!-- Location & Experience Section (Monochrome Showroom Grid) -->
-<section class="bg-neutral-50 py-24 lg:py-32 border-t border-neutral-200 reveal">
+<section class="bg-neutral-50 py-28 lg:py-36 border-t border-neutral-200 reveal-item">
     <div class="max-w-7xl mx-auto px-6 sm:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-5 space-y-6">
@@ -336,4 +431,41 @@
         </div>
     </div>
 </section>
+@endsection
+
+@section('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Scroll Animation Observer for Reveal Elements & Image Zoom
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-item, .img-zoom-parallax').forEach(el => {
+            scrollObserver.observe(el);
+        });
+
+        // GSAP ScrollTrigger Effects (If Available)
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.to("#hero-img-target", {
+                scale: 1,
+                scrollTrigger: {
+                    trigger: ".img-zoom-parallax",
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 1
+                }
+            });
+        }
+    });
+</script>
 @endsection
