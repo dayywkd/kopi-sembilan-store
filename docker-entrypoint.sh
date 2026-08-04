@@ -8,6 +8,10 @@ if [ ! -f "/var/www/html/storage/database/database.sqlite" ]; then
     chmod 664 /var/www/html/storage/database/database.sqlite
 fi
 
+# Discover Laravel Packages
+echo "--> Discovering Laravel packages..."
+php artisan package:discover --ansi || true
+
 # Storage symlink
 if [ ! -L "/var/www/html/public/storage" ]; then
     echo "--> Creating storage symlink..."
