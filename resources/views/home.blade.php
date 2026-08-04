@@ -93,18 +93,16 @@
         transform: translateY(0);
     }
 
-    /* Non-GPU Mode: Animasi halus 6px lift + 0.35s fade agar tidak kaku tapi tetap 0% CPU lag */
+    /* Non-GPU Mode: 100% Statis — Tanpa Fade-In, Tanpa Transform, Langsung Tampil Instan */
     html.no-gpu .reveal-item {
-        transform: translateY(6px) !important;
-        transition: opacity 0.35s ease-out, transform 0.35s ease-out !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
         transition-delay: 0ms !important;
     }
-    html.no-gpu .reveal-item.is-visible {
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-    }
     html.no-gpu .marquee-content {
-        animation-duration: 45s !important;
+        animation: none !important;
+        transform: none !important;
     }
     .delay-1 { transition-delay: 60ms; }
     .delay-2 { transition-delay: 120ms; }
