@@ -161,17 +161,14 @@
         </div>
     </div>
     
-    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200"
-         style="background-image: url('{{ asset('images/hero_default.jpg') }}'); background-size: cover; background-position: center;">
-        <video
+    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
+        <img
             id="hero-img-target"
-            autoplay loop muted playsinline
-            preload="none"
-            poster="{{ asset('images/hero_default.jpg') }}"
-            class="absolute inset-0 w-full h-full object-cover object-center opacity-95"
-        >
-            <source src="{{ asset('videos/home_loop.mp4') }}" type="video/mp4">
-        </video>
+            src="{{ asset('images/hero_default.jpg') }}"
+            alt="Toko Kopi Sembilan Specialty Espresso Extraction"
+            class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700"
+            loading="eager"
+        />
         <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none"></div>
     </div>
 </section>
