@@ -1,7 +1,8 @@
 FROM serversideup/php:8.2-fpm-nginx
 
-# Install required PHP extensions (intl, gd, zip, pdo_sqlite)
-RUN install-php-extensions intl gd zip pdo_sqlite
+# Switch to root user to install PHP extensions
+USER root
+RUN install-php-extensions intl
 
 # Environment settings
 ENV AUTORUN_ENABLED=true \
