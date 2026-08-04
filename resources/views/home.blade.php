@@ -162,14 +162,20 @@
     </div>
     
     <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
+        <!-- Static High-Res Image Fallback for Non-GPU mode (Prevents 60 FPS CPU paint invalidations) -->
+        <img
+            src="{{ asset('images/hero_default.jpg') }}"
+            alt="Toko Kopi Sembilan Specialty Espresso Extraction"
+            class="hero-fallback-img hidden absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <!-- HTML5 Video Loop (Active when GPU Hardware Acceleration is ON) -->
         <video
             id="hero-img-target"
             autoplay loop muted playsinline
             poster="{{ asset('images/hero_default.jpg') }}"
-            class="absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-transform duration-700"
+            class="hero-video-el absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-transform duration-700"
         >
             <source src="{{ asset('videos/home_loop.mp4') }}" type="video/mp4">
-            <img src="{{ asset('images/hero_default.jpg') }}" alt="Toko Kopi Sembilan Specialty Coffee" class="w-full h-full object-cover">
         </video>
         <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none"></div>
     </div>
