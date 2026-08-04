@@ -164,11 +164,8 @@
     
     <!-- Right Column: Hero Cinematic Video Feature Box with Scroll Parallax -->
     <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
-        <video id="hero-img-target" autoplay loop muted playsinline 
-               onloadedmetadata="this.currentTime = 6;" 
-               ontimeupdate="if(this.currentTime < 6 && !this.seeking) this.currentTime = 6;"
-               class="absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-transform duration-1000">
-            <source src="{{ asset('videos/home_loop.mp4#t=6') }}" type="video/mp4">
+        <video id="hero-img-target" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-transform duration-1000">
+            <source src="{{ asset('videos/home_loop.mp4') }}" type="video/mp4">
         </video>
         <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none"></div>
     </div>
@@ -431,6 +428,19 @@
 @section('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        // Video Smooth Start at Second 6
+        const heroVid = document.getElementById('hero-img-target');
+        if (heroVid) {
+            heroVid.currentTime = 6;
+            const playPromise = heroVid.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    heroVid.muted = true;
+                    heroVid.play();
+                });
+            }
+        }
+
         // Scroll Animation Observer for Reveal Elements & Image Zoom
         const observerOptions = {
             threshold: 0.15,
