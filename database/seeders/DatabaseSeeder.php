@@ -11,19 +11,23 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\User::create([
-            'name' => 'Admin Toko Kopi 9',
-            'email' => 'admin@kopisembilan.com',
-            'password' => bcrypt('password123'),
-            'role' => 'admin',
-        ]);
+        \App\Models\User::firstOrCreate(
+            ['email' => 'admin@kopisembilan.com'],
+            [
+                'name' => 'Admin Toko Kopi 9',
+                'password' => bcrypt('password123'),
+                'role' => 'admin',
+            ]
+        );
 
-        \App\Models\User::create([
-            'name' => 'Budi Customer',
-            'email' => 'budi@gmail.com',
-            'password' => bcrypt('password123'),
-            'role' => 'customer',
-        ]);
+        \App\Models\User::firstOrCreate(
+            ['email' => 'budi@gmail.com'],
+            [
+                'name' => 'Budi Customer',
+                'password' => bcrypt('password123'),
+                'role' => 'customer',
+            ]
+        );
 
         // Panggil seeder custom kita untuk Toko Kopi Sembilan
         $this->call([
