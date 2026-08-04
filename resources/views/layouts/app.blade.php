@@ -92,9 +92,8 @@
     </script>
     
     <style>
-        /* Safari & Edge Hardware Acceleration & Smooth Compositing Fixes */
+        /* Base Layout */
         html {
-            scroll-behavior: smooth;
             -webkit-text-size-adjust: 100%;
         }
         body {
@@ -102,19 +101,10 @@
             color: #121212;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            -webkit-overflow-scrolling: touch;
             scrollbar-width: thin;
             scrollbar-color: #E5E7EB #FFFFFF;
             font-family: 'Outfit', sans-serif;
             font-weight: 300;
-        }
-
-        /* WebKit Metal Hardware Layer Isolation for Safari & Edge */
-        .reveal-item, .img-zoom-parallax, video, iframe, img, header, nav, main {
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            -webkit-transform: translate3d(0, 0, 0);
-            transform: translate3d(0, 0, 0);
         }
         h1, h2, h3, h4, h5, h6, .font-display {
             font-family: 'Adelle Sans Ara', 'Outfit', sans-serif;
@@ -124,30 +114,37 @@
             width: 100%;
             overflow-x: hidden;
         }
+
+        /* GPU Compositing hanya pada elemen yang benar-benar beranimasi */
+        .reveal, .reveal-item, .img-zoom-parallax {
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+
+        /* Reveal Scroll Animation */
         .reveal {
             opacity: 0;
-            transform: translateY(35px);
-            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: transform, opacity;
+            transform: translateY(28px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
         }
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
-        .delay-400 { transition-delay: 400ms; }
-        
+        .delay-100 { transition-delay: 80ms; }
+        .delay-200 { transition-delay: 160ms; }
+        .delay-300 { transition-delay: 240ms; }
+        .delay-400 { transition-delay: 320ms; }
+
         /* Animasi Keranjang Belanja Goyang */
         @keyframes cart-shake {
-            0% { transform: scale(1); }
-            15% { transform: scale(1.15) rotate(-12deg); }
-            30% { transform: scale(1.15) rotate(14deg); }
-            45% { transform: scale(1.15) rotate(-12deg); }
-            60% { transform: scale(1.15) rotate(14deg); }
-            75% { transform: scale(1.05) rotate(-6deg); }
-            90% { transform: scale(1.05) rotate(6deg); }
+            0%   { transform: scale(1); }
+            15%  { transform: scale(1.15) rotate(-12deg); }
+            30%  { transform: scale(1.15) rotate(14deg); }
+            45%  { transform: scale(1.15) rotate(-12deg); }
+            60%  { transform: scale(1.15) rotate(14deg); }
+            75%  { transform: scale(1.05) rotate(-6deg); }
+            90%  { transform: scale(1.05) rotate(6deg); }
             100% { transform: scale(1) rotate(0deg); }
         }
         .animate-cart-shake {
@@ -498,17 +495,28 @@
             showToast(toastMsg);
         }
 
-        // Lenis Smooth Scroll & GSAP ScrollTrigger Integration
+        // ─── Smooth Scroll Setup (Cross-Browser Safe) ───
         document.addEventListener('DOMContentLoaded', () => {
-            // Safari has native WebKit smooth momentum scrolling. We let Safari use its native engine to prevent WebKit scroll jitter.
-            const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-            
-            if (typeof Lenis !== 'undefined' && !isSafari) {
+            const ua = navigator.userAgent;
+
+            // Detect Safari (includes iOS Safari) — they have native WebKit momentum scrolling.
+            // Running Lenis on Safari CONFLICTS with WebKit's native Metal compositor → causes jitter/stutter.
+            const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
+
+            // Detect old Edge (EdgeHTML engine) which also has issues with JS smooth scroll
+            const isEdgeLegacy = /Edge\/\d/.test(ua);
+
+            const useNativeScroll = isSafari || isEdgeLegacy;
+
+            if (typeof Lenis !== 'undefined' && !useNativeScroll) {
+                // Chrome, Brave, Firefox, new Edge (Chromium) — use Lenis
                 const lenis = new Lenis({
-                    duration: 0.9,
+                    duration: 0.85,
                     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                     smoothWheel: true,
-                    touchMultiplier: 1.0
+                    wheelMultiplier: 1.0,
+                    touchMultiplier: 1.0,
+                    infinite: false,
                 });
 
                 function raf(time) {
@@ -520,6 +528,13 @@
                 if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
                     gsap.registerPlugin(ScrollTrigger);
                     lenis.on('scroll', ScrollTrigger.update);
+                }
+            } else {
+                // Safari / iOS / Edge Legacy — use browser's native smooth scroll (fastest, no JS overhead)
+                document.documentElement.style.scrollBehavior = 'smooth';
+
+                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                    gsap.registerPlugin(ScrollTrigger);
                 }
             }
 
