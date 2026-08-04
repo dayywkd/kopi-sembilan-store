@@ -158,6 +158,26 @@
             display: block !important;
         }
 
+        /* Non-GPU Animation Optimization: Matikan translateY & perpendek durasi fade ke 0.2s linear */
+        html.no-gpu .reveal,
+        html.no-gpu .reveal-item {
+            transform: none !important;
+            transition: opacity 0.2s linear !important;
+            transition-delay: 0ms !important;
+        }
+        html.no-gpu .reveal-item:not(.is-visible),
+        html.no-gpu .reveal:not(.active) {
+            opacity: 0 !important;
+        }
+        html.no-gpu .reveal-item.is-visible,
+        html.no-gpu .reveal.active {
+            opacity: 1 !important;
+        }
+        html.no-gpu .img-zoom-parallax img {
+            transform: none !important;
+            transition: none !important;
+        }
+
         /* Hardware Layer Isolation: Isolasi layer render agar tidak memicu Full Page Repaint */
         #main-nav {
             -webkit-transform: translate3d(0,0,0);
