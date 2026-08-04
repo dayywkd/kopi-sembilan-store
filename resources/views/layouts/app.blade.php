@@ -158,20 +158,18 @@
             display: block !important;
         }
 
-        /* Non-GPU Animation Optimization: Matikan translateY & perpendek durasi fade ke 0.2s linear */
-        html.no-gpu .reveal,
-        html.no-gpu .reveal-item {
-            transform: none !important;
-            transition: opacity 0.2s linear !important;
+        /* Non-GPU Animation Optimization: Subtle 6px organic lift + 0.35s fade (Smooth & lightweight) */
+        html.no-gpu .reveal {
+            transform: translateY(6px) !important;
+            transition: opacity 0.35s ease-out, transform 0.35s ease-out !important;
             transition-delay: 0ms !important;
         }
-        html.no-gpu .reveal-item:not(.is-visible),
         html.no-gpu .reveal:not(.active) {
             opacity: 0 !important;
         }
-        html.no-gpu .reveal-item.is-visible,
         html.no-gpu .reveal.active {
             opacity: 1 !important;
+            transform: translateY(0) !important;
         }
         html.no-gpu .img-zoom-parallax img {
             transform: none !important;
