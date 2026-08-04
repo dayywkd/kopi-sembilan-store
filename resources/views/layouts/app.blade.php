@@ -663,20 +663,6 @@
                 }
             }
 
-            // Runtime frame benchmark — deteksi slow rendering setelah load
-            var frames = 0, slow = 0, last = performance.now();
-            function checkFrame(now) {
-                var dt = now - last; last = now; frames++;
-                if (dt > 50) slow++;
-                if (frames < 10) {
-                    requestAnimationFrame(checkFrame);
-                } else if (slow >= 5) {
-                    // Lebih dari 50% frame lambat → aktifkan mode ringan
-                    html.classList.add('perf-lite');
-                }
-            }
-            requestAnimationFrame(checkFrame);
-
             const checkoutSuccess = {{ session('checkout_success') ? 'true' : 'false' }};
             if (checkoutSuccess) {
                 localStorage.removeItem('cart');
