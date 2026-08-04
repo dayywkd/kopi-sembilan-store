@@ -428,19 +428,6 @@
 @section('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        // Video Smooth Start at Second 6
-        const heroVid = document.getElementById('hero-img-target');
-        if (heroVid) {
-            heroVid.currentTime = 6;
-            const playPromise = heroVid.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(() => {
-                    heroVid.muted = true;
-                    heroVid.play();
-                });
-            }
-        }
-
         // Scroll Animation Observer for Reveal Elements & Image Zoom
         const observerOptions = {
             threshold: 0.15,
