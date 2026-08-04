@@ -1,11 +1,10 @@
 #!/bin/sh
-set -e
 
 # Ensure SQLite database file exists on mounted volume
 if [ ! -f "/var/www/html/storage/database/database.sqlite" ]; then
     echo "--> Creating fresh SQLite database file..."
     touch /var/www/html/storage/database/database.sqlite
-    chown www-data:www-data /var/www/html/storage/database/database.sqlite
+    chown -R www-data:www-data /var/www/html/storage
     chmod 664 /var/www/html/storage/database/database.sqlite
 fi
 
@@ -20,5 +19,3 @@ echo "--> Optimizing Laravel caches..."
 php artisan config:cache || true
 php artisan route:cache || true
 php artisan view:cache || true
-
-exec /docker-entrypoint.sh "$@"

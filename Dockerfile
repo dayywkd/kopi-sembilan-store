@@ -24,9 +24,6 @@ RUN mkdir -p /var/www/html/storage/database \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache \
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Startup Entrypoint Script
-COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
-
-ENTRYPOINT ["docker-entrypoint.sh"]
-CMD ["php-fpm"]
+# Copy deployment startup script to ServersideUP entrypoint.d hook
+COPY docker-entrypoint.sh /etc/entrypoint.d/99-init.sh
+RUN chmod +x /etc/entrypoint.d/99-init.sh
