@@ -58,32 +58,78 @@
 <!-- Mobile Navigation Drawer & Background Overlay -->
 <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[2px] z-[52] hidden opacity-0 transition-opacity duration-300" onclick="toggleMobileMenu()"></div>
 
-<div id="mobile-menu" class="fixed top-0 right-0 h-full w-full sm:w-[380px] bg-[#FFFFFF] text-[#121212] z-[55] flex flex-col justify-between p-8 transition-transform duration-500 translate-x-full shadow-2xl border-l border-neutral-100">
-    <div class="flex justify-between items-center py-6 border-b border-neutral-200">
-        <span class="label-tiny opacity-60">Menu</span>
-        <button onclick="toggleMobileMenu()" class="material-symbols-outlined text-2xl hover:text-brand-accent transition-colors text-[#121212]">close</button>
+<div id="mobile-menu" class="fixed top-0 right-0 h-full w-full sm:w-[380px] bg-[#FFFFFF] text-[#121212] z-[55] flex flex-col p-0 transition-transform duration-500 translate-x-full shadow-2xl border-l border-neutral-100">
+
+    <!-- Header Drawer -->
+    <div class="flex justify-between items-center px-8 py-5 border-b border-neutral-200 shrink-0">
+        <span class="label-tiny tracking-[0.22em] opacity-50">MENU</span>
+        <button onclick="toggleMobileMenu()" class="material-symbols-outlined text-xl hover:opacity-50 transition-opacity text-[#121212]" style="font-size:20px;">close</button>
     </div>
-    <div class="flex flex-col gap-6 text-2xl font-display italic my-auto text-[#121212] pl-2">
-        <a onclick="toggleMobileMenu()" class="hover:text-brand-accent transition-colors py-2 border-b border-neutral-50" href="{{ route('shop') }}">{{ __trans('Belanja', 'Shop') }}</a>
-        <a onclick="toggleMobileMenu()" class="hover:text-brand-accent transition-colors py-2 border-b border-neutral-50" href="{{ route('about') }}">{{ __trans('Tentang', 'About') }}</a>
-        <a onclick="toggleMobileMenu()" class="hover:text-brand-accent transition-colors py-2" href="{{ route('wholesale') }}">{{ __trans('Kemitraan', 'Wholesale') }}</a>
+
+    <!-- Nav Links — mulai dari atas, rapat ke header -->
+    <div class="flex flex-col px-8 pt-6 pb-4 gap-0 shrink-0">
+        <a onclick="toggleMobileMenu()" href="{{ route('shop') }}"
+           class="font-display italic text-[2rem] font-bold text-[#121212] py-4 border-b border-neutral-100 hover:pl-2 transition-all duration-200 {{ Route::is('shop') ? 'opacity-100' : 'opacity-80 hover:opacity-100' }}">
+            {{ __trans('Belanja', 'Shop') }}
+        </a>
+        <a onclick="toggleMobileMenu()" href="{{ route('about') }}"
+           class="font-display italic text-[2rem] font-bold text-[#121212] py-4 border-b border-neutral-100 hover:pl-2 transition-all duration-200 {{ Route::is('about') ? 'opacity-100' : 'opacity-80 hover:opacity-100' }}">
+            {{ __trans('Tentang', 'About') }}
+        </a>
+        <a onclick="toggleMobileMenu()" href="{{ route('wholesale') }}"
+           class="font-display italic text-[2rem] font-bold text-[#121212] py-4 hover:pl-2 transition-all duration-200 {{ Route::is('wholesale') ? 'opacity-100' : 'opacity-80 hover:opacity-100' }}">
+            {{ __trans('Kemitraan', 'Wholesale') }}
+        </a>
     </div>
-    <div class="pt-6 border-t border-neutral-200 flex justify-between items-center text-[#121212]">
-        @auth
-            @if (Auth::user()->role === 'admin')
-                <a onclick="toggleMobileMenu()" href="/admin" class="label-tiny flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity text-[#121212]"><span class="material-symbols-outlined text-base">person</span> {{ __trans('Panel Admin', 'Admin Panel') }}</a>
+
+    <!-- Spacer: dorong footer ke bawah -->
+    <div class="flex-1"></div>
+
+    <!-- Footer Drawer -->
+    <div class="px-8 pb-8 shrink-0 space-y-4 border-t border-neutral-200 pt-5">
+        <!-- Account + Cart -->
+        <div class="flex justify-between items-center">
+            @auth
+                @if (Auth::user()->role === 'admin')
+                    <a onclick="toggleMobileMenu()" href="/admin"
+                       class="label-tiny flex items-center gap-2 text-[#121212] opacity-60 hover:opacity-100 transition-opacity">
+                        <span class="material-symbols-outlined text-base" style="font-size:16px;">person</span>
+                        {{ __trans('Panel Admin', 'Admin Panel') }}
+                    </a>
+                @else
+                    <a onclick="toggleMobileMenu()" href="{{ route('customer.dashboard') }}"
+                       class="label-tiny flex items-center gap-2 text-[#121212] opacity-60 hover:opacity-100 transition-opacity">
+                        <span class="material-symbols-outlined text-base" style="font-size:16px;">person</span>
+                        {{ __trans('Akun', 'Account') }}
+                    </a>
+                @endif
             @else
-                <a onclick="toggleMobileMenu()" href="{{ route('customer.dashboard') }}" class="label-tiny flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity text-[#121212]"><span class="material-symbols-outlined text-base">person</span> {{ __trans('Akun', 'Account') }}</a>
-            @endif
-        @else
-            <a onclick="toggleMobileMenu()" href="{{ route('login') }}" class="label-tiny flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity text-[#121212]"><span class="material-symbols-outlined text-base">person</span> {{ __trans('Masuk', 'Login') }}</a>
-        @endauth
-        <a onclick="toggleMobileMenu()" href="{{ route('cart.index') }}" class="label-tiny flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity text-[#121212]"><span class="material-symbols-outlined text-base">shopping_bag</span> {{ __trans('Keranjang', 'Bag') }}</a>
-    </div>
-    <div class="pt-4 border-t border-neutral-100 flex justify-center gap-4 text-xs font-semibold uppercase tracking-widest text-[#121212]" style="font-family: 'Inter', sans-serif;">
-        <a href="{{ route('lang.switch', 'id') }}" class="{{ App::getLocale() === 'id' ? 'text-black underline underline-offset-4' : 'text-neutral-400' }}">Bahasa</a>
-        <span class="text-neutral-300">/</span>
-        <a href="{{ route('lang.switch', 'en') }}" class="{{ App::getLocale() === 'en' ? 'text-black underline underline-offset-4' : 'text-neutral-400' }}">English</a>
+                <a onclick="toggleMobileMenu()" href="{{ route('login') }}"
+                   class="label-tiny flex items-center gap-2 text-[#121212] opacity-60 hover:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-base" style="font-size:16px;">person</span>
+                    {{ __trans('Masuk', 'Login') }}
+                </a>
+            @endauth
+
+            <a onclick="toggleMobileMenu()" href="{{ route('cart.index') }}"
+               class="label-tiny flex items-center gap-2 text-[#121212] opacity-60 hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-base" style="font-size:16px;">shopping_bag</span>
+                {{ __trans('Keranjang', 'Bag') }}
+            </a>
+        </div>
+
+        <!-- Language Switcher -->
+        <div class="flex items-center gap-3 text-[10px] font-bold tracking-[0.18em] uppercase" style="font-family: 'Inter', sans-serif;">
+            <a href="{{ route('lang.switch', 'id') }}"
+               class="{{ App::getLocale() === 'id' ? 'text-black underline underline-offset-4' : 'text-neutral-400 hover:text-black transition-colors' }}">
+                Bahasa
+            </a>
+            <span class="text-neutral-300">/</span>
+            <a href="{{ route('lang.switch', 'en') }}"
+               class="{{ App::getLocale() === 'en' ? 'text-black underline underline-offset-4' : 'text-neutral-400 hover:text-black transition-colors' }}">
+                English
+            </a>
+        </div>
     </div>
 </div>
 
