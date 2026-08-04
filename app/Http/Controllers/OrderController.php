@@ -426,14 +426,7 @@ class OrderController extends Controller
 
         $filename = 'invoice-' . strtolower($order->transaction_id) . '.pdf';
 
-        return response()->streamDownload(function () use ($pdf) {
-            echo $pdf->output();
-        }, $filename, [
-            'Content-Type' => 'application/pdf',
-            'Cache-Control' => 'no-cache, no-store, must-revalidate, max-age=0',
-            'Pragma' => 'no-cache',
-            'Expires' => '0',
-        ]);
+        return $pdf->download($filename);
     }
 
     public function showTrackingForm()
