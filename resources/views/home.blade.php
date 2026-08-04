@@ -85,26 +85,25 @@
     /* Scroll Reveal & Line Masking Effects */
     .reveal-item {
         opacity: 0;
-        transform: translateY(40px);
-        transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        will-change: transform, opacity;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
     }
     .reveal-item.is-visible {
         opacity: 1;
         transform: translateY(0);
     }
-    .delay-1 { transition-delay: 100ms; }
-    .delay-2 { transition-delay: 200ms; }
-    .delay-3 { transition-delay: 300ms; }
-    .delay-4 { transition-delay: 400ms; }
+    .delay-1 { transition-delay: 60ms; }
+    .delay-2 { transition-delay: 120ms; }
+    .delay-3 { transition-delay: 180ms; }
+    .delay-4 { transition-delay: 240ms; }
 
     /* Parallax Zoom Container */
     .img-zoom-parallax {
         overflow: hidden;
     }
     .img-zoom-parallax img {
-        transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        transform: scale(1.12);
+        transition: transform 0.9s ease-out;
+        transform: scale(1.08);
     }
     .img-zoom-parallax.is-visible img {
         transform: scale(1);
@@ -162,8 +161,14 @@
         </div>
     </div>
     
-    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200" style="transform: translateZ(0);">
-        <video id="hero-img-target" autoplay loop muted playsinline preload="metadata" class="absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-transform duration-1000" style="transform: translateZ(0);">
+    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
+        <video
+            id="hero-img-target"
+            autoplay loop muted playsinline
+            preload="none"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-95"
+            style="will-change: auto;"
+        >
             <source src="{{ asset('videos/home_loop.mp4') }}" type="video/mp4">
         </video>
         <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none"></div>
@@ -426,34 +431,37 @@
 
 @section('scripts')
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        // Scroll Animation Observer for Reveal Elements & Image Zoom
-        const observerOptions = {
-            threshold: 0.15,
-            rootMargin: "0px 0px -50px 0px"
-        };
-
+    // Tunggu semua resource selesai load (termasuk defer scripts) sebelum inisialisasi
+    window.addEventListener('load', () => {
+        // Scroll Reveal Observer
         const scrollObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible');
+                    // Lepas observer setelah visible agar tidak ada overhead
+                    scrollObserver.unobserve(entry.target);
                 }
             });
-        }, observerOptions);
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -40px 0px"
+        });
 
         document.querySelectorAll('.reveal-item, .img-zoom-parallax').forEach(el => {
             scrollObserver.observe(el);
         });
 
-        // GSAP ScrollTrigger Effects (If Available)
+        // GSAP ScrollTrigger — hanya aktif jika GSAP sudah ter-load
         if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
             gsap.to("#hero-img-target", {
                 scale: 1,
+                ease: "none",
                 scrollTrigger: {
                     trigger: ".img-zoom-parallax",
                     start: "top bottom",
                     end: "bottom top",
-                    scrub: 1
+                    scrub: 2
                 }
             });
         }
