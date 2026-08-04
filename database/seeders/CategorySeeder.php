@@ -13,12 +13,12 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
+        // Clean up legacy dummy categories if present
+        Category::whereIn('slug', ['gear', 'subscriptions', 'roast-profile', 'single-origin', 'espresso-blends'])->delete();
+
         $categories = [
-            'SINGLE ORIGIN',
-            'ESPRESSO BLENDS',
-            'ROAST PROFILE',
-            'GEAR',
-            'SUBSCRIPTIONS'
+            'ESPRESSO',
+            'FILTER'
         ];
 
         foreach ($categories as $cat) {
