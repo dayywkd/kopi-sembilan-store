@@ -99,7 +99,40 @@
             }
         };
     </script>
-    
+
+    <!-- Deteksi GPU / Hardware Acceleration — jalankan SEBELUM render -->
+    <script>
+    (function() {
+        var lite = false;
+
+        // 1. Cek prefers-reduced-motion (low-power mode / aksesibilitas)
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            lite = true;
+        }
+
+        // 2. WebGL check — jika GPU tidak tersedia atau pakai software renderer
+        try {
+            var canvas = document.createElement('canvas');
+            var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            if (!gl) {
+                lite = true;
+            } else {
+                var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+                if (dbg) {
+                    var renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '';
+                    if (/swiftshader|llvmpipe|software|microsoft basic/i.test(renderer)) {
+                        lite = true;
+                    }
+                }
+            }
+        } catch(e) { lite = true; }
+
+        if (lite) {
+            document.documentElement.classList.add('perf-lite');
+        }
+    })();
+    </script>
+
     <style>
         /* Base Layout */
         html {
@@ -159,6 +192,44 @@
         .animate-cart-shake {
             animation: cart-shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
             transform-origin: bottom center;
+        }
+
+        /* ═══ PERF-LITE MODE ═══
+           Aktif otomatis jika hardware acceleration mati.
+           Semua animasi beralih ke opacity-only (CPU-friendly, tanpa transform).
+        */
+        html.perf-lite .reveal,
+        html.perf-lite .reveal-item,
+        html.perf-lite .img-zoom-parallax img {
+            transform: none !important;
+            transition: opacity 0.4s ease-out !important;
+            will-change: auto !important;
+            backface-visibility: unset !important;
+            -webkit-backface-visibility: unset !important;
+        }
+        html.perf-lite .reveal.active,
+        html.perf-lite .reveal-item.is-visible {
+            opacity: 1 !important;
+        }
+        /* Matikan marquee animation di CPU mode */
+        html.perf-lite .marquee-content {
+            animation: none !important;
+        }
+        /* Sembunyikan video di CPU mode, tampilkan poster/background */
+        html.perf-lite video {
+            display: none !important;
+        }
+        /* Zoom parallax matikan scale */
+        html.perf-lite .img-zoom-parallax img {
+            transform: scale(1) !important;
+        }
+        /* Matikan hover transform berat */
+        html.perf-lite .product-card-lasolana:hover {
+            transform: none !important;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+        }
+        html.perf-lite .product-card-lasolana img {
+            transition: none !important;
         }
     </style>
     @yield('styles')
@@ -504,21 +575,24 @@
             showToast(toastMsg);
         }
 
-        // ─── Smooth Scroll Setup (Cross-Browser Safe) ───
+        // ─── Smooth Scroll Setup (Cross-Browser Safe + GPU-Aware) ───
         document.addEventListener('DOMContentLoaded', () => {
             const ua = navigator.userAgent;
+            const html = document.documentElement;
 
-            // Detect Safari (includes iOS Safari) — they have native WebKit momentum scrolling.
-            // Running Lenis on Safari CONFLICTS with WebKit's native Metal compositor → causes jitter/stutter.
+            // Cek apakah GPU lite mode aktif (diset oleh script deteksi di <head>)
+            const isPerfLite = html.classList.contains('perf-lite');
+
+            // Detect Safari (WebKit native momentum scroll — lebih baik dari Lenis)
             const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
-
-            // Detect old Edge (EdgeHTML engine) which also has issues with JS smooth scroll
+            // Detect Edge Legacy (EdgeHTML, bukan Chromium)
             const isEdgeLegacy = /Edge\/\d/.test(ua);
 
-            const useNativeScroll = isSafari || isEdgeLegacy;
+            // Jika GPU mati ATAU Safari ATAU Edge lama → pakai native scroll, matikan semua JS scroll
+            const useNativeScroll = isPerfLite || isSafari || isEdgeLegacy;
 
-            if (typeof Lenis !== 'undefined' && !useNativeScroll) {
-                // Chrome, Brave, Firefox, new Edge (Chromium) — use Lenis
+            if (!isPerfLite && typeof Lenis !== 'undefined' && !useNativeScroll) {
+                // Chromium (Chrome, Brave, Firefox, Edge Chromium) dengan GPU aktif → Lenis
                 const lenis = new Lenis({
                     duration: 0.85,
                     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -539,12 +613,29 @@
                     lenis.on('scroll', ScrollTrigger.update);
                 }
             } else {
-                // Safari / iOS / Edge Legacy — use browser's native smooth scroll (fastest, no JS overhead)
+                // CPU mode / Safari / Edge Legacy → native scroll saja
                 document.documentElement.style.scrollBehavior = 'smooth';
-
-                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                // GSAP ScrollTrigger tetap bisa aktif tapi tanpa scrub/parallax berat
+                if (!isPerfLite && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
                     gsap.registerPlugin(ScrollTrigger);
                 }
+            }
+
+            // Benchmark runtime: ukur frame time setelah DOMContentLoaded
+            // Jika frame > 50ms, kemungkinan CPU rendering → aktifkan perf-lite
+            if (!isPerfLite) {
+                var frames = 0, slow = 0, last = performance.now();
+                function checkFrame(now) {
+                    var dt = now - last; last = now; frames++;
+                    if (dt > 50) slow++;
+                    if (frames < 10) {
+                        requestAnimationFrame(checkFrame);
+                    } else if (slow >= 4) {
+                        // Lebih dari 40% frame lambat → aktifkan mode ringan
+                        html.classList.add('perf-lite');
+                    }
+                }
+                requestAnimationFrame(checkFrame);
             }
 
             const checkoutSuccess = {{ session('checkout_success') ? 'true' : 'false' }};
