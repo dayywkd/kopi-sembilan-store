@@ -12,8 +12,8 @@ ENV AUTORUN_ENABLED=true \
 # Copy application source code
 COPY --chown=www-data:www-data . /var/www/html
 
-# Install Production Dependencies
-RUN composer install --no-dev --optimize-autoloader --no-interaction
+# Install Production Dependencies without build-time scripts
+RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
 
 # Create necessary directories & set permissions
 RUN mkdir -p /var/www/html/storage/database \
