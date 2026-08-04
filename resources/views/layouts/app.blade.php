@@ -85,13 +85,13 @@
                         "headline-md": ["Adelle Sans Ara", "Outfit", "sans-serif"],
                         "body-lg": ["Outfit", "sans-serif"],
                         "body-md": ["Outfit", "sans-serif"],
-                        "label-caps": ["Outfit", "sans-serif"]
                     }
                 }
             }
-        }
+        };
     </script>
     
+    <style>
         /* Safari & Edge Hardware Acceleration & Smooth Compositing Fixes */
         html {
             scroll-behavior: smooth;
