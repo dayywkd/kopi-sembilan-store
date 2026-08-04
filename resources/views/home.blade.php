@@ -162,13 +162,15 @@
     </div>
     
     <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
-        <img
+        <video
             id="hero-img-target"
-            src="{{ asset('images/hero_default.jpg') }}"
-            alt="Toko Kopi Sembilan Specialty Espresso Extraction"
-            class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700"
-            loading="eager"
-        />
+            autoplay loop muted playsinline
+            poster="{{ asset('images/hero_default.jpg') }}"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-transform duration-700"
+        >
+            <source src="{{ asset('videos/home_loop.mp4') }}" type="video/mp4">
+            <img src="{{ asset('images/hero_default.jpg') }}" alt="Toko Kopi Sembilan Specialty Coffee" class="w-full h-full object-cover">
+        </video>
         <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none"></div>
     </div>
 </section>
