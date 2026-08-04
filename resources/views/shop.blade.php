@@ -41,16 +41,7 @@
 @endsection
 
 @section('content')
-@php
-    $categoryImages = [
-        'espresso' => 'images/products/geisha_obsidian.jpg',
-        'espresso-blends' => 'images/products/sembilan_zero.jpg',
-        'filter' => 'images/products/sembilan_zero.jpg',
-        'roast-profile' => 'images/products/nebula_eclipse.jpg',
-        'gear' => 'images/products/copper_dripper.jpg',
-        'subscriptions' => 'images/products/subscription.jpg',
-    ];
-@endphp
+
 
 <main class="pt-32 pb-24 min-h-screen bg-white">
     <div class="max-w-7xl mx-auto px-6 sm:px-12">
