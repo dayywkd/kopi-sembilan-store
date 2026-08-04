@@ -437,8 +437,7 @@
 
 @section('scripts')
 <script>
-    // Tunggu semua resource selesai load (termasuk defer scripts) sebelum inisialisasi
-    window.addEventListener('load', () => {
+    document.addEventListener('DOMContentLoaded', () => {
         // Scroll Reveal Observer
         const scrollObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
