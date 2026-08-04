@@ -194,42 +194,71 @@
             transform-origin: bottom center;
         }
 
-        /* ═══ PERF-LITE MODE ═══
-           Aktif otomatis jika hardware acceleration mati.
-           Semua animasi beralih ke opacity-only (CPU-friendly, tanpa transform).
-        */
-        html.perf-lite .reveal,
-        html.perf-lite .reveal-item,
-        html.perf-lite .img-zoom-parallax img {
-            transform: none !important;
-            transition: opacity 0.4s ease-out !important;
+        /* ═══════════════════════════════════════════════════
+           PERF-LITE MODE — Aktif otomatis jika GPU mati
+           Prinsip: TIDAK ADA transform, TIDAK ADA animasi berat.
+           Hanya opacity fade tipis saja. Website tetap terlihat
+           bagus dan berfungsi 100% di CPU-only rendering.
+           ═══════════════════════════════════════════════════ */
+
+        /* 1. Matikan SEMUA transition & animasi secara global */
+        html.perf-lite *,
+        html.perf-lite *::before,
+        html.perf-lite *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            transition-delay: 0ms !important;
             will-change: auto !important;
+            transform: none !important;
+            -webkit-transform: none !important;
             backface-visibility: unset !important;
             -webkit-backface-visibility: unset !important;
         }
-        html.perf-lite .reveal.active,
-        html.perf-lite .reveal-item.is-visible {
+
+        /* 2. Semua reveal item — langsung terlihat tanpa delay */
+        html.perf-lite .reveal,
+        html.perf-lite .reveal-item,
+        html.perf-lite .img-zoom-parallax img {
             opacity: 1 !important;
+            transform: none !important;
         }
-        /* Matikan marquee animation di CPU mode */
+
+        /* 3. Fade tipis khusus elemen yang masuk viewport (tetap ada efek, tapi super ringan) */
+        html.perf-lite .reveal-item:not(.is-visible),
+        html.perf-lite .reveal:not(.active) {
+            opacity: 0 !important;
+            transition: opacity 0.25s ease !important;
+        }
+        html.perf-lite .reveal-item.is-visible,
+        html.perf-lite .reveal.active {
+            opacity: 1 !important;
+            transition: opacity 0.25s ease !important;
+        }
+
+        /* 4. Hover hanya boleh opacity/warna — TIDAK ada transform */
+        html.perf-lite a,
+        html.perf-lite button,
+        html.perf-lite .btn-lasolana-dark,
+        html.perf-lite .btn-lasolana-outline,
+        html.perf-lite .product-card-lasolana,
+        html.perf-lite .product-card-lasolana img {
+            transform: none !important;
+            transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease !important;
+            box-shadow: none !important;
+        }
+
+        /* 5. Matikan marquee — tampilkan teks statis */
         html.perf-lite .marquee-content {
             animation: none !important;
-        }
-        /* Sembunyikan video di CPU mode, tampilkan poster/background */
-        html.perf-lite video {
-            display: none !important;
-        }
-        /* Zoom parallax matikan scale */
-        html.perf-lite .img-zoom-parallax img {
-            transform: scale(1) !important;
-        }
-        /* Matikan hover transform berat */
-        html.perf-lite .product-card-lasolana:hover {
             transform: none !important;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+            white-space: normal !important;
+            display: block !important;
         }
-        html.perf-lite .product-card-lasolana img {
-            transition: none !important;
+
+        /* 6. Pastikan scroll lancar tanpa JS scroll library */
+        html.perf-lite {
+            scroll-behavior: auto !important;
         }
     </style>
     @yield('styles')
@@ -583,16 +612,30 @@
             // Cek apakah GPU lite mode aktif (diset oleh script deteksi di <head>)
             const isPerfLite = html.classList.contains('perf-lite');
 
-            // Detect Safari (WebKit native momentum scroll — lebih baik dari Lenis)
+            if (isPerfLite) {
+                // ── PERF-LITE: mode super ringan ──
+                // Tidak ada Lenis, tidak ada GSAP, tidak ada rAF loop berat.
+                // Scroll = native browser. Animasi = opacity fade 0.25s via CSS saja.
+                // IntersectionObserver ringan untuk trigger fade masuk.
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting) {
+                            e.target.classList.add('is-visible', 'active');
+                            obs.unobserve(e.target);
+                        }
+                    });
+                }, { threshold: 0.05 });
+                document.querySelectorAll('.reveal, .reveal-item').forEach(el => obs.observe(el));
+                return; // Selesai. Tidak ada lagi yang perlu dijalankan.
+            }
+
+            // ── MODE NORMAL (GPU aktif) ──
             const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
-            // Detect Edge Legacy (EdgeHTML, bukan Chromium)
             const isEdgeLegacy = /Edge\/\d/.test(ua);
+            const useNativeScroll = isSafari || isEdgeLegacy;
 
-            // Jika GPU mati ATAU Safari ATAU Edge lama → pakai native scroll, matikan semua JS scroll
-            const useNativeScroll = isPerfLite || isSafari || isEdgeLegacy;
-
-            if (!isPerfLite && typeof Lenis !== 'undefined' && !useNativeScroll) {
-                // Chromium (Chrome, Brave, Firefox, Edge Chromium) dengan GPU aktif → Lenis
+            if (typeof Lenis !== 'undefined' && !useNativeScroll) {
+                // Chromium (Chrome, Brave, Firefox, Edge Chromium) → Lenis penuh
                 const lenis = new Lenis({
                     duration: 0.85,
                     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -613,30 +656,26 @@
                     lenis.on('scroll', ScrollTrigger.update);
                 }
             } else {
-                // CPU mode / Safari / Edge Legacy → native scroll saja
+                // Safari / Edge Legacy → native smooth scroll
                 document.documentElement.style.scrollBehavior = 'smooth';
-                // GSAP ScrollTrigger tetap bisa aktif tapi tanpa scrub/parallax berat
-                if (!isPerfLite && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
                     gsap.registerPlugin(ScrollTrigger);
                 }
             }
 
-            // Benchmark runtime: ukur frame time setelah DOMContentLoaded
-            // Jika frame > 50ms, kemungkinan CPU rendering → aktifkan perf-lite
-            if (!isPerfLite) {
-                var frames = 0, slow = 0, last = performance.now();
-                function checkFrame(now) {
-                    var dt = now - last; last = now; frames++;
-                    if (dt > 50) slow++;
-                    if (frames < 10) {
-                        requestAnimationFrame(checkFrame);
-                    } else if (slow >= 4) {
-                        // Lebih dari 40% frame lambat → aktifkan mode ringan
-                        html.classList.add('perf-lite');
-                    }
+            // Runtime frame benchmark — deteksi slow rendering setelah load
+            var frames = 0, slow = 0, last = performance.now();
+            function checkFrame(now) {
+                var dt = now - last; last = now; frames++;
+                if (dt > 50) slow++;
+                if (frames < 10) {
+                    requestAnimationFrame(checkFrame);
+                } else if (slow >= 5) {
+                    // Lebih dari 50% frame lambat → aktifkan mode ringan
+                    html.classList.add('perf-lite');
                 }
-                requestAnimationFrame(checkFrame);
             }
+            requestAnimationFrame(checkFrame);
 
             const checkoutSuccess = {{ session('checkout_success') ? 'true' : 'false' }};
             if (checkoutSuccess) {
