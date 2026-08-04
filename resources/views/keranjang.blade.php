@@ -198,8 +198,8 @@
             html += `
                 <div id="cart-row-${item.id}-${sizeKey}" class="grid grid-cols-12 py-6 border-b border-[#E5E7EB] items-center hover:bg-brand-cream transition-colors duration-75">
                     <div class="col-span-12 md:col-span-6 flex items-center space-x-6 mb-4 md:mb-0">
-                        <div class="w-24 h-32 bg-brand-cream border border-[#E5E7EB] overflow-hidden flex-shrink-0">
-                            <img class="w-full h-full object-cover" src="${item.image}" alt="${item.name}">
+                        <div class="w-24 h-32 bg-white border border-[#E5E7EB] overflow-hidden flex-shrink-0 flex items-center justify-center p-2">
+                            <img class="w-full h-full object-contain" src="${item.image}" alt="${item.name}">
                         </div>
                         <div>
                             <h3 class="font-display text-xl uppercase italic text-[#121212]">${item.name}</h3>

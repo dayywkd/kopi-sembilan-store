@@ -27,3 +27,5 @@ Thumbs.db
 /blueprint/
 /*.html
 /scratch/
+
+.vercel

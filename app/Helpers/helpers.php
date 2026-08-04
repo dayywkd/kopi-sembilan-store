@@ -2,6 +2,7 @@
 
 if (!function_exists('__trans')) {
     function __trans($id, $en) {
-        return \Illuminate\Support\Facades\App::getLocale() === 'en' ? $en : $id;
+        $locale = session('locale', \Illuminate\Support\Facades\App::getLocale());
+        return $locale === 'en' ? $en : $id;
     }
 }

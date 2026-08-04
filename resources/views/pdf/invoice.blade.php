@@ -290,7 +290,6 @@
                     <div class="info-name">TOKO KOPI SEMBILAN</div>
                     <div class="info-detail">Kutorejo, Kec. Tuban, Kabupaten Tuban</div>
                     <div class="info-detail">Jawa Timur 62311, Indonesia</div>
-                    <div class="info-detail">Email: info@tokokopisembilan.com</div>
                     <div class="info-detail">WA: +62 853-3668-8839</div>
                 </div>
             </td>
@@ -300,6 +299,7 @@
                     <div class="info-name">{{ trim($order->first_name . ' ' . $order->last_name) }}</div>
                     <div class="info-detail">Email: {{ $order->email }}</div>
                     <div class="info-detail">Metode Pembayaran: <strong>{{ $order->payment_method }}</strong></div>
+                    <div class="info-detail">Kurir / Pengiriman: <strong>{{ $order->shipping_service ?: ($order->courier ?: 'Ambil di Toko (Local Pickup)') }}</strong></div>
                     <div class="info-detail address-divider">
                         <strong>Alamat Tujuan:</strong><br>
                         {{ $order->shipping_address }}<br>
