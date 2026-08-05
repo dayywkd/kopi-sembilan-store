@@ -421,8 +421,8 @@
             
             html += `
                 <div class="flex gap-4 items-center text-[#121212]">
-                    <div class="w-16 h-20 bg-brand-cream border border-[#E5E7EB] overflow-hidden flex-shrink-0">
-                        <img class="w-full h-full object-cover" src="${item.image}" alt="${item.name}">
+                    <div class="w-16 h-20 bg-white border border-[#E5E7EB] overflow-hidden flex-shrink-0 flex items-center justify-center p-0.5">
+                        <img class="w-full h-full object-contain" src="${item.image}" alt="${item.name}">
                     </div>
                     <div class="flex-grow flex flex-col justify-between">
                         <div>

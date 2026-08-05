@@ -532,7 +532,15 @@
                         <label for="payment-proof" class="flex min-h-36 cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-neutral-300 bg-neutral-50 px-5 py-6 text-center transition-colors hover:border-[#121212] focus-within:border-[#121212]">
                             <span class="material-symbols-outlined text-3xl text-neutral-400">upload_file</span>
                             <span id="payment-proof-label" class="font-sans text-sm font-semibold text-[#121212]">
-                                {{ $order->payment_proof_path ? __trans('Pilih file baru untuk mengganti', 'Choose a new file to replace') : __trans('Pilih foto bukti transfer atau QRIS', 'Choose transfer or QRIS proof photo') }}
+                                @if ($order->payment_proof_path)
+                                    {{ __trans('Pilih file baru untuk mengganti', 'Choose a new file to replace') }}
+                                @else
+                                    @if ($order->payment_method === 'QRIS')
+                                        {{ __trans('Pilih foto bukti QRIS', 'Choose QRIS proof photo') }}
+                                    @else
+                                        {{ __trans('Pilih foto bukti transfer', 'Choose bank transfer proof photo') }}
+                                    @endif
+                                @endif
                             </span>
                             <span class="font-sans text-[10px] uppercase text-neutral-400">JPG, PNG, WEBP, PDF · MAX 4 MB</span>
 
@@ -567,13 +575,13 @@
                     <div class="space-y-5">
                         @foreach ($order->items as $item)
                         <div class="flex gap-4 items-center">
-                            <div class="w-14 h-18 bg-brand-cream border border-[#E5E7EB] overflow-hidden flex-shrink-0" style="height:72px;width:56px;">
+                            <div class="w-14 h-18 bg-white border border-[#E5E7EB] overflow-hidden flex-shrink-0 flex items-center justify-center p-0.5" style="height:72px;width:56px;">
                                 @if ($item->product)
-                                    <img class="w-full h-full object-cover"
+                                    <img class="w-full h-full object-contain"
                                          src="{{ $item->product->image_url }}"
                                          alt="{{ $item->product_name }}">
                                 @else
-                                    <img class="w-full h-full object-cover"
+                                    <img class="w-full h-full object-contain"
                                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb1xpGK5YLtJgXI-Ej1XU8ac6A9zyZ3XMT2g1GnouDhIOXyC-Fh84tjYy6_XxxAxnRgIQNWAC7YknFDTODxK-LmO33YfLZkTikQ2NqiTIx13hRNaJ_l5JBC_6eXsTpsGE5SaZhf-jW8qhKaqWnrC6r0exbZgrfWGpxCAKsHrS3IGSDSs8d2qdXT1iynwNKSuA0ZasXNXXWld-R4vJZkRF5jPsQlHUonMDp1PeAJAQdY4q6g0xNazyE_dgGTy_s46dg1Fdd0H1og7w"
                                          alt="{{ $item->product_name }}">
                                 @endif
