@@ -67,28 +67,32 @@
         @php
             $faqs = [
                 [
-                    'q' => 'Bagaimana cara melakukan pemesanan di Toko Kopi Sembilan?',
-                    'a' => 'Pilih biji kopi pilihan Anda di menu Shop, tentukan ukuran kemasan dan ukuran gilingan (grind size), masukkan ke keranjang belanja, lalu klik checkout. Setelah mengisi alamat lengkap, Anda dapat memilih metode pembayaran Bank Transfer atau QRIS.'
+                    'q' => __trans('Bagaimana cara melakukan pemesanan di Toko Kopi Sembilan?', 'How do I place an order at Toko Kopi Sembilan?'),
+                    'a' => __trans('Pilih biji kopi pilihan Anda di menu Shop, tentukan ukuran kemasan dan ukuran gilingan (grind size), masukkan ke keranjang belanja, lalu klik checkout. Setelah mengisi alamat lengkap, Anda dapat memilih metode pembayaran Bank Transfer atau QRIS.', 'Select your preferred coffee beans in the Shop menu, choose the bag size and grind size, add to bag, then click checkout. After filling out your shipping address, you can choose Bank Transfer or QRIS payment method.')
                 ],
                 [
-                    'q' => 'Apakah biji kopi di sini fresh roasted?',
-                    'a' => 'Ya, kami menerapkan sistem fresh roast. Semua pesanan biji kopi akan dipanggang dan dikemas secara khusus oleh tim roaster kami setelah pembayaran Anda terverifikasi, untuk memastikan aroma dan kesegaran rasa terbaik tetap terjaga.'
+                    'q' => __trans('Apakah biji kopi di sini fresh roasted?', 'Are the coffee beans freshly roasted?'),
+                    'a' => __trans('Ya, kami menerapkan sistem fresh roast. Semua pesanan biji kopi akan dipanggang dan dikemas secara khusus oleh tim roaster kami setelah pembayaran Anda terverifikasi, untuk memastikan aroma dan kesegaran rasa terbaik tetap terjaga.', 'Yes, we practice fresh roasting. All coffee bean orders are roasted and packed specially by our roastery team after your payment is verified to ensure peak aroma and flavor freshness.')
                 ],
                 [
-                    'q' => 'Berapa lama proses verifikasi pembayaran & pengemasan?',
-                    'a' => 'Verifikasi pembayaran dan pengemasan (termasuk proses roasting biji kopi) memakan waktu maksimal 1x24 jam setelah Anda mengonfirmasi pembayaran Anda kepada tim admin kami.'
+                    'q' => __trans('Apakah Toko Kopi Sembilan melayani pengiriman luar negeri (International Shipping)?', 'Does Toko Kopi Sembilan offer international shipping?'),
+                    'a' => __trans('Pemesanan otomatis melalui website saat ini khusus untuk wilayah Indonesia. Jika Anda berada di luar negeri dan ingin memesan, silakan hubungi admin kami terlebih dahulu via WhatsApp untuk berdiskusi mengenai ketersediaan dan opsi pengiriman Anda.', 'Automated ordering via our website currently supports destinations within Indonesia. If you are located overseas and wish to place an order, please contact our admin first via WhatsApp to discuss shipping options and availability.')
                 ],
                 [
-                    'q' => 'Bagaimana cara mengonfirmasi pembayaran saya?',
-                    'a' => 'Setelah melakukan transfer bank atau scan QRIS, silakan masuk ke halaman pelacakan pesanan atau pembayaran Anda, lalu klik tombol hijau "Kirim Bukti via WhatsApp". Anda akan diarahkan langsung ke WhatsApp admin kami untuk mengirimkan foto bukti transfer Anda secara instan.'
+                    'q' => __trans('Berapa lama proses verifikasi pembayaran & pengemasan?', 'How long does payment verification & packing take?'),
+                    'a' => __trans('Verifikasi pembayaran dan pengemasan (termasuk proses roasting biji kopi) memakan waktu maksimal 1x24 jam setelah Anda mengonfirmasi pembayaran Anda kepada tim admin kami.', 'Payment verification and packing (including bean roasting) takes a maximum of 1x24 hours after you confirm payment to our admin team.')
                 ],
                 [
-                    'q' => 'Apakah pesanan saya bisa diambil langsung di toko (Local Pickup)?',
-                    'a' => 'Tentu saja! Saat berada di halaman checkout, Anda dapat memilih opsi pengiriman "Ambil di Toko (Local Pickup)". Opsi ini gratis biaya pengiriman, dan pesanan Anda bisa diambil di Roastery kami di Kutorejo, Tuban setelah status pesanan berubah menjadi "Packing".'
+                    'q' => __trans('Bagaimana cara mengonfirmasi pembayaran saya?', 'How do I confirm my payment?'),
+                    'a' => __trans('Setelah melakukan transfer bank atau scan QRIS, silakan masuk ke halaman pelacakan pesanan atau pembayaran Anda, lalu klik tombol hijau "Kirim Bukti via WhatsApp". Anda akan diarahkan langsung ke WhatsApp admin kami untuk mengirimkan foto bukti transfer Anda secara instan.', 'After transferring or scanning QRIS, go to your order tracking or payment page, then click "Send Proof via WhatsApp". You will be redirected to our admin WhatsApp to send your transfer receipt image instantly.')
                 ],
                 [
-                    'q' => 'Kurir pengiriman apa saja yang didukung?',
-                    'a' => 'Kami bekerja sama dengan berbagai layanan kurir pengiriman terpercaya di Indonesia (seperti JNE, J&T, Sicepat, dll.) untuk menjamin paket biji kopi Anda sampai dengan aman dan tepat waktu di seluruh pelosok wilayah Indonesia.'
+                    'q' => __trans('Apakah pesanan saya bisa diambil langsung di toko (Local Pickup)?', 'Can I pick up my order directly at the store (Local Pickup)?'),
+                    'a' => __trans('Tentu saja! Saat berada di halaman checkout, Anda dapat memilih opsi pengiriman "Ambil di Toko (Local Pickup)". Opsi ini gratis biaya pengiriman, dan pesanan Anda bisa diambil di Roastery kami di Kutorejo, Tuban setelah status pesanan berubah menjadi "Packing".', 'Of course! On the checkout page, select "Store Pickup (Local Pickup)". This option has no shipping fee, and your order can be picked up at our Roastery in Kutorejo, Tuban once the status updates to "Packing".')
+                ],
+                [
+                    'q' => __trans('Kurir pengiriman apa saja yang didukung?', 'Which delivery couriers are supported?'),
+                    'a' => __trans('Kami bekerja sama dengan berbagai layanan kurir pengiriman terpercaya di Indonesia (seperti JNE, J&T, Sicepat, dll.) untuk menjamin paket biji kopi Anda sampai dengan aman dan tepat waktu di seluruh pelosok wilayah Indonesia.', 'We partner with trusted Indonesian shipping couriers (JNE, J&T, Sicepat, etc.) to ensure your coffee package arrives safely and promptly across Indonesia.')
                 ]
             ];
         @endphp

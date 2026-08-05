@@ -169,6 +169,19 @@
                                     </div>
                                 </label>
                             </div>
+
+                            <!-- International Shipping Notice Banner -->
+                            <div class="mt-2 bg-brand-cream/80 border border-neutral-200 p-4 font-sans text-[#121212] text-xs flex items-start gap-3">
+                                <span class="material-symbols-outlined text-neutral-600 text-lg flex-shrink-0 mt-0.5">language</span>
+                                <div class="leading-relaxed text-[11px] text-neutral-600">
+                                    <span class="font-bold uppercase tracking-wider text-[10px] text-neutral-500 block mb-0.5">{{ __trans('Pengiriman Luar Negeri / International Shipping', 'International Shipping') }}</span>
+                                    <span>{{ __trans('Pemesanan otomatis di website saat ini khusus wilayah Indonesia. Jika Anda berada di luar negeri dan ingin memesan, silakan ', 'Automated checkout currently supports destinations within Indonesia. If you are located overseas and wish to order, please ') }}</span>
+                                    <a href="https://wa.me/6285336688839?text=Halo%20Toko%20Kopi%20Sembilan%2C%20saya%20berada%20di%20luar%20negeri%20dan%20ingin%20berdiskusi%20mengenai%20pemesanan%20kopi..." target="_blank" rel="noopener noreferrer" class="text-[#121212] underline hover:text-brand-accent transition-colors">
+                                        {{ __trans('diskusi dengan Admin via WhatsApp', 'discuss with Admin via WhatsApp') }}
+                                    </a>
+                                    <span> {{ __trans('terlebih dahulu.', 'first.') }}</span>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Address field container -->
