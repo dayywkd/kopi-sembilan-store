@@ -158,20 +158,21 @@
             display: block !important;
         }
 
-        /* Non-GPU Mode Compressed Micro-Animation: 4px micro-lift + 0.25s ultra-fast fade (Hardware composited translate3d) */
-        html.no-gpu .reveal {
-            opacity: 0;
-            transform: translate3d(0, 4px, 0) !important;
-            transition: opacity 0.25s ease-out, transform 0.25s ease-out !important;
-            transition-delay: 0ms !important;
-        }
-        html.no-gpu .reveal.active {
+        /* Non-GPU Mode: 100% Statis — Tanpa Fade-In, Tanpa Transform, Langsung Tampil Instan (0% CPU Overhead) */
+        html.no-gpu .reveal,
+        html.no-gpu .reveal-item {
             opacity: 1 !important;
-            transform: translate3d(0, 0, 0) !important;
+            transform: none !important;
+            transition: none !important;
+            transition-delay: 0ms !important;
         }
         html.no-gpu .img-zoom-parallax img {
             transform: none !important;
             transition: none !important;
+        }
+        html.no-gpu .marquee-content {
+            animation: none !important;
+            transform: none !important;
         }
         html.no-gpu .marquee-content {
             animation: none !important;
@@ -608,26 +609,16 @@
                 hasGPU = false;
             }
 
-            // Inisialisasi Lenis dengan kompresi konfigurasi khusus Non-GPU
-            if (typeof Lenis !== 'undefined' && !isSafari) {
-                const lenisConfig = hasGPU ? {
+            // Jika GPU aktif dan bukan Safari -> Jalankan Lenis & GSAP
+            if (hasGPU && typeof Lenis !== 'undefined' && !isSafari) {
+                const lenis = new Lenis({
                     duration: 0.9,
                     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                     smoothWheel: true,
                     wheelMultiplier: 1.0,
                     touchMultiplier: 1.0,
                     infinite: false,
-                } : {
-                    // Compressed Ultra-Lightweight Config untuk Non-GPU Mode:
-                    duration: 0.35,       // Durasi dipangkas ke 0.35s (kalkulasi CPU 4x lebih cepat)
-                    lerp: 0.15,           // Interpolasi ringan & responsif
-                    smoothWheel: true,
-                    wheelMultiplier: 0.85,
-                    touchMultiplier: 0,   // Touch device 100% native
-                    infinite: false,
-                };
-
-                const lenis = new Lenis(lenisConfig);
+                });
 
                 function raf(time) {
                     lenis.raf(time);
@@ -635,12 +626,12 @@
                 }
                 requestAnimationFrame(raf);
 
-                if (hasGPU && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
                     gsap.registerPlugin(ScrollTrigger);
                     lenis.on('scroll', ScrollTrigger.update);
                 }
             } else {
-                // Fallback Native Smooth Scroll
+                // Jika GPU dimatikan -> Gunakan Native Browser Scroll (0% JS CPU Overhead)
                 document.documentElement.style.scrollBehavior = 'smooth';
             }
 
