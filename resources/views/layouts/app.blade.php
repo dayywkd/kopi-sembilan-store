@@ -180,9 +180,25 @@
         html.no-gpu #image-lightbox-modal {
             background-color: rgba(12, 12, 12, 0.98) !important;
         }
-        html.no-gpu .bg-white\/90,
-        html.no-gpu .bg-white\/80 {
-            background-color: #FFFFFF !important;
+
+        /* Garansi 100% Kontras Teks Tombol Utama di Mode Non-GPU */
+        html.no-gpu #checkout-btn,
+        html.no-gpu #add-to-bag-btn,
+        html.no-gpu #upload-proof-btn,
+        html.no-gpu #pay-button,
+        html.no-gpu .btn-primary-action {
+            background-color: #121212 !important;
+            color: #FFFFFF !important;
+            border-color: #121212 !important;
+            opacity: 1 !important;
+        }
+        html.no-gpu #checkout-btn *,
+        html.no-gpu #add-to-bag-btn *,
+        html.no-gpu #upload-proof-btn *,
+        html.no-gpu #pay-button *,
+        html.no-gpu .btn-primary-action * {
+            color: #FFFFFF !important;
+            opacity: 1 !important;
         }
 
         /* Hardware Layer Isolation: Isolasi layer render agar tidak memicu Full Page Repaint */
