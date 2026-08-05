@@ -167,6 +167,11 @@
             transition: none !important;
             transition-delay: 0ms !important;
         }
+        /* Pengecualian: Animasi teks berjalan (marquee) tetap diaktifkan karena sangat ringan (CSStransform translateX) */
+        html.no-gpu .marquee-content {
+            animation: marquee 25s linear infinite !important;
+            will-change: transform;
+        }
         html.no-gpu .reveal,
         html.no-gpu .reveal-item {
             opacity: 1 !important;

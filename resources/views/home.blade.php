@@ -93,7 +93,7 @@
         transform: translateY(0);
     }
 
-    /* Non-GPU Mode: 100% Statis — Tanpa Fade-In, Tanpa Transform, Langsung Tampil Instan (0% CPU Overhead) */
+    /* Non-GPU Mode: 100% Statis untuk elemen umum, namun Teks Berjalan Marquee tetap dinyalakan (ringan & ramah CPU) */
     html.no-gpu .reveal-item {
         opacity: 1 !important;
         transform: none !important;
@@ -101,8 +101,7 @@
         transition-delay: 0ms !important;
     }
     html.no-gpu .marquee-content {
-        animation: none !important;
-        transform: none !important;
+        animation: marquee 25s linear infinite !important;
     }
     .delay-1 { transition-delay: 60ms; }
     .delay-2 { transition-delay: 120ms; }
