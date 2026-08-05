@@ -158,13 +158,16 @@
             display: block !important;
         }
 
-        /* Non-GPU Mode: 100% Statis — Tanpa Fade-In, Tanpa Transform, Langsung Tampil Instan (0% CPU Overhead) */
-        html.no-gpu .reveal,
-        html.no-gpu .reveal-item {
-            opacity: 1 !important;
-            transform: none !important;
-            transition: none !important;
+        /* Non-GPU Mode Compressed Micro-Animation: 4px micro-lift + 0.25s ultra-fast fade (Hardware composited translate3d) */
+        html.no-gpu .reveal {
+            opacity: 0;
+            transform: translate3d(0, 4px, 0) !important;
+            transition: opacity 0.25s ease-out, transform 0.25s ease-out !important;
             transition-delay: 0ms !important;
+        }
+        html.no-gpu .reveal.active {
+            opacity: 1 !important;
+            transform: translate3d(0, 0, 0) !important;
         }
         html.no-gpu .img-zoom-parallax img {
             transform: none !important;
