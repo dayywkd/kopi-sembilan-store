@@ -64,7 +64,7 @@
         <div class="col-span-12 lg:col-span-8">
             <div class="mb-stack-lg border-b border-[#E5E7EB] pb-6">
                 <h1 class="font-display text-5xl md:text-7xl uppercase italic mb-2 text-[#121212]">Checkout</h1>
-                <p class="label-tiny text-neutral-500 font-semibold">Complete your shipping and payment</p>
+                <p class="label-tiny text-neutral-500 font-semibold">{{ __trans('Lengkapi pengiriman dan pembayaran Anda', 'Complete your shipping and payment') }}</p>
             </div>
             
             <!-- Tampilkan error umum jika ada -->
@@ -84,7 +84,7 @@
                 <!-- Section 1: Shipping Details -->
                 <section class="space-y-6">
                     <div class="border-b border-[#E5E7EB] pb-2 flex items-center justify-between text-[#121212]">
-                        <h2 class="label-tiny text-neutral-500 font-semibold">01 / Shipping Details</h2>
+                        <h2 class="label-tiny text-neutral-500 font-semibold">01 / {{ __trans('Rincian Pengiriman', 'Shipping Details') }}</h2>
                     </div>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -101,17 +101,17 @@
                             <!-- Guest Choice Banner -->
                             <div class="col-span-full bg-brand-cream border border-neutral-200 p-6 mb-2 flex flex-col md:flex-row md:items-center justify-between gap-4 font-sans text-[#121212]">
                                 <div>
-                                    <h4 class="font-display text-sm uppercase italic font-bold">Checkout as Guest / Tamu</h4>
-                                    <p class="text-xs text-neutral-500 mt-1">Silakan isi formulir di bawah untuk memesan langsung, atau masuk log untuk kemudahan otomatis.</p>
+                                    <h4 class="font-display text-sm uppercase italic font-bold">{{ __trans('Checkout sebagai Tamu', 'Checkout as Guest') }}</h4>
+                                    <p class="text-xs text-neutral-500 mt-1">{{ __trans('Silakan isi formulir di bawah untuk memesan langsung, atau masuk log untuk kemudahan otomatis.', 'Fill out the form below to order directly, or log in for automatic convenience.') }}</p>
                                 </div>
                                 <a href="{{ route('login') }}?redirect={{ urlencode(route('checkout')) }}" class="px-5 py-2.5 bg-[#121212] text-white font-semibold text-xs uppercase tracking-wider hover:bg-brand-accent hover:border-brand-accent hover:text-white border border-transparent transition-all text-center duration-300">
-                                    Masuk Log / Login
+                                    {{ __trans('Masuk Log / Login', 'Log In / Sign In') }}
                                 </a>
                             </div>
 
                             <!-- Visible Name & Email Inputs for Guests -->
                             <div class="flex flex-col gap-2">
-                                <label class="label-tiny text-[10px] opacity-60">First Name</label>
+                                <label class="label-tiny text-[10px] opacity-60">{{ __trans('Nama Depan', 'First Name') }}</label>
                                 <input id="first-name" name="first_name" value="{{ old('first_name') }}" class="w-full py-3 px-4 outline-none text-sm placeholder:opacity-20" placeholder="ENTER FIRST NAME" required type="text">
                                 @error('first_name')
                                     <span class="text-xs text-red-500 uppercase tracking-widest">{{ $message }}</span>
@@ -119,7 +119,7 @@
                             </div>
                             
                             <div class="flex flex-col gap-2">
-                                <label class="label-tiny text-[10px] opacity-60">Last Name</label>
+                                <label class="label-tiny text-[10px] opacity-60">{{ __trans('Nama Belakang', 'Last Name') }}</label>
                                 <input id="last-name" name="last_name" value="{{ old('last_name') }}" class="w-full py-3 px-4 outline-none text-sm placeholder:opacity-20" placeholder="ENTER LAST NAME" required type="text">
                                 @error('last_name')
                                     <span class="text-xs text-red-500 uppercase tracking-widest">{{ $message }}</span>
@@ -127,7 +127,7 @@
                             </div>
 
                             <div class="col-span-full flex flex-col gap-2">
-                                <label class="label-tiny text-[10px] opacity-60">Email Address</label>
+                                <label class="label-tiny text-[10px] opacity-60">{{ __trans('Alamat Email', 'Email Address') }}</label>
                                 <input id="email" name="email" value="{{ old('email') }}" class="w-full py-3 px-4 outline-none text-sm placeholder:opacity-20" placeholder="EMAIL@DOMAIN.COM" required type="email">
                                 @error('email')
                                     <span class="text-xs text-red-500 uppercase tracking-widest">{{ $message }}</span>
@@ -136,7 +136,7 @@
                         @endauth
                         
                         <div class="col-span-full flex flex-col gap-2">
-                            <label class="label-tiny text-[10px] opacity-60">Phone Number / Nomor HP</label>
+                            <label class="label-tiny text-[10px] opacity-60">{{ __trans('Nomor HP / Telepon', 'Phone Number') }}</label>
                             <input id="phone" name="phone" value="{{ old('phone') ?? (auth()->check() ? auth()->user()->phone : '') }}" class="w-full py-3 px-4 outline-none text-sm placeholder:opacity-40 font-sans border border-neutral-300 transition-colors focus:border-[#121212]" placeholder="08XXXXXXXXXX" required type="text">
                             <span id="phone-error-msg" class="hidden text-xs text-red-600 font-sans font-semibold mt-1"></span>
                             @error('phone')
@@ -146,26 +146,26 @@
 
                         <!-- Delivery Method Selector -->
                         <div class="col-span-full flex flex-col gap-3 mb-4">
-                            <label class="label-tiny text-[10px] text-neutral-500 font-semibold">Metode Penerimaan</label>
+                            <label class="label-tiny text-[10px] text-neutral-500 font-semibold">{{ __trans('Metode Penerimaan', 'Delivery Method') }}</label>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <label class="cursor-pointer relative">
                                     <input class="sr-only peer" name="delivery_method" type="radio" value="shipping" checked onchange="toggleDeliveryMethod('shipping')">
                                     <div class="border border-neutral-300 p-5 flex flex-col gap-1 peer-checked:bg-[#121212] peer-checked:text-white peer-checked:border-transparent">
                                         <div class="flex justify-between items-start">
-                                            <span class="label-tiny font-bold text-xs">Kirim via Kurir</span>
+                                            <span class="label-tiny font-bold text-xs">{{ __trans('Kirim via Kurir', 'Ship via Courier') }}</span>
                                             <span class="material-symbols-outlined text-[20px]">local_shipping</span>
                                         </div>
-                                        <p class="text-[10px] opacity-70">Pengiriman JNE Reguler / J&T ke alamat Anda</p>
+                                        <p class="text-[10px] opacity-70">{{ __trans('Pengiriman JNE / J&T ke alamat Anda', 'Regular JNE / J&T delivery to your address') }}</p>
                                     </div>
                                 </label>
                                 <label class="cursor-pointer relative">
                                     <input class="sr-only peer" name="delivery_method" type="radio" value="pickup" onchange="toggleDeliveryMethod('pickup')">
                                     <div class="border border-neutral-300 p-5 flex flex-col gap-1 peer-checked:bg-[#121212] peer-checked:text-white peer-checked:border-transparent">
                                         <div class="flex justify-between items-start">
-                                            <span class="label-tiny font-bold text-xs">Ambil di Toko (Local Pickup)</span>
+                                            <span class="label-tiny font-bold text-xs">{{ __trans('Ambil di Toko (Local Pickup)', 'Store Pickup (Local Pickup)') }}</span>
                                             <span class="material-symbols-outlined text-[20px]">store</span>
                                         </div>
-                                        <p class="text-[10px] opacity-70">Ambil langsung di Roastery (Tuban, Jawa Timur)</p>
+                                        <p class="text-[10px] opacity-70">{{ __trans('Ambil langsung di Roastery (Tuban, Jawa Timur)', 'Pick up at Roastery (Tuban, East Java)') }}</p>
                                     </div>
                                 </label>
                             </div>
@@ -173,7 +173,7 @@
 
                         <!-- Address field container -->
                         <div id="address-field-container" class="col-span-full flex flex-col gap-2">
-                            <label class="label-tiny text-[10px] opacity-60">Shipping Address</label>
+                            <label class="label-tiny text-[10px] opacity-60">{{ __trans('Alamat Pengiriman', 'Shipping Address') }}</label>
                             <textarea id="address" name="address" class="w-full py-3 px-4 outline-none text-sm placeholder:opacity-20 resize-none min-h-[80px]" placeholder="STREET, BUILDING, UNIT" required>{{ old('address') ?? (auth()->check() ? auth()->user()->address : '') }}</textarea>
                             @error('address')
                                 <span class="text-xs text-red-500 uppercase tracking-widest">{{ $message }}</span>
@@ -182,7 +182,7 @@
                         
                         <!-- Area search field container -->
                         <div id="area-search-field-container" class="col-span-full flex flex-col gap-2 relative text-[#121212]">
-                            <label class="label-tiny text-[10px] text-neutral-500 font-semibold">Cari Wilayah (Kecamatan, Kota, atau Kode Pos)</label>
+                            <label class="label-tiny text-[10px] text-neutral-500 font-semibold">{{ __trans('Cari Wilayah (Kecamatan, Kota, atau Kode Pos)', 'Search Region (District, City, or Postal Code)') }}</label>
                             <input id="area-search" type="text" class="w-full py-3 px-4 outline-none text-sm placeholder:opacity-40 bg-[#FFFFFF] border border-[#E5E7EB] text-[#121212] focus:border-brand-accent transition-all font-sans" placeholder="Ketik minimal 3 karakter untuk mencari wilayah..." autocomplete="off" value="{{ old('biteship_area_name') ?? (auth()->check() ? auth()->user()->biteship_area_name : '') }}" required>
                             <div id="area-suggestions" class="absolute left-0 right-0 top-[100%] z-50 bg-[#FFFFFF] border border-[#E5E7EB] divide-y divide-[#E5E7EB] max-h-60 overflow-y-auto hidden shadow-lg">
                                 <!-- suggestions populated dynamically -->
@@ -202,7 +202,7 @@
                         <input type="hidden" name="courier" id="courier" value="{{ old('courier') }}">
 
                          <div class="col-span-full flex flex-col gap-3 text-[#121212]" id="shipping-service-container" style="display: none;">
-                            <label class="label-tiny text-[10px] text-neutral-500 font-semibold">Pilih Layanan Pengiriman</label>
+                            <label class="label-tiny text-[10px] text-neutral-500 font-semibold">{{ __trans('Pilih Layanan Pengiriman', 'Select Shipping Option') }}</label>
                             <div id="shipping-service-options">
                                 <div class="relative w-full" id="shipping_rate_select_wrapper" style="display: none;">
                                     <select id="shipping_rate_select" onchange="handleSelectShippingRate(this.value)"
@@ -230,19 +230,19 @@
                 <!-- Section 2: Promo Code -->
                 <section class="space-y-4">
                     <div class="border-b border-neutral-200 pb-2">
-                        <h2 class="label-tiny opacity-60">02 / Promo Code</h2>
+                        <h2 class="label-tiny opacity-60">02 / {{ __trans('Kode Promo', 'Promo Code') }}</h2>
                     </div>
                     <div class="flex flex-col gap-2">
-                        <label class="label-tiny text-[10px] opacity-60">Kode Promo / Kupon</label>
+                        <label class="label-tiny text-[10px] opacity-60">{{ __trans('Kode Promo / Kupon', 'Promo / Coupon Code') }}</label>
                         <input id="coupon-code" name="coupon_code" value="{{ old('coupon_code') }}" class="w-full py-3 px-4 outline-none text-sm placeholder:opacity-30 uppercase" placeholder="CONTOH: KOPI9HEMAT" type="text">
-                        <p id="coupon-feedback" class="text-[10px] text-neutral-400 uppercase tracking-wider">Diskon diverifikasi ulang di server saat pesanan dibuat.</p>
+                        <p id="coupon-feedback" class="text-[10px] text-neutral-400 uppercase tracking-wider">{{ __trans('Diskon diverifikasi ulang di server saat pesanan dibuat.', 'Discount re-verified on server during order creation.') }}</p>
                     </div>
                 </section>
 
-                <!-- Section 2: Payment Method -->
+                <!-- Section 3: Payment Method -->
                 <section class="space-y-6">
                     <div class="border-b border-neutral-200 pb-2">
-                        <h2 class="label-tiny opacity-60">03 / Payment Method</h2>
+                        <h2 class="label-tiny opacity-60">03 / {{ __trans('Metode Pembayaran', 'Payment Method') }}</h2>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-[#121212]">
                         <label class="cursor-pointer relative">
@@ -252,7 +252,7 @@
                                     <span class="label-tiny font-bold">BCA</span>
                                     <span class="material-symbols-outlined text-[20px]">account_balance</span>
                                 </div>
-                                <p class="text-[11px] opacity-70 mt-auto">Transfer ke Rekening BCA Toko Kopi Sembilan</p>
+                                <p class="text-[11px] opacity-70 mt-auto">{{ __trans('Transfer ke Rekening BCA Toko Kopi Sembilan', 'Transfer to BCA Account of Toko Kopi Sembilan') }}</p>
                             </div>
                         </label>
                         <label class="cursor-pointer relative">
@@ -262,7 +262,7 @@
                                     <span class="label-tiny font-bold">BRI</span>
                                     <span class="material-symbols-outlined text-[20px]">account_balance</span>
                                 </div>
-                                <p class="text-[11px] opacity-70 mt-auto">Transfer ke Rekening BRI Toko Kopi Sembilan</p>
+                                <p class="text-[11px] opacity-70 mt-auto">{{ __trans('Transfer ke Rekening BRI Toko Kopi Sembilan', 'Transfer to BRI Account of Toko Kopi Sembilan') }}</p>
                             </div>
                         </label>
                         <label class="cursor-pointer relative">
@@ -272,7 +272,7 @@
                                     <span class="label-tiny font-bold">QRIS</span>
                                     <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
                                 </div>
-                                <p class="text-[11px] opacity-70 mt-auto">Pembayaran melalui QRIS Toko Kopi Sembilan</p>
+                                <p class="text-[11px] opacity-70 mt-auto">{{ __trans('Pembayaran melalui QRIS Toko Kopi Sembilan', 'Payment via QRIS of Toko Kopi Sembilan') }}</p>
                             </div>
                         </label>
                     </div>
@@ -286,7 +286,7 @@
         <!-- Right Side: Order Summary (Scroll Friendly Sticky Box) -->
         <div class="col-span-12 lg:col-span-4 lg:sticky lg:top-28">
             <div class="border border-neutral-200 p-8 bg-brand-cream shadow-md text-[#121212] rounded-none">
-                <h3 class="label-tiny opacity-60 border-b border-neutral-200 pb-4 mb-6 font-bold tracking-widest">Order Summary</h3>
+                <h3 class="label-tiny opacity-60 border-b border-neutral-200 pb-4 mb-6 font-bold tracking-widest">{{ __trans('Ringkasan Pesanan', 'Order Summary') }}</h3>
                 
                 <!-- Dynamic Items List -->
                 <div id="summary-items" class="space-y-6 mb-6 max-h-[320px] overflow-y-auto pr-1">
@@ -299,12 +299,12 @@
                         <span id="summary-subtotal" class="font-semibold text-[#121212]">Rp 0</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="opacity-60">Shipping / Ongkir</span>
+                        <span class="opacity-60">{{ __trans('Pengiriman / Ongkir', 'Shipping') }}</span>
                         <span id="summary-shipping" class="font-semibold text-[#121212]">Rp 0</span>
                     </div>
                     <div class="flex justify-between text-neutral-400">
                         <span>Promo</span>
-                        <span id="summary-coupon-note">Dihitung saat konfirmasi</span>
+                        <span id="summary-coupon-note">{{ __trans('Dihitung saat konfirmasi', 'Calculated upon confirmation') }}</span>
                     </div>
 
                     <!-- Total Row (Generous Vertical Spacing to avoid being squeezed) -->
@@ -315,18 +315,18 @@
                 </div>
 
                 <div id="api-error-alert" class="bg-brand-cream border border-brand-accent/20 text-brand-accent px-4 py-3 my-4 text-[11px] uppercase tracking-wide hidden">
-                    Layanan pengiriman otomatis sedang tidak tersedia. Silakan klik tombol "Pesan via WhatsApp" untuk menyelesaikan pesanan Anda.
+                    {{ __trans('Layanan pengiriman otomatis sedang tidak tersedia. Silakan klik tombol "Pesan via WhatsApp" untuk menyelesaikan pesanan Anda.', 'Automated shipping service is currently unavailable. Please click "Order via WhatsApp" to complete your order.') }}
                 </div>
 
                 <div id="checkout-actions-container" class="pt-4 border-t border-neutral-200">
                     <button id="pay-button" form="checkout-form" type="submit" class="btn-primary-action group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
                         <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">lock</span>
-                        <span>Confirm &amp; Pay</span>
+                        <span>{{ __trans('Buat Pesanan & Bayar', 'Confirm & Pay') }}</span>
                     </button>
 
                     <a id="whatsapp-fallback-button" href="#" target="_blank" class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-emerald-500/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-[1.01] active:scale-95 cursor-pointer hidden">
                         <svg class="fill-current text-[#25D366] transition-colors duration-300 group-hover:text-white group-hover:scale-110" style="width:20px; height:20px;" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.498 1.452 5.43 1.453 5.414 0 9.82-4.402 9.823-9.817.002-2.624-1.02-5.09-2.88-6.953-1.862-1.863-4.33-2.887-6.954-2.889-5.422 0-9.827 4.404-9.831 9.82-.001 1.943.506 3.841 1.47 5.509l-.965 3.526 3.61-.947zm11.231-6.793c-.302-.152-1.791-.883-2.073-.985-.282-.102-.489-.152-.696.152-.207.304-.799.985-.979 1.187-.18.203-.361.228-.663.077-1.127-.565-1.928-1.01-2.697-2.327-.2-.343.2-.319.574-1.066.06-.122.03-.228-.015-.319-.045-.091-.489-1.18-.671-1.616-.177-.428-.356-.369-.489-.376-.127-.007-.272-.008-.418-.008-.145 0-.382.054-.582.273-.2.22-.763.746-.763 1.82 0 1.073.782 2.107.891 2.254.11.147 1.54 2.349 3.729 3.291.52.224.926.358 1.242.459.522.167 1.002.143 1.379.087.42-.063 1.291-.527 1.472-1.034.18-.506.18-.94.127-1.034-.053-.09-.203-.152-.505-.304z"/></svg>
-                        <span>Pesan via WhatsApp</span>
+                        <span>{{ __trans('Pesan via WhatsApp', 'Order via WhatsApp') }}</span>
                     </a>
                 </div>
                 <p class="text-[10px] text-center opacity-40 uppercase tracking-tighter px-4 mt-4 leading-normal">

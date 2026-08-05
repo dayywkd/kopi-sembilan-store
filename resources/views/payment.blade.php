@@ -199,7 +199,7 @@
                         <div class="border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-7 space-y-6">
                             <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-5">
                                 <div>
-                                    <p class="label-tiny text-neutral-400 mb-1">Bank Tujuan</p>
+                                    <p class="label-tiny text-neutral-400 mb-1">{{ __trans('Bank Tujuan', 'Target Bank') }}</p>
                                     <div class="flex items-center gap-3">
                                         <div class="bg-[#00529C] text-white font-black text-xs px-2.5 py-1 font-sans" style="letter-spacing:0.05em">BRI</div>
                                         <span class="font-display text-xl italic text-[#121212]">Bank Rakyat Indonesia</span>
@@ -211,19 +211,19 @@
                             <div class="space-y-4">
                                 {{-- Nomor Rekening --}}
                                 <div>
-                                    <p class="label-tiny text-neutral-400 mb-1">No. Rekening</p>
+                                    <p class="label-tiny text-neutral-400 mb-1">{{ __trans('No. Rekening', 'Account No.') }}</p>
                                     <div class="flex items-center gap-2">
                                         <p id="rek-bri" class="font-sans text-xl font-bold tracking-wider text-[#121212]">010901031684534</p>
                                         <button onclick="copyToClipboard('010901031684534', 'btn-copy-rek-bri')" id="btn-copy-rek-bri" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Salin nomor rekening">
                                             <span class="material-symbols-outlined text-[14px] text-neutral-600 transition-colors duration-300 group-hover:text-white">content_copy</span>
-                                            <span>SALIN</span>
+                                            <span>{{ __trans('SALIN', 'COPY') }}</span>
                                         </button>
                                     </div>
                                 </div>
 
                                 {{-- Atas Nama --}}
                                 <div>
-                                    <p class="label-tiny text-neutral-400 mb-1">Atas Nama</p>
+                                    <p class="label-tiny text-neutral-400 mb-1">{{ __trans('Atas Nama', 'Account Name') }}</p>
                                     <p class="font-sans text-base font-semibold text-[#121212]">Muhammad Fahad</p>
                                 </div>
                             </div>
@@ -234,67 +234,67 @@
                     {{-- Jumlah Transfer --}}
                     <div class="border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-7 space-y-6">
                         <div class="bg-brand-cream border border-[#E5E7EB] p-4 sm:p-6">
-                            <p class="label-tiny text-neutral-500 mb-3">Jumlah Transfer <span class="text-brand-accent font-bold"></span></p>
+                            <p class="label-tiny text-neutral-500 mb-3">{{ __trans('Jumlah Transfer', 'Transfer Amount') }} <span class="text-brand-accent font-bold"></span></p>
                             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                                 <div>
-                                    <p class="font-sans text-xs text-neutral-500 mb-1">Total yang harus ditransfer</p>
+                                    <p class="font-sans text-xs text-neutral-500 mb-1">{{ __trans('Total yang harus ditransfer', 'Total amount to transfer') }}</p>
                                     <div class="font-display text-3xl sm:text-4xl md:text-5xl text-[#121212] amount-display leading-none">
                                         {!! $order->formatted_total_paid !!}
                                     </div>
                                 </div>
                                 <button onclick="copyToClipboard('{{ $order->total_paid }}', 'btn-copy-amount')" id="btn-copy-amount" class="group inline-flex items-center gap-2 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_25px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap">
                                     <span class="material-symbols-outlined text-[16px] text-neutral-600 transition-colors duration-300 group-hover:text-white">content_copy</span>
-                                    <span>Salin Nominal</span>
+                                    <span>{{ __trans('Salin Nominal', 'Copy Amount') }}</span>
                                 </button>
                             </div>
                         </div>
 
                         {{-- Berita / Keterangan Transfer --}}
                         <div>
-                            <p class="label-tiny text-neutral-400 mb-3">Berita / Keterangan Transfer</p>
+                            <p class="label-tiny text-neutral-400 mb-3">{{ __trans('Berita / Keterangan Transfer', 'Payment Reference / Note') }}</p>
                             <div class="flex items-center gap-3 bg-brand-cream border border-[#E5E7EB] px-5 py-4">
                                 <code class="font-mono text-sm text-[#121212] flex-grow">{{ $order->transaction_id }}</code>
                                 <button onclick="copyToClipboard('{{ $order->transaction_id }}', 'btn-copy-id')" id="btn-copy-id" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer flex-shrink-0" title="Salin ID Pesanan">
                                     <span class="material-symbols-outlined text-[14px] text-neutral-600 transition-colors duration-300 group-hover:text-white">content_copy</span>
-                                    <span>SALIN</span>
+                                    <span>{{ __trans('SALIN', 'COPY') }}</span>
                                 </button>
                             </div>
                             <p class="font-sans text-[10px] text-neutral-400 mt-2 leading-relaxed">
-                                Cantumkan kode pesanan di atas sebagai berita/keterangan transfer agar pesanan Anda dapat diverifikasi secara otomatis.
+                                {{ __trans('Cantumkan kode pesanan di atas sebagai berita/keterangan transfer agar pesanan Anda dapat diverifikasi secara otomatis.', 'Include the order code above as transfer reference for automatic verification.') }}
                             </p>
                         </div>
                     </div>
 
                     {{-- Steps --}}
                     <div class="border-b border-[#E5E7EB] pb-3 mt-10">
-                        <h2 class="label-tiny text-neutral-500">02 / Langkah Pembayaran</h2>
+                        <h2 class="label-tiny text-neutral-500">02 / {{ __trans('Langkah Pembayaran', 'Payment Steps') }}</h2>
                     </div>
 
                     @php
                         $isBCA = $order->payment_method === 'Transfer BCA';
                         $isBRI = $order->payment_method === 'Transfer BRI';
                         
-                        $step2 = 'Pilih menu Transfer → ke Rekening Bank (BCA atau BRI).';
+                        $step2 = __trans('Pilih menu Transfer → ke Rekening Bank (BCA atau BRI).', 'Select Transfer → to Bank Account (BCA or BRI).');
                         if ($isBCA) {
-                            $step2 = 'Pilih menu Transfer → ke Rekening Bank BCA.';
+                            $step2 = __trans('Pilih menu Transfer → ke Rekening Bank BCA.', 'Select Transfer → to BCA Bank Account.');
                         } elseif ($isBRI) {
-                            $step2 = 'Pilih menu Transfer → ke Rekening Bank BRI.';
+                            $step2 = __trans('Pilih menu Transfer → ke Rekening Bank BRI.', 'Select Transfer → to BRI Bank Account.');
                         }
                         
-                        $step3 = 'Masukkan nomor rekening tujuan (<strong class="text-[#121212]">5550305307</strong> untuk BCA atau <strong class="text-[#121212]">010901031684534</strong> untuk BRI) atas nama <strong class="text-[#121212]">Muhammad Fahad</strong>.';
+                        $step3 = __trans('Masukkan nomor rekening tujuan (<strong class="text-[#121212]">5550305307</strong> untuk BCA atau <strong class="text-[#121212]">010901031684534</strong> untuk BRI) atas nama <strong class="text-[#121212]">Muhammad Fahad</strong>.', 'Enter recipient account number (<strong class="text-[#121212]">5550305307</strong> for BCA or <strong class="text-[#121212]">010901031684534</strong> for BRI) under <strong class="text-[#121212]">Muhammad Fahad</strong>.');
                         if ($isBCA) {
-                            $step3 = 'Masukkan nomor rekening tujuan (<strong class="text-[#121212]">5550305307</strong>) atas nama <strong class="text-[#121212]">Muhammad Fahad</strong>.';
+                            $step3 = __trans('Masukkan nomor rekening tujuan (<strong class="text-[#121212]">5550305307</strong>) atas nama <strong class="text-[#121212]">Muhammad Fahad</strong>.', 'Enter recipient account number (<strong class="text-[#121212]">5550305307</strong>) under <strong class="text-[#121212]">Muhammad Fahad</strong>.');
                         } elseif ($isBRI) {
-                            $step3 = 'Masukkan nomor rekening tujuan (<strong class="text-[#121212]">010901031684534</strong>) atas nama <strong class="text-[#121212]">Muhammad Fahad</strong>.';
+                            $step3 = __trans('Masukkan nomor rekening tujuan (<strong class="text-[#121212]">010901031684534</strong>) atas nama <strong class="text-[#121212]">Muhammad Fahad</strong>.', 'Enter recipient account number (<strong class="text-[#121212]">010901031684534</strong>) under <strong class="text-[#121212]">Muhammad Fahad</strong>.');
                         }
                         
                         $steps = [
-                            ['Buka aplikasi m-banking atau ATM Bank Anda.', 'phone_android'],
+                            [__trans('Buka aplikasi m-banking atau ATM Bank Anda.', 'Open your m-banking app or Bank ATM.'), 'phone_android'],
                             [$step2, 'compare_arrows'],
                             [$step3, 'dialpad'],
-                            ['Masukkan nominal transfer <strong class="text-black underline underline-offset-2">PERSIS TEPAT</strong> sesuai yang tertera.', 'payments'],
-                            ['Isi berita transfer dengan kode pesanan: <strong class="font-mono text-[#121212]">' . $order->transaction_id . '</strong>', 'edit_note'],
-                            ['Konfirmasi dan selesaikan transfer. Simpan bukti transfer Anda.', 'check_circle'],
+                            [__trans('Masukkan nominal transfer <strong class="text-black underline underline-offset-2">PERSIS TEPAT</strong> sesuai yang tertera.', 'Enter transfer amount <strong class="text-black underline underline-offset-2">EXACTLY AS SHOWN</strong>.'), 'payments'],
+                            [__trans('Isi berita transfer dengan kode pesanan: <strong class="font-mono text-[#121212]">' . $order->transaction_id . '</strong>', 'Fill transfer reference with order code: <strong class="font-mono text-[#121212]">' . $order->transaction_id . '</strong>'), 'edit_note'],
+                            [__trans('Konfirmasi dan selesaikan transfer. Simpan bukti transfer Anda.', 'Confirm and complete transfer. Save your receipt.'), 'check_circle'],
                         ];
                     @endphp
 
@@ -312,24 +312,24 @@
 
                     {{-- Konfirmasi via WhatsApp --}}
                     <div class="border-b border-[#E5E7EB] pb-3 mt-10">
-                        <h2 class="label-tiny text-neutral-500">03 / Konfirmasi Pembayaran</h2>
+                        <h2 class="label-tiny text-neutral-500">03 / {{ __trans('Konfirmasi Pembayaran', 'Payment Confirmation') }}</h2>
                     </div>
 
                     <div class="bg-brand-cream border border-[#E5E7EB] p-6 space-y-5">
                         <p class="font-sans text-sm text-neutral-600 leading-relaxed">
-                            Setelah melakukan transfer, silakan kirimkan bukti pembayaran Anda langsung ke WhatsApp kami untuk konfirmasi instan.
+                            {{ __trans('Setelah melakukan transfer, silakan kirimkan bukti pembayaran Anda langsung ke WhatsApp kami untuk konfirmasi instan.', 'After completing transfer, please send your payment proof directly to our WhatsApp for instant confirmation.') }}
                         </p>
                         <a id="wa-confirm-btn" href="#" target="_blank" rel="noopener noreferrer"
                            class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-emerald-500/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-[1.01] active:scale-95 cursor-pointer">
                             <svg class="fill-current text-[#25D366] transition-colors duration-300 group-hover:text-white group-hover:scale-110" style="width:20px;height:20px;" viewBox="0 0 24 24">
                                 <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.498 1.452 5.43 1.453 5.414 0 9.82-4.402 9.823-9.817.002-2.624-1.02-5.09-2.88-6.953-1.862-1.863-4.33-2.887-6.954-2.889-5.422 0-9.827 4.404-9.831 9.82-.001 1.943.506 3.841 1.47 5.509l-.965 3.526 3.61-.947zm11.231-6.793c-.302-.152-1.791-.883-2.073-.985-.282-.102-.489-.152-.696.152-.207.304-.799.985-.979 1.187-.18.203-.361.228-.663.077-1.127-.565-1.928-1.01-2.697-2.327-.2-.343.2-.319.574-1.066.06-.122.03-.228-.015-.319-.045-.091-.489-1.18-.671-1.616-.177-.428-.356-.369-.489-.376-.127-.007-.272-.008-.418-.008-.145 0-.382.054-.582.273-.2.22-.763.746-.763 1.82 0 1.073.782 2.107.891 2.254.11.147 1.54 2.349 3.729 3.291.52.224.926.358 1.242.459.522.167 1.002.143 1.379.087.42-.063 1.291-.527 1.472-1.034.18-.506.18-.94.127-1.034-.053-.09-.203-.152-.505-.304z"/>
                             </svg>
-                            <span>Kirim Bukti via WhatsApp</span>
+                            <span>{{ __trans('Kirim Bukti via WhatsApp', 'Send Proof via WhatsApp') }}</span>
                         </a>
 
                         <div class="flex items-center my-4">
                             <div class="flex-grow border-t border-neutral-200"></div>
-                            <span class="px-3 text-neutral-400 text-[10px] font-sans font-bold uppercase tracking-wider">Atau</span>
+                            <span class="px-3 text-neutral-400 text-[10px] font-sans font-bold uppercase tracking-wider">{{ __trans('Atau', 'Or') }}</span>
                             <div class="flex-grow border-t border-neutral-200"></div>
                         </div>
 
@@ -337,12 +337,12 @@
                             @csrf
                             <button type="submit" class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
                                 <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">check_circle</span>
-                                <span>Saya Sudah Bayar</span>
+                                <span>{{ __trans('Saya Sudah Bayar', 'I Have Paid') }}</span>
                             </button>
                         </form>
 
                         <p class="font-sans text-[10px] text-center text-neutral-400 uppercase tracking-wider">
-                            Pesanan akan diproses setelah pembayaran terverifikasi oleh tim kami (maks. 1×24 jam)
+                            {{ __trans('Pesanan akan diproses setelah pembayaran terverifikasi oleh tim kami (maks. 1×24 jam)', 'Order will be processed after payment verification by our team (max. 1x24h)') }}
                         </p>
                     </div>
                 </div>

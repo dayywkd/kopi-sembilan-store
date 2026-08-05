@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Lokasi Roastery Kami | Toko Kopi Sembilan')
+@section('title', __trans('Lokasi Roastery Kami | Toko Kopi Sembilan', 'Our Roastery Location | Toko Kopi Sembilan'))
 
 @section('styles')
 <style>
@@ -32,10 +32,10 @@
     
     {{-- Header --}}
     <section class="px-margin-mobile md:px-margin-desktop py-16 text-center max-w-container-max mx-auto border-b border-[#E5E7EB] mb-16 reveal">
-        <span class="label-tiny text-[#5B5B5B] block mb-3">KUNJUNGI KAMI</span>
-        <h1 class="font-display text-4xl md:text-6xl uppercase italic text-brand-dark leading-tight">Lokasi Roastery</h1>
+        <span class="label-tiny text-[#5B5B5B] block mb-3">{{ __trans('KUNJUNGI KAMI', 'VISIT US') }}</span>
+        <h1 class="font-display text-4xl md:text-6xl uppercase italic text-brand-dark leading-tight">{{ __trans('Lokasi Roastery', 'Roastery Location') }}</h1>
         <p class="font-sans text-sm text-neutral-500 max-w-md mx-auto mt-4 leading-relaxed">
-            Menyajikan kopi segar beraroma khas yang dipanggang langsung di Kutorejo, Tuban. Datang dan rasakan aromanya.
+            {{ __trans('Menyajikan kopi segar beraroma khas yang dipanggang langsung di Kutorejo, Tuban. Datang dan rasakan aromanya.', 'Serving freshly roasted coffee with unique aromas roasted right in Kutorejo, Tuban. Visit and experience the aroma.') }}
         </p>
     </section>
 
@@ -45,7 +45,7 @@
         <!-- Info Text (Left) -->
         <div class="lg:col-span-5 space-y-8">
             <div class="space-y-4">
-                <h3 class="label-tiny text-neutral-400">Alamat Lengkap</h3>
+                <h3 class="label-tiny text-neutral-400">{{ __trans('Alamat Lengkap', 'Full Address') }}</h3>
                 <p class="font-display text-2xl md:text-3xl italic text-[#121212] leading-tight font-bold">
                     Toko Kopi Sembilan
                 </p>
@@ -55,7 +55,7 @@
             </div>
             
             <div class="space-y-4">
-                <h3 class="label-tiny text-neutral-400">Kontak WA</h3>
+                <h3 class="label-tiny text-neutral-400">{{ __trans('Kontak WA', 'WhatsApp Contact') }}</h3>
                 <div class="flex items-center gap-3">
                     <span class="material-symbols-outlined text-[#000000]">call</span>
                     <a href="https://wa.me/6285336688839" target="_blank" class="font-sans text-base font-bold text-neutral-800 hover:text-[#5B5B5B] transition-colors">
@@ -65,23 +65,23 @@
             </div>
 
             <div class="space-y-4 pt-6 border-t border-[#E5E7EB]">
-                <h3 class="label-tiny text-neutral-400">Jam Operasional</h3>
+                <h3 class="label-tiny text-neutral-400">{{ __trans('Jam Operasional', 'Operating Hours') }}</h3>
                 <div class="font-sans text-sm text-neutral-600 space-y-2 leading-relaxed">
                     <p class="flex justify-between border-b border-[#F9F9F9] pb-1">
-                        <span>Selasa - Kamis:</span>
+                        <span>{{ __trans('Selasa - Kamis:', 'Tuesday - Thursday:') }}</span>
                         <span class="font-semibold text-neutral-800">10.00 - 15.00, 17.00 - 23.00</span>
                     </p>
                     <p class="flex justify-between border-b border-[#F9F9F9] pb-1">
-                        <span>Jumat:</span>
+                        <span>{{ __trans('Jumat:', 'Friday:') }}</span>
                         <span class="font-semibold text-neutral-800">14.00 - 23.00</span>
                     </p>
                     <p class="flex justify-between border-b border-[#F9F9F9] pb-1">
-                        <span>Sabtu - Minggu:</span>
+                        <span>{{ __trans('Sabtu - Minggu:', 'Saturday - Sunday:') }}</span>
                         <span class="font-semibold text-neutral-800">07.00 - 15.00, 17.00 - 23.00</span>
                     </p>
                     <p class="flex justify-between text-red-600">
-                        <span>Senin:</span>
-                        <span class="font-semibold">Tutup</span>
+                        <span>{{ __trans('Senin:', 'Monday:') }}</span>
+                        <span class="font-semibold">{{ __trans('Tutup', 'Closed') }}</span>
                     </p>
                 </div>
             </div>
@@ -105,10 +105,10 @@
     {{-- Galeri Foto Roastery --}}
     <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-t border-[#E5E7EB] pt-20 reveal">
         <div class="text-center mb-16 space-y-3">
-            <span class="label-tiny text-neutral-400">GALERI FOTO</span>
-            <h2 class="font-display text-3xl md:text-5xl uppercase italic text-brand-dark font-bold">Suasana Roastery</h2>
+            <span class="label-tiny text-neutral-400">{{ __trans('GALERI FOTO', 'PHOTO GALLERY') }}</span>
+            <h2 class="font-display text-3xl md:text-5xl uppercase italic text-brand-dark font-bold">{{ __trans('Suasana Roastery', 'Roastery Atmosphere') }}</h2>
             <p class="font-sans text-xs text-neutral-400 italic">
-                *Foto-foto berikut adalah dokumentasi suasana pemanggangan dan penyajian kami di Tuban.
+                {{ __trans('*Foto-foto berikut adalah dokumentasi suasana pemanggangan dan penyajian kami di Tuban.', '*The following photos are snapshots of our roasting and serving environment in Tuban.') }}
             </p>
         </div>
         
@@ -121,8 +121,8 @@
                          class="gallery-img w-full h-full object-cover">
                 </div>
                 <div class="p-5 bg-white text-center border-t border-[#E5E7EB]">
-                    <span class="label-tiny text-[9px] text-neutral-400">PROSES ROASTING</span>
-                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">Mesin Roasting Kopi</p>
+                    <span class="label-tiny text-[9px] text-neutral-400">{{ __trans('PROSES ROASTING', 'ROASTING PROCESS') }}</span>
+                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">{{ __trans('Mesin Roasting Kopi', 'Coffee Roasting Machine') }}</p>
                 </div>
             </div>
             
@@ -134,8 +134,8 @@
                          class="gallery-img w-full h-full object-cover">
                 </div>
                 <div class="p-5 bg-white text-center border-t border-[#E5E7EB]">
-                    <span class="label-tiny text-[9px] text-neutral-400">INTERIOR KEDAI</span>
-                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">Suasana Bar Kopi</p>
+                    <span class="label-tiny text-[9px] text-neutral-400">{{ __trans('INTERIOR KEDAI', 'STORE INTERIOR') }}</span>
+                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">{{ __trans('Suasana Bar Kopi', 'Coffee Bar Ambience') }}</p>
                 </div>
             </div>
             
@@ -147,8 +147,8 @@
                          class="gallery-img w-full h-full object-cover">
                 </div>
                 <div class="p-5 bg-white text-center border-t border-[#E5E7EB]">
-                    <span class="label-tiny text-[9px] text-neutral-400">PENYEDUHAN MANUAL</span>
-                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">Sajian V60 Fresh Brew</p>
+                    <span class="label-tiny text-[9px] text-neutral-400">{{ __trans('PENYEDUHAN MANUAL', 'MANUAL BREWING') }}</span>
+                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">{{ __trans('Sajian V60 Fresh Brew', 'V60 Fresh Brew Serving') }}</p>
                 </div>
             </div>
         </div>

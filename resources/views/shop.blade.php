@@ -54,10 +54,10 @@
                 <span class="text-[#121212] font-semibold">Specialty Coffee</span>
             </nav>
             <h1 class="font-display text-4xl md:text-6xl italic font-bold text-[#121212] mb-4">
-                Koleksi Biji Kopi.
+                {{ __trans('Koleksi Biji Kopi.', 'Coffee Bean Collection.') }}
             </h1>
             <p class="text-neutral-500 text-sm max-w-xl mx-auto font-light leading-relaxed">
-                Dikurasi dan dipanggang secara presisi dengan standar SCA Certified Roastery di Tuban, Jawa Timur.
+                {{ __trans('Dikurasi dan dipanggang secara presisi dengan standar SCA Certified Roastery di Tuban, Jawa Timur.', 'Curated and precisely roasted to SCA Certified Roastery standards in Tuban, East Java.') }}
             </p>
         </div>
 
@@ -166,18 +166,18 @@
                     <div class="pt-6">
                         @if ($product->stock <= 0 || $product->status === 'SOLD OUT')
                             <button disabled class="w-full py-3.5 bg-neutral-200 text-neutral-400 label-tiny text-[10px] font-bold cursor-not-allowed border border-neutral-300">
-                                HABIS
+                                {{ __trans('HABIS', 'SOLD OUT') }}
                             </button>
                         @else
                             <button onclick="addToBag({{ $product->id }}, '{{ $product->name }}', {{ $product->price }}, '{{ (is_array($product->sizes) && count($product->sizes) > 0) ? $product->sizes[0]['size'] : '100gr' }}', '{{ $product->image_url }}')" class="w-full py-3.5 btn-lasolana-dark label-tiny text-[10px] font-bold">
-                                TAMBAH KE KERANJANG
+                                {{ __trans('TAMBAH KE KERANJANG', 'ADD TO BAG') }}
                             </button>
                         @endif
                     </div>
                 </div>
             @empty
                 <div class="col-span-full text-center py-16 bg-neutral-50 border border-dashed border-neutral-200">
-                    <p class="label-tiny text-neutral-400">Tidak ada produk kopi yang sesuai dengan filter Anda.</p>
+                    <p class="label-tiny text-neutral-400">{{ __trans('Tidak ada produk kopi yang sesuai dengan filter Anda.', 'No coffee products match your selected filter.') }}</p>
                 </div>
             @endforelse
         </div>
@@ -191,8 +191,8 @@
 <div id="filter-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm sm:max-w-md bg-white z-[65] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col overflow-hidden">
     <div class="p-6 border-b border-neutral-200 flex items-center justify-between">
         <div>
-            <h2 class="font-display text-2xl font-bold text-[#121212] italic">Filter & Urutan</h2>
-            <p class="label-tiny text-neutral-400 mt-1">{{ $products->count() }} PRODUK</p>
+            <h2 class="font-display text-2xl font-bold text-[#121212] italic">{{ __trans('Filter & Urutan', 'Filter & Sort') }}</h2>
+            <p class="label-tiny text-neutral-400 mt-1">{{ $products->count() }} {{ __trans('PRODUK', 'PRODUCTS') }}</p>
         </div>
         <button onclick="closeFilterDrawer()" class="text-neutral-400 hover:text-[#121212] transition-colors">
             <span class="material-symbols-outlined text-2xl">close</span>
@@ -201,24 +201,24 @@
 
     <form id="filter-form" action="{{ route('shop') }}" method="GET" class="flex-grow overflow-y-auto p-6 space-y-6">
         <div>
-            <label class="block label-tiny text-neutral-500 mb-2">URUTKAN BERDASARKAN</label>
+            <label class="block label-tiny text-neutral-500 mb-2">{{ __trans('URUTKAN BERDASARKAN', 'SORT BY') }}</label>
             <select name="sort" class="w-full py-3 px-4 outline-none text-xs uppercase bg-white border border-neutral-300 text-[#121212] focus:border-[#121212]">
-                <option value="best_seller" {{ $defaultSort === 'best_seller' ? 'selected' : '' }}>Terlaris / Pilihan</option>
-                <option value="newest" {{ $defaultSort === 'newest' ? 'selected' : '' }}>Terbaru</option>
-                <option value="price_asc" {{ $defaultSort === 'price_asc' ? 'selected' : '' }}>Harga: Termurah</option>
-                <option value="price_desc" {{ $defaultSort === 'price_desc' ? 'selected' : '' }}>Harga: Termahal</option>
+                <option value="best_seller" {{ $defaultSort === 'best_seller' ? 'selected' : '' }}>{{ __trans('Terlaris / Pilihan', 'Best Seller / Featured') }}</option>
+                <option value="newest" {{ $defaultSort === 'newest' ? 'selected' : '' }}>{{ __trans('Terbaru', 'Newest') }}</option>
+                <option value="price_asc" {{ $defaultSort === 'price_asc' ? 'selected' : '' }}>{{ __trans('Harga: Termurah', 'Price: Low to High') }}</option>
+                <option value="price_desc" {{ $defaultSort === 'price_desc' ? 'selected' : '' }}>{{ __trans('Harga: Termahal', 'Price: High to Low') }}</option>
             </select>
         </div>
 
         <div class="border-t border-neutral-200 pt-4">
             <button type="button" onclick="toggleSection('category-filters')" class="w-full flex items-center justify-between label-tiny text-[#121212] font-bold py-2">
-                <span>KATEGORI</span>
+                <span>{{ __trans('KATEGORI', 'CATEGORY') }}</span>
                 <span id="category-filters-chevron" class="material-symbols-outlined text-sm transition-transform duration-200">expand_more</span>
             </button>
             <div id="category-filters" class="mt-3 space-y-2.5 pl-1 transition-all duration-300">
                 <label class="flex items-center gap-3 cursor-pointer">
                     <input type="radio" name="category" value="ALL" {{ $defaultCategory === 'ALL' ? 'checked' : '' }} class="text-[#121212] focus:ring-[#121212] border-neutral-300">
-                    <span class="text-xs font-semibold text-neutral-600 uppercase tracking-wider">Semua Kopi</span>
+                    <span class="text-xs font-semibold text-neutral-600 uppercase tracking-wider">{{ __trans('Semua Kopi', 'All Coffees') }}</span>
                 </label>
                 @foreach ($categories as $category)
                     @php
@@ -234,13 +234,13 @@
 
         <div class="border-t border-neutral-200 pt-4">
             <button type="button" onclick="toggleSection('weight-filters')" class="w-full flex items-center justify-between label-tiny text-[#121212] font-bold py-2">
-                <span>UKURAN / BERAT</span>
+                <span>{{ __trans('UKURAN / BERAT', 'SIZE / WEIGHT') }}</span>
                 <span id="weight-filters-chevron" class="material-symbols-outlined text-sm transition-transform duration-200">expand_more</span>
             </button>
             <div id="weight-filters" class="mt-3 space-y-2.5 pl-1 transition-all duration-300">
                 <label class="flex items-center gap-3 cursor-pointer">
                     <input type="radio" name="weight" value="ALL" {{ $defaultWeight === 'ALL' ? 'checked' : '' }} class="text-[#121212] focus:ring-[#121212] border-neutral-300">
-                    <span class="text-xs font-semibold text-neutral-600 uppercase tracking-wider">Semua Ukuran</span>
+                    <span class="text-xs font-semibold text-neutral-600 uppercase tracking-wider">{{ __trans('Semua Ukuran', 'All Sizes') }}</span>
                 </label>
                 @foreach (['100g', '200g', '250g', '500g', '1kg'] as $wOption)
                     <label class="flex items-center gap-3 cursor-pointer">
@@ -254,11 +254,11 @@
 
     <div class="p-6 border-t border-neutral-200 bg-white space-y-4">
         <button type="submit" form="filter-form" class="w-full py-4 btn-lasolana-dark label-tiny text-[11px] font-bold rounded-full">
-            TERAPKAN FILTER
+            {{ __trans('TERAPKAN FILTER', 'APPLY FILTER') }}
         </button>
         <div class="text-center">
             <a href="{{ route('shop') }}" class="label-tiny text-xs text-neutral-500 hover:text-[#121212] transition-colors underline">
-                HAPUS SEMUA FILTER
+                {{ __trans('HAPUS SEMUA FILTER', 'RESET ALL FILTERS') }}
             </a>
         </div>
     </div>

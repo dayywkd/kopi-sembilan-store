@@ -1,4 +1,4 @@
-<nav class="fixed top-0 left-0 w-full z-50 bg-transparent border-b border-transparent h-20 transition-all duration-500" 
+<nav class="fixed top-0 left-0 w-full z-50 bg-transparent border-b border-transparent h-20 transition-[background-color,border-color,box-shadow] duration-300" 
      id="main-nav" 
      @if(Route::is('about')) data-theme-default="dark" @endif>
     <!-- Kontainer Navbar Menggunakan Flexbox Responsif untuk Alignment yang Sempurna -->
@@ -56,7 +56,7 @@
 </nav>
 
 <!-- Mobile Navigation Drawer & Background Overlay -->
-<div id="mobile-menu-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[2px] z-[52] hidden opacity-0 transition-opacity duration-300" onclick="toggleMobileMenu()"></div>
+<div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 z-[52] hidden opacity-0 transition-opacity duration-300" onclick="toggleMobileMenu()"></div>
 
 <div id="mobile-menu" class="fixed top-0 right-0 h-full w-full sm:w-[380px] bg-[#FFFFFF] text-[#121212] z-[55] flex flex-col p-0 transition-transform duration-500 translate-x-full shadow-2xl border-l border-neutral-100">
 
@@ -134,7 +134,7 @@
 </div>
 
 <!-- Search Overlay (Redesain ala Origin Coffee Style) -->
-<div id="search-overlay" class="fixed inset-0 bg-[#FFFFFF]/98 backdrop-blur-md z-[100] flex flex-col justify-center px-6 md:px-20 transition-opacity duration-300 hidden opacity-0">
+<div id="search-overlay" class="fixed inset-0 bg-[#FFFFFF] z-[100] flex flex-col justify-center px-6 md:px-20 transition-opacity duration-300 hidden opacity-0">
     <!-- Tombol Close di Pojok Kanan Atas -->
     <button onclick="closeSearchOverlay()" class="absolute top-8 right-8 md:right-20 material-symbols-outlined text-2xl text-[#111111] hover:opacity-60 transition-opacity cursor-pointer">
         close
@@ -146,13 +146,13 @@
             <!-- Teks Judul Kiri (Menggunakan Font Sans-Serif Minimalis Premium) -->
             <div class="text-left">
                 <h2 class="font-sans text-xl md:text-2xl font-semibold uppercase tracking-[0.15em] text-[#111111]">
-                    Search Kopi Sembilan
+                    {{ __trans('Cari Kopi Sembilan', 'Search Kopi Sembilan') }}
                 </h2>
             </div>
             
             <!-- Form Input Pencarian Kapsul Kanan (Hilangkan focus ring biru bawaan forms plugin) -->
             <form action="{{ route('shop') }}" method="GET" class="relative w-full md:max-w-[550px] flex-grow font-sans">
-                <input type="text" name="search" id="search-overlay-input" placeholder="What is it you're looking for?" class="w-full py-3.5 pl-6 pr-12 text-sm border border-neutral-300 rounded-full outline-none text-[#111111] bg-[#FFFFFF] focus:ring-0 focus:border-[#111111] transition-all placeholder:text-neutral-400 font-medium">
+                <input type="text" name="search" id="search-overlay-input" placeholder="{{ __trans('Apa yang sedang Anda cari?', 'What is it you\'re looking for?') }}" class="w-full py-3.5 pl-6 pr-12 text-sm border border-neutral-300 rounded-full outline-none text-[#111111] bg-[#FFFFFF] focus:ring-0 focus:border-[#111111] transition-all placeholder:text-neutral-400 font-medium">
                 <button type="submit" class="absolute right-5 top-1/2 -translate-y-1/2 material-symbols-outlined text-xl text-[#111111] hover:opacity-60 transition-opacity cursor-pointer">
                     search
                 </button>
