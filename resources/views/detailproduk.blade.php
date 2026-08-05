@@ -38,6 +38,22 @@
     .gallery-thumb {
         border-radius: 0px !important;
     }
+
+    /* Non-GPU Mode: Hapus backdrop-blur & hilangkan delay transisi pada foto preview */
+    html.no-gpu #image-lightbox-modal {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background-color: rgba(0, 0, 0, 0.96) !important;
+        transition: none !important;
+    }
+    html.no-gpu #main-product-image,
+    html.no-gpu #lightbox-image {
+        transition: none !important;
+        transform: none !important;
+    }
+    html.no-gpu .gallery-thumb {
+        transition: none !important;
+    }
 </style>
 @endsection
 
@@ -328,11 +344,18 @@
                 lightboxImg.src = mainImg.src;
                 lightbox.classList.remove('hidden');
                 lightbox.classList.add('flex');
-                setTimeout(() => {
+                
+                if (document.documentElement.classList.contains('no-gpu')) {
                     lightbox.classList.remove('opacity-0');
                     lightboxImg.classList.remove('scale-95');
                     lightboxImg.classList.add('scale-100');
-                }, 10);
+                } else {
+                    setTimeout(() => {
+                        lightbox.classList.remove('opacity-0');
+                        lightboxImg.classList.remove('scale-95');
+                        lightboxImg.classList.add('scale-100');
+                    }, 10);
+                }
             }
         };
 
@@ -340,13 +363,19 @@
             const lightbox = document.getElementById('image-lightbox-modal');
             const lightboxImg = document.getElementById('lightbox-image');
             if (lightbox && lightboxImg) {
-                lightbox.classList.add('opacity-0');
-                lightboxImg.classList.remove('scale-100');
-                lightboxImg.classList.add('scale-95');
-                setTimeout(() => {
+                if (document.documentElement.classList.contains('no-gpu')) {
+                    lightbox.classList.add('opacity-0');
                     lightbox.classList.remove('flex');
                     lightbox.classList.add('hidden');
-                }, 300);
+                } else {
+                    lightbox.classList.add('opacity-0');
+                    lightboxImg.classList.remove('scale-100');
+                    lightboxImg.classList.add('scale-95');
+                    setTimeout(() => {
+                        lightbox.classList.remove('flex');
+                        lightbox.classList.add('hidden');
+                    }, 200);
+                }
             }
         };
 
@@ -354,16 +383,12 @@
         const galleryImages = @json($galleryImages);
         let currentImageIndex = 0;
 
-        // Thumbnail active image changer JS
+        // Thumbnail active image changer JS — INSTAN tanpa delay setTimeout
         window.changeActiveImage = function(btn, imgUrl, index) {
             currentImageIndex = index;
             const mainImg = document.getElementById('main-product-image');
             if (mainImg) {
-                mainImg.style.opacity = '0.3';
-                setTimeout(() => {
-                    mainImg.src = imgUrl;
-                    mainImg.style.opacity = '1';
-                }, 150);
+                mainImg.src = imgUrl; // Ganti gambar secara INSTAN
             }
 
             // Update border style of thumbnails
