@@ -181,7 +181,10 @@
             background-color: rgba(12, 12, 12, 0.98) !important;
         }
 
-        /* Garansi 100% Kontras Teks Tombol Utama di Mode Non-GPU */
+        /* ══════════════════════════════════════════════════════════════
+           NON-GPU OVERRIDE ONLY: Solid Black Capsule (0% CPU Overhead)
+           GPU Mode (`html:not(.no-gpu)`): Retains luxury glassmorphic blur, glow & smooth hover scale animations!
+           ══════════════════════════════════════════════════════════════ */
         html.no-gpu #checkout-btn,
         html.no-gpu #add-to-bag-btn,
         html.no-gpu #upload-proof-btn,
@@ -190,6 +193,10 @@
             background-color: #121212 !important;
             color: #FFFFFF !important;
             border-color: #121212 !important;
+            backdrop-filter: none !important;
+            box-shadow: none !important;
+            transform: none !important;
+            transition: none !important;
             opacity: 1 !important;
         }
         html.no-gpu #checkout-btn *,
@@ -198,6 +205,8 @@
         html.no-gpu #pay-button *,
         html.no-gpu .btn-primary-action * {
             color: #FFFFFF !important;
+            transform: none !important;
+            transition: none !important;
             opacity: 1 !important;
         }
 
