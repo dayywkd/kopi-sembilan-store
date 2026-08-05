@@ -113,9 +113,9 @@
             </div>
             
             <div class="mt-stack-md border border-[#E5E7EB] p-4 bg-brand-cream text-[#121212]">
-                <div class="flex items-center space-x-2">
-                    <span class="material-symbols-outlined text-xl text-neutral-600">local_shipping</span>
-                    <span class="label-tiny text-[10px] md:text-[11px] text-neutral-700">{{ __trans('BEBAS ONGKIR MINIMAL BELANJA RP 500.000', 'FREE SHIPPING ON ORDERS OVER RP 500.000') }}</span>
+                <div class="flex items-center space-x-3">
+                    <span class="material-symbols-outlined text-xl text-neutral-700 flex-shrink-0" style="font-variation-settings: 'wght' 300;">coffee</span>
+                    <span class="label-tiny text-[10px] md:text-[11px] text-neutral-700 leading-normal">{{ __trans('ROASTING FRESH SETIAP MINGGU UNTUK KESEGARAN AROMA & RASA OPTIMAL', 'ROASTED FRESH WEEKLY FOR PEAK AROMA & FLAVOR FRESHNESS') }}</span>
                 </div>
             </div>
         </div>
