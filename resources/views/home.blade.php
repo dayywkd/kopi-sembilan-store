@@ -138,20 +138,20 @@
             
             <!-- Headline -->
             <h1 class="hero-title-lasolana font-display font-bold text-[#121212] mb-8 reveal-item delay-2">
-                Dedikasi Rasa<br/><span class="italic font-normal">Kopi Specialty.</span>
+                {!! __trans('Dedikasi Rasa<br/><span class="italic font-normal">Kopi Specialty.</span>', 'Dedicated to the Art of<br/><span class="italic font-normal">Specialty Coffee.</span>') !!}
             </h1>
             
             <p class="font-sans text-neutral-600 text-base md:text-lg leading-relaxed mb-10 max-w-xl font-light reveal-item delay-3">
-                Menyajikan biji kopi pilihan dari berbagai sudut Nusantara. Setiap batch dipanggang secara terukur untuk mengeluarkan profil aroma dan cita rasa paling autentik.
+                {{ __trans('Menyajikan biji kopi pilihan dari berbagai sudut Nusantara. Setiap batch dipanggang secara terukur untuk mengeluarkan profil aroma dan cita rasa paling autentik.', 'Serving curated coffee beans from across the Indonesian archipelago. Every batch is precisely roasted to express authentic flavor profiles.') }}
             </p>
             
             <!-- CTAs -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12 reveal-item delay-4">
                 <a href="{{ route('shop') }}" class="btn-lasolana-dark text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
-                    JELAJAHI KOLEKSI &rarr;
+                    {{ __trans('JELAJAHI KOLEKSI →', 'EXPLORE COLLECTION →') }}
                 </a>
                 <a href="{{ route('about') }}" class="btn-lasolana-outline text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
-                    Kisah Roastery
+                    {{ __trans('Kisah Roastery', 'Roastery Story') }}
                 </a>
             </div>
         </div>
@@ -167,9 +167,9 @@
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                 </div>
                 <span class="font-bold text-[#121212]">4.9 / 5.0</span>
-                <span class="text-neutral-400">(10.000+ Ulasan Pelanggan)</span>
+                <span class="text-neutral-400">({{ __trans('10.000+ Ulasan Pelanggan', '10,000+ Customer Reviews') }})</span>
             </div>
-            <div class="label-tiny text-neutral-400">FRESH ROASTED WEEKLY</div>
+            <div class="label-tiny text-neutral-400">{{ __trans('DIPANGGANG SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
         </div>
     </div>
     
@@ -204,28 +204,28 @@
 <!-- La Solana Statement / Manifesto (Pure Black Monochrome Section) -->
 <section class="bg-[#121212] text-white py-28 lg:py-36 reveal-item">
     <div class="max-w-6xl mx-auto px-6 sm:px-12 text-center space-y-12">
-        <p class="label-tiny text-neutral-400">MANIFESTO TOKO KOPI SEMBILAN</p>
+        <p class="label-tiny text-neutral-400">{{ __trans('MANIFESTO TOKO KOPI SEMBILAN', 'TOKO KOPI SEMBILAN MANIFESTO') }}</p>
         
         <h2 class="editorial-quote font-display italic font-normal text-white max-w-4xl mx-auto leading-tight reveal-item delay-1">
-            "Kami percaya kopi terbaik lahir dari presisi pemanggangan, ketelitian memilih biji, dan penghormatan pada setiap proses."
+            "{{ __trans('Kami percaya kopi terbaik lahir dari presisi pemanggangan, ketelitian memilih biji, dan penghormatan pada setiap proses.', 'We believe great coffee is born from roasting precision, careful bean selection, and respect for every step of the process.') }}"
         </h2>
         
         <!-- Stats Grid with Fine Borders & Staggered Scroll Animation -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 border-t border-neutral-800 text-left">
             <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-2">
                 <p class="text-4xl font-display font-bold text-white">88+ SCA</p>
-                <p class="label-tiny text-neutral-400">STANDAR SKOR SPESIALTI</p>
-                <p class="text-xs text-neutral-400 leading-relaxed font-light">Seluruh biji kopi kami dikurasi dengan kriteria penilaian SCA di atas 88 poin.</p>
+                <p class="label-tiny text-neutral-400">{{ __trans('STANDAR SKOR SPESIALTI', 'SPECIALTY SCORE STANDARD') }}</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Seluruh biji kopi kami dikurasi dengan kriteria penilaian SCA di atas 88 poin.', 'All our coffee beans are curated with SCA cupping scores above 88 points.') }}</p>
             </div>
             <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-3">
                 <p class="text-4xl font-display font-bold text-white">100% FRESH</p>
-                <p class="label-tiny text-neutral-400">DIPANGGANG SETIAP MINGGU</p>
-                <p class="text-xs text-neutral-400 leading-relaxed font-light">Biji kopi dipanggang berkala untuk menjaga rasa dan kesegaran terbaik.</p>
+                <p class="label-tiny text-neutral-400">{{ __trans('DIPANGGANG SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Biji kopi dipanggang berkala untuk menjaga rasa dan kesegaran terbaik.', 'Beans are roasted in fresh batches to ensure optimal flavor and freshness.') }}</p>
             </div>
             <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-4">
                 <p class="text-4xl font-display font-bold text-white">0% ARTIFISIAL</p>
-                <p class="label-tiny text-neutral-400">KARAKTER RASA ALAMI</p>
-                <p class="text-xs text-neutral-400 leading-relaxed font-light">Tanpa tambahan perasa sintetis, murni profil alami terroir kopi Nusantara.</p>
+                <p class="label-tiny text-neutral-400">{{ __trans('KARAKTER RASA ALAMI', 'NATURAL FLAVOR PROFILE') }}</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Tanpa tambahan perasa sintetis, murni profil alami terroir kopi Nusantara.', 'Zero synthetic flavorings, pure natural terroir profile of Indonesian origin.') }}</p>
             </div>
         </div>
     </div>
@@ -237,11 +237,11 @@
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-8 border-b border-neutral-200">
             <div>
-                <span class="label-tiny text-neutral-400 mb-2 block">KOLEKSI PILIHAN</span>
-                <h2 class="text-4xl md:text-5xl font-display font-bold text-[#121212] italic">Biji Kopi Terlaris.</h2>
+                <span class="label-tiny text-neutral-400 mb-2 block">{{ __trans('KOLEKSI PILIHAN', 'CURATED COLLECTION') }}</span>
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-[#121212] italic">{{ __trans('Biji Kopi Terlaris.', 'Best Selling Coffee Beans.') }}</h2>
             </div>
             <a href="{{ route('shop') }}" class="label-tiny border-b border-[#121212] pb-1 text-[#121212] font-bold hover:opacity-60 transition-opacity">
-                LIHAT SEMUA KOLEKSI &rarr;
+                {{ __trans('LIHAT SEMUA KOLEKSI →', 'VIEW ALL COLLECTIONS →') }}
             </a>
         </div>
         
@@ -287,18 +287,18 @@
                     <div>
                         @if ($product->stock <= 0 || $product->status === 'SOLD OUT')
                             <button disabled class="w-full py-3.5 bg-neutral-200 text-neutral-400 label-tiny text-[10px] font-bold cursor-not-allowed border border-neutral-300">
-                                HABIS
+                                {{ __trans('HABIS', 'SOLD OUT') }}
                             </button>
                         @else
                             <button onclick="addToBag({{ $product->id }}, '{{ $product->name }}', {{ $product->price }}, '{{ (is_array($product->sizes) && count($product->sizes) > 0) ? $product->sizes[0]['size'] : '100gr' }}', '{{ $product->image_url }}')" class="w-full py-3.5 btn-lasolana-dark label-tiny text-[10px] font-bold">
-                                TAMBAH KE KERANJANG
+                                {{ __trans('TAMBAH KE KERANJANG', 'ADD TO BAG') }}
                             </button>
                         @endif
                     </div>
                 </div>
             @empty
                 <div class="col-span-full text-center py-16 bg-neutral-50 border border-dashed border-neutral-200">
-                    <p class="label-tiny text-neutral-400">Belum ada produk unggulan yang ditandai sebagai Best Seller.</p>
+                    <p class="label-tiny text-neutral-400">{{ __trans('Belum ada produk unggulan yang ditandai sebagai Best Seller.', 'No featured products marked as Best Seller yet.') }}</p>
                 </div>
             @endforelse
         </div>
@@ -309,40 +309,40 @@
 <section class="bg-neutral-50 py-28 lg:py-36 border-b border-neutral-200 reveal-item">
     <div class="max-w-7xl mx-auto px-6 sm:px-12">
         <div class="text-center max-w-2xl mx-auto mb-20">
-            <span class="label-tiny text-neutral-400 block mb-2">METODE & TAHAPAN</span>
+            <span class="label-tiny text-neutral-400 block mb-2">{{ __trans('METODE & TAHAPAN', 'METHOD & STAGES') }}</span>
             <h2 class="text-3xl sm:text-4xl font-display font-bold text-[#121212] italic">
-                Seni Roasting Presisi.
+                {{ __trans('Seni Roasting Presisi.', 'The Art of Precision Roasting.') }}
             </h2>
             <p class="text-xs text-neutral-500 font-light mt-3 leading-relaxed">
-                Setiap batch biji kopi melalui tiga tahapan pengujian ketat sebelum siap dikemas dan dikirim ke cangkir Anda.
+                {{ __trans('Setiap batch biji kopi melalui tiga tahapan pengujian ketat sebelum siap dikemas dan dikirim ke cangkir Anda.', 'Every batch goes through three strict testing stages before being packaged and delivered to your cup.') }}
             </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Step 1 -->
             <div class="bg-white p-8 border border-neutral-200 space-y-4 reveal-item delay-1">
-                <span class="text-xs font-mono font-bold text-neutral-400">01 / KURASI & SORTASI</span>
-                <h3 class="text-xl font-bold text-[#121212]">Seleksi Green Beans</h3>
+                <span class="text-xs font-mono font-bold text-neutral-400">01 / {{ __trans('KURASI & SORTASI', 'CURATION & SORTING') }}</span>
+                <h3 class="text-xl font-bold text-[#121212]">{{ __trans('Seleksi Green Beans', 'Green Beans Selection') }}</h3>
                 <p class="text-xs text-neutral-600 leading-relaxed font-light">
-                    Memilih varietas biji kopi terbaik dari petani lokal Nusantara dengan mengukur kadar air dan menyeleksi fisik biji kopi secara manual.
+                    {{ __trans('Memilih varietas biji kopi terbaik dari petani lokal Nusantara dengan mengukur kadar air dan menyeleksi fisik biji kopi secara manual.', 'Selecting fine bean varieties from local farmers by testing moisture content and hand-sorting defect beans.') }}
                 </p>
             </div>
 
             <!-- Step 2 -->
             <div class="bg-white p-8 border border-neutral-200 space-y-4 reveal-item delay-2">
-                <span class="text-xs font-mono font-bold text-neutral-400">02 / PRESISI ROASTING</span>
-                <h3 class="text-xl font-bold text-[#121212]">Development Terukur</h3>
+                <span class="text-xs font-mono font-bold text-neutral-400">02 / {{ __trans('PRESISI ROASTING', 'ROASTING PRECISION') }}</span>
+                <h3 class="text-xl font-bold text-[#121212]">{{ __trans('Development Terukur', 'Measured Development') }}</h3>
                 <p class="text-xs text-neutral-600 leading-relaxed font-light">
-                    Memanggang biji kopi dengan curve profile digital yang dipantau ketat untuk mempertahankan karakter rasa alami terroir kopi.
+                    {{ __trans('Memanggang biji kopi dengan curve profile digital yang dipantau ketat untuk mempertahankan karakter rasa alami terroir kopi.', 'Roasting beans with monitored digital curve profiles to retain natural terroir flavor characteristics.') }}
                 </p>
             </div>
 
             <!-- Step 3 -->
             <div class="bg-white p-8 border border-neutral-200 space-y-4 reveal-item delay-3">
-                <span class="text-xs font-mono font-bold text-neutral-400">03 / CUPPING & QUALITY CONTROL</span>
-                <h3 class="text-xl font-bold text-[#121212]">Uji Cita Rasa SCA</h3>
+                <span class="text-xs font-mono font-bold text-neutral-400">03 / {{ __trans('CUPPING & QUALITY CONTROL', 'CUPPING & QUALITY CONTROL') }}</span>
+                <h3 class="text-xl font-bold text-[#121212]">{{ __trans('Uji Cita Rasa SCA', 'SCA Flavor Cupping') }}</h3>
                 <p class="text-xs text-neutral-600 leading-relaxed font-light">
-                    Setiap batch diuji melalui metode cupping independen oleh Q-Grader untuk memastikan keseimbangan keasaman, keharuman, dan kerapian body.
+                    {{ __trans('Setiap batch diuji melalui metode cupping independen oleh Q-Grader untuk memastikan keseimbangan keasaman, keharuman, dan kerapian body.', 'Every batch is evaluated via independent Q-Grader cupping to ensure balanced acidity, aroma, and clean body.') }}
                 </p>
             </div>
         </div>
@@ -364,35 +364,35 @@
             
             <!-- Right: Editorial Narrative -->
             <div class="lg:col-span-6 space-y-8 lg:pl-8">
-                <span class="label-tiny text-neutral-400">TENTANG KAMI</span>
+                <span class="label-tiny text-neutral-400">{{ __trans('TENTANG KAMI', 'ABOUT US') }}</span>
                 
                 <h2 class="text-3xl sm:text-4xl font-display font-bold text-[#121212] italic leading-tight">
-                    Seni Pemanggangan Kopi Berkualitas Tinggi di Tuban.
+                    {{ __trans('Seni Pemanggangan Kopi Berkualitas Tinggi di Tuban.', 'The Art of High-Grade Coffee Roasting in Tuban.') }}
                 </h2>
                 
                 <p class="text-neutral-600 text-sm leading-relaxed font-light">
-                    Berdiri di Kota Tuban, Toko Kopi Sembilan mendedikasikan diri untuk menyajikan varietas biji kopi pilihan dengan standar pemanggangan internasional. Kami memadukan seni manual dan teknologi roasting modern untuk menghasilkan karakter rasa yang presisi dan konsisten.
+                    {{ __trans('Berdiri di Kota Tuban, Toko Kopi Sembilan mendedikasikan diri untuk menyajikan varietas biji kopi pilihan dengan standar pemanggangan internasional. Kami memadukan seni manual dan teknologi roasting modern untuk menghasilkan karakter rasa yang presisi dan konsisten.', 'Based in Tuban City, Toko Kopi Sembilan is dedicated to serving curated specialty coffee beans with international roasting standards.') }}
                 </p>
                 
                 <!-- Specs Table -->
                 <div class="space-y-3 pt-6 border-t border-neutral-200">
                     <div class="flex justify-between py-2 border-b border-neutral-100 text-xs">
-                        <span class="label-tiny text-neutral-400">FASILITAS</span>
+                        <span class="label-tiny text-neutral-400">{{ __trans('FASILITAS', 'FACILITY') }}</span>
                         <span class="font-bold text-[#121212]">Roastery Lab & Tasting Room</span>
                     </div>
                     <div class="flex justify-between py-2 border-b border-neutral-100 text-xs">
-                        <span class="label-tiny text-neutral-400">LOKASI</span>
-                        <span class="font-bold text-[#121212]">Kutorejo, Tuban, Jawa Timur</span>
+                        <span class="label-tiny text-neutral-400">{{ __trans('LOKASI', 'LOCATION') }}</span>
+                        <span class="font-bold text-[#121212]">{{ __trans('Kutorejo, Tuban, Jawa Timur', 'Kutorejo, Tuban, East Java') }}</span>
                     </div>
                     <div class="flex justify-between py-2 text-xs">
-                        <span class="label-tiny text-neutral-400">KURASI</span>
+                        <span class="label-tiny text-neutral-400">{{ __trans('KURASI', 'CURATION') }}</span>
                         <span class="font-bold text-[#121212]">Single Origin & Signature Blends</span>
                     </div>
                 </div>
                 
                 <div class="pt-4">
                     <a href="{{ route('about') }}" class="btn-lasolana-dark inline-block py-4 px-10 text-xs label-tiny font-bold">
-                        BACA KISAH SELENGKAPNYA &rarr;
+                        {{ __trans('BACA KISAH SELENGKAPNYA →', 'READ OUR FULL STORY →') }}
                     </a>
                 </div>
             </div>
@@ -405,29 +405,29 @@
     <div class="max-w-7xl mx-auto px-6 sm:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-5 space-y-6">
-                <span class="label-tiny text-neutral-400">KUNJUNGI KAMI</span>
+                <span class="label-tiny text-neutral-400">{{ __trans('KUNJUNGI KAMI', 'VISIT US') }}</span>
                 <h2 class="text-3xl md:text-4xl font-display font-bold text-[#121212] italic leading-tight">
-                    Pengalaman Minum Kopi Langsung di Roastery.
+                    {{ __trans('Pengalaman Minum Kopi Langsung di Roastery.', 'Experience Coffee Straight at the Roastery.') }}
                 </h2>
                 <p class="text-sm text-neutral-600 leading-relaxed font-light">
-                    Datang dan cicipi sajian kopi musiman kami secara langsung. Barista kami siap membantu Anda memilih profil roasting yang paling sesuai dengan selera seduh Anda.
+                    {{ __trans('Datang dan cicipi sajian kopi musiman kami secara langsung. Barista kami siap membantu Anda memilih profil roasting yang paling sesuai dengan selera seduh Anda.', 'Visit and taste our seasonal coffee offerings in person. Our baristas are ready to help you select roasting profiles that suit your brewing style.') }}
                 </p>
                 
                 <div class="space-y-4 pt-4 border-t border-neutral-200 text-xs">
                     <div class="flex justify-between items-baseline gap-4">
-                        <span class="label-tiny text-neutral-400">ALAMAT</span>
+                        <span class="label-tiny text-neutral-400">{{ __trans('ALAMAT', 'ADDRESS') }}</span>
                         <span class="text-neutral-700 text-right leading-relaxed font-medium">
                             Jl. Pemuda Kutorejo Gg. II No.230,<br/>Kutorejo, Tuban, Jawa Timur 62311
                         </span>
                     </div>
                     <div class="flex justify-between items-baseline gap-4 border-t border-neutral-100 pt-3">
-                        <span class="label-tiny text-neutral-400">JAM OPERASIONAL</span>
-                        <span class="text-neutral-700 font-medium">Senin - Minggu (08.00 - 22.00 WIB)</span>
+                        <span class="label-tiny text-neutral-400">{{ __trans('JAM OPERASIONAL', 'OPERATING HOURS') }}</span>
+                        <span class="text-neutral-700 font-medium">{{ __trans('Senin - Minggu (08.00 - 22.00 WIB)', 'Monday - Sunday (08.00 - 22.00 WIB)') }}</span>
                     </div>
                     
                     <div class="pt-4">
                         <a href="https://www.google.com/maps/search/?api=1&query=Toko+Kopi+Sembilan+Kutorejo+Tuban" target="_blank" class="w-full inline-flex justify-center items-center gap-2 py-4 btn-lasolana-outline text-[11px] label-tiny font-bold">
-                            PETUNJUK ARAH GOOGLE MAPS
+                            {{ __trans('PETUNJUK ARAH GOOGLE MAPS', 'GOOGLE MAPS DIRECTIONS') }}
                             <span class="material-symbols-outlined text-xs">open_in_new</span>
                         </a>
                     </div>
