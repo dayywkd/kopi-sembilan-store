@@ -150,33 +150,39 @@
             overflow-x: hidden;
         }
 
-        /* Non-GPU Mode: Sembunyikan video decoding loop di CPU, tampilkan static image */
+        /* ══════════════════════════════════════════════════════════════
+           NON-GPU ULTRA PERFORMANCE MODE (0% CPU OVERHEAD)
+           ══════════════════════════════════════════════════════════════ */
         html.no-gpu video.hero-video-el {
             display: none !important;
         }
         html.no-gpu img.hero-fallback-img {
             display: block !important;
         }
-
-        /* Non-GPU Mode: 100% Statis — Tanpa Fade-In, Tanpa Transform, Langsung Tampil Instan (0% CPU Overhead) */
+        html.no-gpu * {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            box-shadow: none !important;
+            animation: none !important;
+            transition: none !important;
+            transition-delay: 0ms !important;
+        }
         html.no-gpu .reveal,
         html.no-gpu .reveal-item {
             opacity: 1 !important;
             transform: none !important;
-            transition: none !important;
-            transition-delay: 0ms !important;
         }
         html.no-gpu .img-zoom-parallax img {
             transform: none !important;
-            transition: none !important;
         }
-        html.no-gpu .marquee-content {
-            animation: none !important;
-            transform: none !important;
+        html.no-gpu .bg-black\/95,
+        html.no-gpu #proof-modal,
+        html.no-gpu #image-lightbox-modal {
+            background-color: rgba(12, 12, 12, 0.98) !important;
         }
-        html.no-gpu .marquee-content {
-            animation: none !important;
-            transform: none !important;
+        html.no-gpu .bg-white\/90,
+        html.no-gpu .bg-white\/80 {
+            background-color: #FFFFFF !important;
         }
 
         /* Hardware Layer Isolation: Isolasi layer render agar tidak memicu Full Page Repaint */
