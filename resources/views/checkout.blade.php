@@ -137,9 +137,10 @@
                         
                         <div class="col-span-full flex flex-col gap-2">
                             <label class="label-tiny text-[10px] opacity-60">Phone Number / Nomor HP</label>
-                            <input id="phone" name="phone" value="{{ old('phone') ?? (auth()->check() ? auth()->user()->phone : '') }}" class="w-full py-3 px-4 outline-none text-sm placeholder:opacity-40 font-sans" placeholder="08XXXXXXXXXX" required type="text">
+                            <input id="phone" name="phone" value="{{ old('phone') ?? (auth()->check() ? auth()->user()->phone : '') }}" class="w-full py-3 px-4 outline-none text-sm placeholder:opacity-40 font-sans border border-neutral-300 transition-colors focus:border-[#121212]" placeholder="08XXXXXXXXXX" required type="text">
+                            <span id="phone-error-msg" class="hidden text-xs text-red-600 font-sans font-semibold mt-1"></span>
                             @error('phone')
-                                <span class="text-xs text-red-500 uppercase tracking-widest">{{ $message }}</span>
+                                <span class="text-xs text-red-500 uppercase tracking-widest mt-1">{{ $message }}</span>
                             @enderror
                         </div>
 
@@ -884,9 +885,83 @@
             });
         });
 
+        // ─── Validasi Nomor HP Indonesia Real-Time & Submit ───
+        function isValidIndonesianPhone(phoneStr) {
+            if (!phoneStr) return false;
+            let cleaned = phoneStr.trim().replace(/[\s-]/g, '');
+
+            // Normalisasi prefix +62 / 62 menjadi 08
+            let normalized = cleaned;
+            if (normalized.startsWith('+62')) {
+                normalized = '0' + normalized.slice(3);
+            } else if (normalized.startsWith('62')) {
+                normalized = '0' + normalized.slice(2);
+            }
+
+            // Harus diawali 08 dan berukuran 10 hingga 14 digit angka
+            if (!/^08[1-9][0-9]{7,11}$/.test(normalized)) {
+                return false;
+            }
+
+            // Tolak deret angka dummy seperti 081234567890, 081111111111, 080000000000
+            if (/^08(123456789|00000000|11111111|22222222|33333333|44444444|55555555|66666666|77777777|88888888|99999999)/.test(normalized)) {
+                return false;
+            }
+
+            return true;
+        }
+
+        function validatePhoneInput() {
+            const phoneInput = document.getElementById('phone');
+            const phoneError = document.getElementById('phone-error-msg');
+            if (!phoneInput) return true;
+
+            const val = phoneInput.value.trim();
+            if (!val) {
+                phoneInput.classList.add('border-red-500');
+                if (phoneError) {
+                    phoneError.textContent = 'Nomor HP/WhatsApp wajib diisi.';
+                    phoneError.classList.remove('hidden');
+                }
+                return false;
+            }
+
+            if (!isValidIndonesianPhone(val)) {
+                phoneInput.classList.add('border-red-500');
+                if (phoneError) {
+                    phoneError.textContent = 'Nomor HP tidak valid. Gunakan nomor HP Indonesia yang benar (contoh: 081234567890 atau 6281234567890).';
+                    phoneError.classList.remove('hidden');
+                }
+                return false;
+            }
+
+            phoneInput.classList.remove('border-red-500');
+            if (phoneError) {
+                phoneError.classList.add('hidden');
+                phoneError.textContent = '';
+            }
+            return true;
+        }
+
+        const phoneEl = document.getElementById('phone');
+        if (phoneEl) {
+            phoneEl.addEventListener('input', () => {
+                phoneEl.value = phoneEl.value.replace(/[^\d+]/g, '');
+                validatePhoneInput();
+            });
+            phoneEl.addEventListener('blur', validatePhoneInput);
+        }
+
         const waBtn = document.getElementById('whatsapp-fallback-button');
         if (waBtn) {
             waBtn.addEventListener('click', function(e) {
+                if (!validatePhoneInput()) {
+                    e.preventDefault();
+                    const phoneInput = document.getElementById('phone');
+                    if (phoneInput) phoneInput.focus();
+                    showCustomAlert('Nomor HP Tidak Valid', 'Format nomor HP/WhatsApp tidak sesuai. Harap masukkan nomor HP Indonesia yang benar (contoh: 081234567890 atau +6281234567890).', 'error');
+                    return false;
+                }
                 updateWhatsappLink();
             });
         }
@@ -974,6 +1049,14 @@
         const form = document.getElementById('checkout-form');
         if (form) {
             form.addEventListener('submit', function(e) {
+                if (!validatePhoneInput()) {
+                    e.preventDefault();
+                    const phoneInput = document.getElementById('phone');
+                    if (phoneInput) phoneInput.focus();
+                    showCustomAlert('Nomor HP Tidak Valid', 'Format nomor HP/WhatsApp tidak sesuai. Harap masukkan nomor HP Indonesia yang benar (contoh: 081234567890 atau +6281234567890).', 'error');
+                    return;
+                }
+
                 const cart = getCart();
                 if (cart.length === 0) {
                     e.preventDefault();
