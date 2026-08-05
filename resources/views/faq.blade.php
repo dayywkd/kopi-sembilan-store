@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Frequently Asked Questions (FAQ) | Toko Kopi Sembilan')
+@section('title', __trans('Pertanyaan Umum (FAQ) | Toko Kopi Sembilan', 'Frequently Asked Questions (FAQ) | Toko Kopi Sembilan'))
 
 @section('styles')
 <style>
@@ -55,9 +55,9 @@
     {{-- Header --}}
     <section class="px-margin-mobile md:px-margin-desktop py-16 text-center max-w-container-max mx-auto border-b border-[#E5E7EB] mb-16 reveal">
         <span class="label-tiny text-[#5B5B5B] block mb-3">FAQ</span>
-        <h1 class="font-display text-4xl md:text-6xl uppercase italic text-brand-dark leading-tight">Pertanyaan Umum</h1>
+        <h1 class="font-display text-4xl md:text-6xl uppercase italic text-brand-dark leading-tight">{{ __trans('Pertanyaan Umum', 'Frequently Asked Questions') }}</h1>
         <p class="font-sans text-sm text-neutral-500 max-w-md mx-auto mt-4 leading-relaxed">
-            Temukan jawaban cepat untuk pertanyaan-pertanyaan yang sering diajukan seputar biji kopi kami, pemesanan, dan pengiriman.
+            {{ __trans('Temukan jawaban cepat untuk pertanyaan-pertanyaan yang sering diajukan seputar biji kopi kami, pemesanan, dan pengiriman.', 'Find quick answers to frequently asked questions regarding our coffee beans, ordering, and delivery.') }}
         </p>
     </section>
 
@@ -120,9 +120,9 @@
         <div class="bg-brand-cream border border-[#E5E7EB] p-8 md:p-12 text-center space-y-6">
             <span class="material-symbols-outlined text-[#000000] text-4xl">help_outline</span>
             <div class="space-y-2">
-                <h3 class="font-display text-2xl md:text-3xl italic text-[#121212] font-bold">Punya Pertanyaan Lain?</h3>
+                <h3 class="font-display text-2xl md:text-3xl italic text-[#121212] font-bold">{{ __trans('Punya Pertanyaan Lain?', 'Have Other Questions?') }}</h3>
                 <p class="font-sans text-xs md:text-sm text-neutral-500 max-w-md mx-auto leading-relaxed">
-                    Jika Anda memiliki pertanyaan khusus, keluhan, atau membutuhkan bantuan pemesanan wholesale B2B, tim support kami siap membantu Anda secara langsung via WhatsApp.
+                    {{ __trans('Jika Anda memiliki pertanyaan khusus, keluhan, atau membutuhkan bantuan pemesanan wholesale B2B, tim support kami siap membantu Anda secara langsung via WhatsApp.', 'If you have specific questions, complaints, or need B2B wholesale assistance, our support team is ready to help you directly via WhatsApp.') }}
                 </p>
             </div>
             <div>
@@ -132,7 +132,7 @@
                     <svg class="fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24">
                         <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.498 1.452 5.43 1.453 5.414 0 9.82-4.402 9.823-9.817.002-2.624-1.02-5.09-2.88-6.953-1.862-1.863-4.33-2.887-6.954-2.889-5.422 0-9.827 4.404-9.831 9.82-.001 1.943.506 3.841 1.47 5.509l-.965 3.526 3.61-.947zm11.231-6.793c-.302-.152-1.791-.883-2.073-.985-.282-.102-.489-.152-.696.152-.207.304-.799.985-.979 1.187-.18.203-.361.228-.663.077-1.127-.565-1.928-1.01-2.697-2.327-.2-.343.2-.319.574-1.066.06-.122.03-.228-.015-.319-.045-.091-.489-1.18-.671-1.616-.177-.428-.356-.369-.489-.376-.127-.007-.272-.008-.418-.008-.145 0-.382.054-.582.273-.2.22-.763.746-.763 1.82 0 1.073.782 2.107.891 2.254.11.147 1.54 2.349 3.729 3.291.52.224.926.358 1.242.459.522.167 1.002.143 1.379.087.42-.063 1.291-.527 1.472-1.034.18-.506.18-.94.127-1.034-.053-.09-.203-.152-.505-.304z"/>
                     </svg>
-                    Tanya Via WhatsApp
+                    {{ __trans('Tanya Via WhatsApp', 'Ask via WhatsApp') }}
                 </a>
             </div>
         </div>
