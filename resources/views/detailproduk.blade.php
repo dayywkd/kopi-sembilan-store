@@ -179,9 +179,9 @@
                             {{ __trans('HABIS', 'SOLD OUT') }}
                         </button>
                     @else
-                        <button id="add-to-bag-btn" class="btn-primary-action group flex w-full items-center justify-center gap-2.5 bg-[#121212] text-white border border-[#121212] px-5 py-5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-neutral-800 cursor-pointer">
-                            <span class="material-symbols-outlined text-[18px] text-white">add_shopping_cart</span>
-                            <span class="text-white font-bold">{{ __trans('Tambah ke Keranjang', 'Add to Bag') }}</span>
+                        <button id="add-to-bag-btn" class="btn-primary-action group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                            <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">add_shopping_cart</span>
+                            <span>{{ __trans('Tambah ke Keranjang', 'Add to Bag') }}</span>
                         </button>
                     @endif
                 </div>
