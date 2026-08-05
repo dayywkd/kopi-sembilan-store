@@ -82,6 +82,18 @@
         50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
     }
     .badge-glow { animation: badge-glow 2s ease infinite; }
+
+    /* Hide scrollbars completely on lightbox proof modal */
+    #proof-modal, #proof-modal * {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+    #proof-modal::-webkit-scrollbar,
+    #proof-modal *::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
 </style>
 @endsection
 
@@ -512,11 +524,11 @@
                             </div>
 
                             {{-- Centered Image Container --}}
-                            <div class="my-auto max-h-[82vh] flex items-center justify-center overflow-auto p-2">
+                            <div class="my-auto max-h-[80vh] flex items-center justify-center overflow-hidden p-2">
                                 @if ($isImg)
-                                    <img src="{{ $fileUrl }}" alt="Bukti Pembayaran {{ $order->transaction_id }}" class="max-h-[78vh] max-w-[92vw] object-contain border-4 border-white shadow-[0_0_50px_rgba(0,0,0,0.8)] bg-white rounded-sm">
+                                    <img src="{{ $fileUrl }}" alt="Bukti Pembayaran {{ $order->transaction_id }}" class="max-h-[76vh] max-w-[90vw] object-contain border-4 border-white shadow-[0_0_50px_rgba(0,0,0,0.8)] bg-white rounded-sm">
                                 @else
-                                    <iframe src="{{ $fileUrl }}" class="w-[85vw] h-[78vh] border-0 bg-white shadow-2xl rounded-sm"></iframe>
+                                    <iframe src="{{ $fileUrl }}" class="w-[85vw] h-[76vh] border-0 bg-white shadow-2xl rounded-sm"></iframe>
                                 @endif
                             </div>
 
