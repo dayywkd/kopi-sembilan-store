@@ -432,13 +432,13 @@
                 @foreach ($order->items as $item)
                 <div class="border-b border-[#E5E7EB] pb-6 last:border-b-0 last:pb-0">
                     <div class="flex gap-4 items-center">
-                        <div class="w-16 h-20 bg-neutral-50 border border-[#E5E7EB] overflow-hidden flex-shrink-0">
+                        <div class="w-16 h-20 bg-white border border-[#E5E7EB] overflow-hidden flex-shrink-0 flex items-center justify-center p-0.5">
                             @if ($item->product)
-                                <img class="w-full h-full object-cover"
+                                <img class="w-full h-full object-contain"
                                      src="{{ $item->product->image_url }}"
                                      alt="{{ $item->product_name }}">
                             @else
-                                <img class="w-full h-full object-cover"
+                                <img class="w-full h-full object-contain"
                                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb1xpGK5YLtJgXI-Ej1XU8ac6A9zyZ3XMT2g1GnouDhIOXyC-Fh84tjYy6_XxxAxnRgIQNWAC7YknFDTODxK-LmO33YfLZkTikQ2NqiTIx13hRNaJ_l5JBC_6eXsTpsGE5SaZhf-jW8qhKaqWnrC6r0exbZgrfWGpxCAKsHrS3IGSDSs8d2qdXT1iynwNKSuA0ZasXNXXWld-R4vJZkRF5jPsQlHUonMDp1PeAJAQdY4q6g0xNazyE_dgGTy_s46dg1Fdd0H1og7w"
                                      alt="{{ $item->product_name }}">
                             @endif
