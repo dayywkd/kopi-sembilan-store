@@ -350,37 +350,78 @@
             @elseif ($order->payment_method === 'QRIS')
                 {{-- === QRIS SECTION === --}}
                 <div class="space-y-6">
-                    <div class="border-b border-[#E5E7EB] pb-3">
+                    <div class="border-b border-[#E5E7EB] pb-3 flex justify-between items-center">
                         <h2 class="label-tiny text-neutral-500">01 / Scan QRIS</h2>
+                        {{-- Timer Hitung Mundur (Idea 2) --}}
+                        <div id="qris-timer-badge" class="bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-mono px-3 py-1 flex items-center gap-1.5 font-bold shadow-xs">
+                            <span class="material-symbols-outlined text-xs text-amber-600 animate-pulse">timer</span>
+                            <span>{{ __trans('SISA WAKTU:', 'TIME LEFT:') }} <strong id="qris-countdown-text">23:59:59</strong></span>
+                        </div>
                     </div>
 
                     {{-- QRIS Card --}}
                     <div class="qris-card border border-[#E5E7EB] bg-brand-cream p-5 sm:p-8 text-center space-y-6">
                         {{-- Total to Pay --}}
                         <div>
-                            <p class="label-tiny text-neutral-400 mb-2">Total Pembayaran</p>
+                            <p class="label-tiny text-neutral-400 mb-1">{{ __trans('Total Pembayaran (Nominal Otomatis)', 'Total Payment (Auto Locked Amount)') }}</p>
                             <div class="font-display text-4xl sm:text-5xl md:text-6xl text-[#121212] amount-display">
                                 {!! $order->formatted_total_paid !!}
                             </div>
-                            <p class="font-sans text-xs text-neutral-400 mt-2">Pastikan nominal sesuai sebelum scan</p>
+                            <div class="inline-flex items-center gap-1.5 bg-emerald-100/80 text-emerald-800 text-[10px] font-semibold px-2.5 py-0.5 mt-2 rounded-full">
+                                <span class="material-symbols-outlined text-[13px]">bolt</span>
+                                <span>{{ __trans('QRIS Dinamis — Nominal Terisi Otomatis Pas', 'Dynamic QRIS — Amount Auto Locked') }}</span>
+                            </div>
                         </div>
 
-                        {{-- QRIS Image --}}
+                        {{-- QRIS Code Rendering Container (Idea 1 & Dynamic Payload) --}}
                         <div class="relative inline-block">
-                            <div class="w-56 h-56 md:w-64 md:h-64 mx-auto bg-white p-3 border border-[#E5E7EB] shadow-lg">
-                                <img src="{{ asset('images/qris-toko.jpg') }}"
-                                     alt="QRIS Toko Kopi Sembilan"
-                                     class="w-full h-full object-contain">
+                            {{-- Container Dynamic QR Code --}}
+                            <div id="dynamic-qris-card" class="w-64 h-64 md:w-72 md:h-72 mx-auto bg-white p-3 border border-[#E5E7EB] shadow-lg flex flex-col justify-center items-center">
+                                <div id="qris-code-target" class="w-full h-full flex justify-center items-center"></div>
                             </div>
-                            <div class="absolute -top-2 -right-2 bg-[#25D366] text-white px-2 py-0.5 label-tiny text-[9px] badge-glow">
-                                AKTIF
+
+                            {{-- Container Static QR Code (Fallback Mode) --}}
+                            <div id="static-qris-card" class="hidden w-64 h-64 md:w-72 md:h-72 mx-auto bg-white p-3 border border-[#E5E7EB] shadow-lg">
+                                <img src="{{ asset('images/qris-toko.jpg') }}" alt="QRIS Toko Kopi Sembilan Manual" class="w-full h-full object-contain">
+                            </div>
+
+                            <div id="qris-status-badge" class="absolute -top-2 -right-2 bg-[#25D366] text-white px-2 py-0.5 label-tiny text-[9px] badge-glow font-bold">
+                                DINAMIS AKTIF
                             </div>
                         </div>
 
-                        {{-- QRIS Provider Note --}}
-                        <div class="flex items-center justify-center gap-2 text-neutral-400">
-                            <span class="material-symbols-outlined text-[16px]">qr_code_2</span>
-                            <p class="label-tiny text-[9px]">QRIS berlaku untuk semua aplikasi dompet digital & mobile banking</p>
+                        {{-- Action Buttons: Download to Gallery & Fallback Switcher (Idea 1 & Idea 4) --}}
+                        <div class="space-y-3 max-w-sm mx-auto pt-2">
+                            {{-- Tombol Simpan QRIS ke Galeri --}}
+                            <button type="button" onclick="downloadQrisImage()" 
+                                    class="w-full flex items-center justify-center gap-2 bg-[#121212] hover:bg-neutral-800 text-white font-sans text-xs font-bold uppercase tracking-wider py-3.5 px-4 transition-all duration-200 active:scale-95 shadow-md">
+                                <span class="material-symbols-outlined text-base">download_for_offline</span>
+                                <span>{{ __trans('Simpan Gambar QRIS ke Galeri', 'Save QRIS Image to Gallery') }}</span>
+                            </button>
+
+                            {{-- Petunjuk Pengguna HP --}}
+                            <p class="font-sans text-[11px] text-neutral-500 leading-relaxed bg-white/60 p-3 border border-neutral-200/80">
+                                💡 <strong>{{ __trans('Pengguna HP / Mobile:', 'Mobile Users:') }}</strong> {{ __trans('Simpan gambar QRIS di atas ke galeri foto, lalu buka aplikasi m-banking / e-wallet Anda & pilih', 'Save QRIS image above to your photo gallery, then open your banking app & select') }} <strong>"{{ __trans('Scan dari Galeri / Impor Gambar', 'Scan from Gallery / Import Image') }}"</strong>.
+                            </p>
+
+                            {{-- Fallback Switcher Link --}}
+                            <button type="button" onclick="toggleQrisMode()" id="qris-toggle-btn" class="text-[11px] text-neutral-500 underline hover:text-[#121212] transition-colors block mx-auto pt-1">
+                                {{ __trans('🔄 Scan bermasalah? Tampilkan QRIS Manual Statis', '🔄 Having scan issues? Switch to Manual Static QRIS') }}
+                            </button>
+                        </div>
+
+                        {{-- Mobile E-Wallet Shortcuts (Idea 4) --}}
+                        <div class="border-t border-neutral-200/80 pt-4 text-center">
+                            <p class="label-tiny text-[9px] text-neutral-400 mb-2.5">{{ __trans('Bisa Didecode / Discan oleh Semua Aplikasi Digital Indonesia:', 'Supported by All Indonesian Digital Apps:') }}</p>
+                            <div class="flex flex-wrap items-center justify-center gap-1.5 font-sans text-[10px] font-bold text-neutral-600">
+                                <span class="bg-white px-2 py-1 border border-neutral-200">BCA Mobile</span>
+                                <span class="bg-white px-2 py-1 border border-neutral-200">Livin Mandiri</span>
+                                <span class="bg-white px-2 py-1 border border-neutral-200">BRImo</span>
+                                <span class="bg-white px-2 py-1 border border-neutral-200">GoPay</span>
+                                <span class="bg-white px-2 py-1 border border-neutral-200">ShopeePay</span>
+                                <span class="bg-white px-2 py-1 border border-neutral-200">DANA</span>
+                                <span class="bg-white px-2 py-1 border border-neutral-200">OVO</span>
+                            </div>
                         </div>
                     </div>
 
@@ -797,9 +838,139 @@
         }
     });
 
+    // === QRIS DINAMIS LOGIC & FEATURES (Ideas 1, 2, 4) ===
+    window.QRIS_PAYLOAD = @json($qrisPayload ?? '');
+    window.QRIS_EXPIRES_AT = new Date(@json($order->created_at->addHours(24)->toIso8601String())).getTime();
+    window.qrisMode = 'dynamic';
+
+    function initDynamicQris() {
+        const target = document.getElementById('qris-code-target');
+        if (!target || !window.QRIS_PAYLOAD) return;
+
+        target.innerHTML = '';
+        if (typeof QRCode !== 'undefined') {
+            new QRCode(target, {
+                text: window.QRIS_PAYLOAD,
+                width: 240,
+                height: 240,
+                colorDark : "#121212",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.M
+            });
+        } else {
+            // Fallback render canvas if CDN hasn't loaded yet
+            const canvas = document.createElement('canvas');
+            canvas.width = 240;
+            canvas.height = 240;
+            target.appendChild(canvas);
+        }
+    }
+
+    // Idea 1: Download QRIS Image to Gallery
+    function downloadQrisImage() {
+        let canvasOrImg = null;
+        let filename = 'QRIS_TokoKopiSembilan_{{ $order->order_number }}.png';
+
+        if (window.qrisMode === 'dynamic') {
+            const container = document.getElementById('qris-code-target');
+            canvasOrImg = container.querySelector('canvas') || container.querySelector('img');
+        } else {
+            canvasOrImg = document.querySelector('#static-qris-card img');
+        }
+
+        if (!canvasOrImg) {
+            alert('Gambar QRIS sedang disiapkan, silakan coba beberapa detik lagi.');
+            return;
+        }
+
+        let dataUrl = '';
+        if (canvasOrImg.tagName.toLowerCase() === 'canvas') {
+            dataUrl = canvasOrImg.toDataURL('image/png');
+        } else {
+            // Direct image URL or Data URL
+            dataUrl = canvasOrImg.src;
+        }
+
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // Idea 2: Expiry Countdown Timer
+    function startQrisCountdown() {
+        const timerElem = document.getElementById('qris-countdown-text');
+        if (!timerElem) return;
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = window.QRIS_EXPIRES_AT - now;
+
+            if (distance <= 0) {
+                timerElem.textContent = 'EXPIRED';
+                const badge = document.getElementById('qris-timer-badge');
+                if (badge) {
+                    badge.className = 'bg-rose-50 border border-rose-200 text-rose-800 text-[10px] font-mono px-3 py-1 flex items-center gap-1.5 font-bold';
+                }
+                return;
+            }
+
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const h = hours < 10 ? '0' + hours : hours;
+            const m = minutes < 10 ? '0' + minutes : minutes;
+            const s = seconds < 10 ? '0' + seconds : seconds;
+
+            timerElem.textContent = `${h}:${m}:${s}`;
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    }
+
+    // Idea 4: Toggle Dynamic vs Static Mode
+    function toggleQrisMode() {
+        const dynamicCard = document.getElementById('dynamic-qris-card');
+        const staticCard = document.getElementById('static-qris-card');
+        const badge = document.getElementById('qris-status-badge');
+        const toggleBtn = document.getElementById('qris-toggle-btn');
+
+        if (window.qrisMode === 'dynamic') {
+            window.qrisMode = 'static';
+            dynamicCard.classList.add('hidden');
+            staticCard.classList.remove('hidden');
+            if (badge) {
+                badge.textContent = 'STATIS MANUAL';
+                badge.className = 'absolute -top-2 -right-2 bg-neutral-700 text-white px-2 py-0.5 label-tiny text-[9px] font-bold';
+            }
+            if (toggleBtn) {
+                toggleBtn.textContent = '⚡ Kembalikan ke QRIS Dinamis (Nominal Otomatis)';
+            }
+        } else {
+            window.qrisMode = 'dynamic';
+            staticCard.classList.add('hidden');
+            dynamicCard.classList.remove('hidden');
+            if (badge) {
+                badge.textContent = 'DINAMIS AKTIF';
+                badge.className = 'absolute -top-2 -right-2 bg-[#25D366] text-white px-2 py-0.5 label-tiny text-[9px] badge-glow font-bold';
+            }
+            if (toggleBtn) {
+                toggleBtn.textContent = '🔄 Scan bermasalah? Tampilkan QRIS Manual Statis';
+            }
+        }
+    }
+
     // Initialize on DOMContentLoaded
     document.addEventListener('DOMContentLoaded', () => {
         buildWALink();
+        initDynamicQris();
+        startQrisCountdown();
     });
 </script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 @endsection
