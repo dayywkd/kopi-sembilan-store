@@ -346,7 +346,9 @@ class OrderController extends Controller
             ->where('uuid', $uuid)
             ->firstOrFail();
 
-        return view('payment', compact('order'));
+        $qrisPayload = \App\Services\QrisDinamisService::generateDynamicPayload(null, $order->total_paid);
+
+        return view('payment', compact('order', 'qrisPayload'));
     }
 
     public function tracking($uuid)
