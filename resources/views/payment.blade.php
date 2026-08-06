@@ -391,9 +391,11 @@
                                 <span>{{ __trans('Simpan Gambar QRIS ke Galeri', 'Save QRIS Image to Gallery') }}</span>
                             </button>
 
-                            {{-- Fallback Switcher Link --}}
-                            <button type="button" onclick="toggleQrisMode()" id="qris-toggle-btn" class="text-[11px] text-neutral-500 underline hover:text-[#121212] transition-colors block mx-auto pt-1">
-                                {{ __trans('🔄 Scan bermasalah? Tampilkan QRIS Manual Statis', '🔄 Having scan issues? Switch to Manual Static QRIS') }}
+                            {{-- Fallback Switcher Link (Tanpa Garis Bawah / No Underline, Ikon Sesuai Tema, Bilingual) --}}
+                            <button type="button" onclick="toggleQrisMode()" id="qris-toggle-btn" 
+                                    class="text-[11px] text-neutral-500 hover:text-[#121212] transition-colors inline-flex items-center gap-1.5 mx-auto pt-1 cursor-pointer no-underline border-0 bg-transparent">
+                                <span id="qris-toggle-icon" class="material-symbols-outlined text-[15px] text-neutral-400">sync</span>
+                                <span id="qris-toggle-label">{{ __trans('Bermasalah saat scan? Tampilkan QRIS Statis Manual', 'Having scan issues? Switch to Manual Static QRIS') }}</span>
                             </button>
                         </div>
                     </div>
@@ -811,9 +813,9 @@
         }
     });
 
-    // === QRIS DINAMIS LOGIC & FEATURES (Ideas 1, 2, 4) ===
+    // === QRIS DINAMIS LOGIC & FEATURES ===
     window.QRIS_PAYLOAD = @json($qrisPayload ?? '');
-    window.QRIS_EXPIRES_AT = new Date(@json($order->created_at->addHours(24)->toIso8601String())).getTime();
+    window.QRIS_EXPIRES_AT = new Date(@json($order->created_at->addHour()->toIso8601String())).getTime();
     window.qrisMode = 'dynamic';
 
     function initDynamicQris() {
@@ -839,7 +841,7 @@
         }
     }
 
-    // Idea 1: Download QRIS Image to Gallery
+    // Download QRIS Image to Gallery
     function downloadQrisImage() {
         let canvasOrImg = null;
         let filename = 'QRIS_TokoKopiSembilan_{{ $order->order_number }}.png';
@@ -860,7 +862,6 @@
         if (canvasOrImg.tagName.toLowerCase() === 'canvas') {
             dataUrl = canvasOrImg.toDataURL('image/png');
         } else {
-            // Direct image URL or Data URL
             dataUrl = canvasOrImg.src;
         }
 
@@ -872,7 +873,7 @@
         document.body.removeChild(link);
     }
 
-    // Idea 2: Expiry Countdown Timer
+    // 1-Hour Expiry Countdown Timer & Overlay Handler
     function startQrisCountdown() {
         const timerElem = document.getElementById('qris-countdown-text');
         if (!timerElem) return;
@@ -886,6 +887,27 @@
                 const badge = document.getElementById('qris-timer-badge');
                 if (badge) {
                     badge.className = 'bg-rose-50 border border-rose-200 text-rose-800 text-[10px] font-mono px-3 py-1 flex items-center gap-1.5 font-bold';
+                }
+
+                // Show Expiry Overlay when 1 hour passes
+                const qrisCard = document.querySelector('.qris-card');
+                if (qrisCard && !document.getElementById('qris-expired-overlay')) {
+                    const isEn = (document.documentElement.lang === 'en' || (window.CURRENT_LANG && window.CURRENT_LANG === 'en'));
+                    const overlay = document.createElement('div');
+                    overlay.id = 'qris-expired-overlay';
+                    overlay.className = 'absolute inset-0 bg-white/95 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center z-20 border border-rose-200 space-y-3';
+                    overlay.innerHTML = `
+                        <span class="material-symbols-outlined text-rose-500 text-4xl">running_with_errors</span>
+                        <div class="space-y-1">
+                            <h4 class="font-display text-lg font-bold text-rose-900 uppercase tracking-wider">${isEn ? 'Order Expired' : 'Waktu Pembayaran Habis'}</h4>
+                            <p class="font-sans text-xs text-neutral-600 max-w-xs mx-auto leading-relaxed">${isEn ? 'The 1-hour QRIS payment window has expired. Please place a new order.' : 'Masa berlaku QRIS (1 jam) telah habis. Silakan buat pesanan baru.'}</p>
+                        </div>
+                        <a href="{{ route('shop') }}" class="inline-flex items-center gap-2 bg-[#121212] text-white text-xs font-bold uppercase tracking-widest px-6 py-3 transition-all hover:bg-neutral-800">
+                            ${isEn ? 'Shop Coffee' : 'Belanja Kopi Lagi'}
+                        </a>
+                    `;
+                    qrisCard.style.position = 'relative';
+                    qrisCard.appendChild(overlay);
                 }
                 return;
             }
@@ -905,25 +927,33 @@
         setInterval(updateTimer, 1000);
     }
 
-    // Toggle Dynamic vs Static Mode
+    // Toggle Dynamic vs Static Mode (Clean theme icons & no underline)
     function toggleQrisMode() {
         const dynamicCard = document.getElementById('dynamic-qris-card');
         const staticCard = document.getElementById('static-qris-card');
-        const toggleBtn = document.getElementById('qris-toggle-btn');
+        const toggleIcon = document.getElementById('qris-toggle-icon');
+        const toggleLabel = document.getElementById('qris-toggle-label');
+        const isEn = (document.documentElement.lang === 'en' || (window.CURRENT_LANG && window.CURRENT_LANG === 'en'));
 
         if (window.qrisMode === 'dynamic') {
             window.qrisMode = 'static';
             dynamicCard.classList.add('hidden');
             staticCard.classList.remove('hidden');
-            if (toggleBtn) {
-                toggleBtn.textContent = '⚡ Kembalikan ke QRIS Dinamis (Nominal Otomatis)';
+            if (toggleIcon) toggleIcon.textContent = 'bolt';
+            if (toggleLabel) {
+                toggleLabel.textContent = isEn 
+                    ? 'Switch back to Dynamic QRIS (Auto Locked Amount)' 
+                    : 'Kembalikan ke QRIS Dinamis (Nominal Otomatis)';
             }
         } else {
             window.qrisMode = 'dynamic';
             staticCard.classList.add('hidden');
             dynamicCard.classList.remove('hidden');
-            if (toggleBtn) {
-                toggleBtn.textContent = '🔄 Scan bermasalah? Tampilkan QRIS Manual Statis';
+            if (toggleIcon) toggleIcon.textContent = 'sync';
+            if (toggleLabel) {
+                toggleLabel.textContent = isEn 
+                    ? 'Having scan issues? Switch to Manual Static QRIS' 
+                    : 'Bermasalah saat scan? Tampilkan QRIS Statis Manual';
             }
         }
     }
