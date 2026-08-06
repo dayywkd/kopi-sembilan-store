@@ -123,7 +123,7 @@
                         <!-- Image Container -->
                         <a href="{{ route('product.show', $product->slug) }}" class="block aspect-square overflow-hidden bg-neutral-50 mb-6 border border-neutral-100 relative">
                             @if($product->image_path)
-                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
+                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover" loading="lazy" decoding="async">
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-neutral-300 text-xs tracking-widest font-mono">NO IMAGE</div>
                             @endif

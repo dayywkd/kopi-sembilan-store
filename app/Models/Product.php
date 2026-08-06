@@ -105,6 +105,11 @@ class Product extends Model
         }
 
         $cleanPath = ltrim($this->image_path, '/');
+        $webpPath = pathinfo($cleanPath, PATHINFO_DIRNAME) . '/' . pathinfo($cleanPath, PATHINFO_FILENAME) . '.webp';
+
+        if (file_exists(public_path($webpPath))) {
+            return asset($webpPath);
+        }
 
         if (file_exists(public_path($cleanPath))) {
             return asset($cleanPath);

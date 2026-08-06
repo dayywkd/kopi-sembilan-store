@@ -12,6 +12,7 @@ class HomeController extends Controller
     {
         // Mengambil produk yang ditandai sebagai Best Seller (maksimal 4 produk)
         $featuredProducts = Product::with(['category', 'reviews'])
+            ->withCount('reviews')
             ->where('status', '!=', 'SOLD OUT')
             ->where('is_best_seller', true)
             ->take(4)

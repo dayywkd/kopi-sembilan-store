@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class ProductController extends Controller
 {
@@ -14,9 +15,11 @@ class ProductController extends Controller
      */
     public function index(Request $request)
     {
-        $categories = Category::all();
+        $categories = Cache::remember('all_categories', 3600, function () {
+            return Category::all();
+        });
         
-        $query = Product::with(['category', 'reviews']);
+        $query = Product::with(['category', 'reviews'])->withCount('reviews');
 
         // Filter Category
         if ($request->filled('category') && $request->category !== 'ALL') {
@@ -78,7 +81,7 @@ class ProductController extends Controller
      */
     public function show($slug)
     {
-        $product = Product::with(['category', 'reviews', 'images'])->where('slug', $slug)->firstOrFail();
+        $product = Product::with(['category', 'reviews', 'images'])->withCount('reviews')->where('slug', $slug)->firstOrFail();
         
         // Ambil grind sizes secara dinamis dari database (Opsi B)
         $grindSizes = Setting::getValue('grind_sizes', [

@@ -175,15 +175,15 @@
     <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
         <!-- Static High-Res Image Fallback for Non-GPU mode (Prevents 60 FPS CPU paint invalidations) -->
         <img
-            src="{{ asset('images/hero_default.jpg') }}"
+            src="{{ asset('images/hero_default.webp') }}"
             alt="Toko Kopi Sembilan Specialty Espresso Extraction"
             class="hero-fallback-img hidden absolute inset-0 w-full h-full object-cover object-center"
         />
         <!-- HTML5 Video Loop (Active when GPU Hardware Acceleration is ON) -->
         <video
             id="hero-img-target"
-            autoplay loop muted playsinline
-            poster="{{ asset('images/hero_default.jpg') }}"
+            autoplay loop muted playsinline preload="metadata"
+            poster="{{ asset('images/hero_default.webp') }}"
             class="hero-video-el absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-transform duration-700"
         >
             <source src="{{ asset('videos/home_loop.mp4') }}" type="video/mp4">
@@ -252,7 +252,7 @@
                         <!-- Product Image Box -->
                         <a href="{{ route('product.show', $product->slug) }}" class="block aspect-square overflow-hidden bg-neutral-50 mb-6 border border-neutral-100 relative">
                             @if($product->image_path)
-                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
+                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover" loading="lazy" decoding="async">
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-neutral-300 text-xs tracking-widest font-mono">NO IMAGE</div>
                             @endif
@@ -354,7 +354,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <!-- Left: Roastery Visual with Zoom Effect -->
             <div class="lg:col-span-6 relative h-[480px] lg:h-[580px] border border-neutral-200 overflow-hidden bg-neutral-100 img-zoom-parallax">
-                <img src="{{ asset('images/about_1.jpg') }}" alt="Toko Kopi Sembilan Roastery Tuban" class="w-full h-full object-cover">
+                <img src="{{ asset('images/about_1.webp') }}" alt="Toko Kopi Sembilan Roastery Tuban" class="w-full h-full object-cover" loading="lazy" decoding="async">
                 <div class="absolute bottom-6 left-6 bg-white p-4 border border-neutral-200 shadow-md">
                     <p class="label-tiny text-[#121212]">TUBAN ROASTERY LAB</p>
                     <p class="text-xs text-neutral-500 font-mono">SCA Certified Roasting Facility</p>
