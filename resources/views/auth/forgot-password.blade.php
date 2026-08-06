@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Forgot Password | Toko Kopi Sembilan')
+@section('title', __trans('Lupa Kata Sandi | Toko Kopi Sembilan', 'Forgot Password | Toko Kopi Sembilan'))
 
 @section('content')
 <main class="min-h-[85vh] bg-white pt-20 border-b border-neutral-100 flex flex-col md:grid md:grid-cols-2">
@@ -13,8 +13,8 @@
     <div class="flex flex-col justify-center items-center px-6 sm:px-12 lg:px-24 py-16 md:py-24 bg-white w-full">
         <div class="w-full max-w-[400px]">
             <header class="mb-8 text-center md:text-left">
-                <h1 class="font-sans font-semibold text-3xl text-[#121212] mb-2">Forgot Password</h1>
-                <p class="font-sans text-sm text-neutral-500">Enter your email address and we'll send you a link to reset your password.</p>
+                <h1 class="font-sans font-semibold text-3xl text-[#121212] mb-2">{{ __trans('Lupa Kata Sandi', 'Forgot Password') }}</h1>
+                <p class="font-sans text-sm text-neutral-500">{{ __trans('Masukkan alamat email Anda dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi Anda.', "Enter your email address and we'll send you a link to reset your password.") }}</p>
             </header>
 
             @if (session('status'))
@@ -34,18 +34,18 @@
                 
                 <!-- Email Input -->
                 <div class="flex flex-col gap-1.5">
-                    <input id="email" name="email" value="{{ old('email') }}" type="email" placeholder="Email" class="w-full py-3.5 px-5 text-sm border border-neutral-300 rounded-none outline-none focus:ring-0 focus:border-[#121212] text-[#121212] bg-[#FFFFFF] placeholder:text-neutral-400 font-medium transition-colors" required>
+                    <input id="email" name="email" value="{{ old('email') }}" type="email" placeholder="{{ __trans('Email', 'Email') }}" class="w-full py-3.5 px-5 text-sm border border-neutral-300 rounded-none outline-none focus:ring-0 focus:border-[#121212] text-[#121212] bg-[#FFFFFF] placeholder:text-neutral-400 font-medium transition-colors" required>
                 </div>
 
                 <!-- Submit Button -->
                 <button type="submit" class="w-full bg-[#121212] hover:bg-neutral-800 text-white font-semibold text-sm py-4 rounded-full tracking-wide transition-colors mt-6 block text-center cursor-pointer">
-                    Send Reset Link
+                    {{ __trans('Kirim Tautan Reset', 'Send Reset Link') }}
                 </button>
             </form>
 
             <div class="mt-8 text-center pt-4 text-xs text-neutral-500">
-                Remember your password? 
-                <a href="{{ route('login') }}" class="font-semibold text-[#121212] underline underline-offset-4 hover:opacity-75 transition-opacity ml-1">Back to Login</a>
+                {{ __trans('Ingat kata sandi Anda?', 'Remember your password?') }} 
+                <a href="{{ route('login') }}" class="font-semibold text-[#121212] underline underline-offset-4 hover:opacity-75 transition-opacity ml-1">{{ __trans('Kembali ke Login', 'Back to Login') }}</a>
             </div>
         </div>
     </div>

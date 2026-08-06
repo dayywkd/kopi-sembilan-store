@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sign up | Toko Kopi Sembilan')
+@section('title', __trans('Daftar Akun | Toko Kopi Sembilan', 'Sign up | Toko Kopi Sembilan'))
 
 @section('content')
 <main class="min-h-[85vh] bg-white pt-20 border-b border-neutral-100 flex flex-col md:grid md:grid-cols-2">
@@ -13,8 +13,8 @@
     <div class="flex flex-col justify-center items-center px-6 sm:px-12 lg:px-24 py-16 md:py-24 bg-white w-full">
         <div class="w-full max-w-[400px]">
             <header class="mb-8 text-center md:text-left">
-                <h1 class="font-sans font-semibold text-3xl text-[#121212] mb-2">Sign up</h1>
-                <p class="font-sans text-sm text-neutral-500">Hello and thank you for signing up.</p>
+                <h1 class="font-sans font-semibold text-3xl text-[#121212] mb-2">{{ __trans('Daftar Akun', 'Sign up') }}</h1>
+                <p class="font-sans text-sm text-neutral-500">{{ __trans('Halo, selamat datang dan terima kasih telah mendaftar.', 'Hello and thank you for signing up.') }}</p>
             </header>
 
             @if ($errors->any())
@@ -32,33 +32,33 @@
 
                 <!-- First Name Input -->
                 <div class="flex flex-col gap-1.5">
-                    <input type="text" id="first_name" placeholder="First Name" class="w-full py-3.5 px-5 text-sm border border-neutral-300 rounded-none outline-none focus:ring-0 focus:border-[#121212] text-[#121212] bg-[#FFFFFF] placeholder:text-neutral-400 font-medium transition-colors" required>
+                    <input type="text" id="first_name" placeholder="{{ __trans('Nama Depan', 'First Name') }}" class="w-full py-3.5 px-5 text-sm border border-neutral-300 rounded-none outline-none focus:ring-0 focus:border-[#121212] text-[#121212] bg-[#FFFFFF] placeholder:text-neutral-400 font-medium transition-colors" required>
                 </div>
 
                 <!-- Last Name Input -->
                 <div class="flex flex-col gap-1.5">
-                    <input type="text" id="last_name" placeholder="Last Name" class="w-full py-3.5 px-5 text-sm border border-neutral-300 rounded-none outline-none focus:ring-0 focus:border-[#121212] text-[#121212] bg-[#FFFFFF] placeholder:text-neutral-400 font-medium transition-colors" required>
+                    <input type="text" id="last_name" placeholder="{{ __trans('Nama Belakang', 'Last Name') }}" class="w-full py-3.5 px-5 text-sm border border-neutral-300 rounded-none outline-none focus:ring-0 focus:border-[#121212] text-[#121212] bg-[#FFFFFF] placeholder:text-neutral-400 font-medium transition-colors" required>
                 </div>
 
                 <!-- Email Input -->
                 <div class="flex flex-col gap-1.5">
-                    <input id="email" name="email" value="{{ old('email') }}" type="email" placeholder="Email" class="w-full py-3.5 px-5 text-sm border border-neutral-300 rounded-none outline-none focus:ring-0 focus:border-[#121212] text-[#121212] bg-[#FFFFFF] placeholder:text-neutral-400 font-medium transition-colors" required>
+                    <input id="email" name="email" value="{{ old('email') }}" type="email" placeholder="{{ __trans('Email', 'Email') }}" class="w-full py-3.5 px-5 text-sm border border-neutral-300 rounded-none outline-none focus:ring-0 focus:border-[#121212] text-[#121212] bg-[#FFFFFF] placeholder:text-neutral-400 font-medium transition-colors" required>
                 </div>
 
                 <!-- Password Input -->
                 <div class="flex flex-col gap-1.5">
-                    <input id="password" name="password" type="password" placeholder="Password" class="w-full py-3.5 px-5 text-sm border border-neutral-300 rounded-none outline-none focus:ring-0 focus:border-[#121212] text-[#121212] bg-[#FFFFFF] placeholder:text-neutral-400 font-medium transition-colors" required>
+                    <input id="password" name="password" type="password" placeholder="{{ __trans('Kata Sandi', 'Password') }}" class="w-full py-3.5 px-5 text-sm border border-neutral-300 rounded-none outline-none focus:ring-0 focus:border-[#121212] text-[#121212] bg-[#FFFFFF] placeholder:text-neutral-400 font-medium transition-colors" required>
                 </div>
 
                 <!-- Submit Button -->
                 <button type="submit" class="w-full bg-[#121212] hover:bg-neutral-800 text-white font-semibold text-sm py-4 rounded-full tracking-wide transition-colors mt-6 block text-center cursor-pointer">
-                    Create Account
+                    {{ __trans('Buat Akun Baru', 'Create Account') }}
                 </button>
             </form>
 
             <div class="mt-8 text-center pt-4 text-xs text-neutral-500">
-                Already have an account? 
-                <a href="{{ route('login') }}" class="font-semibold text-[#121212] underline underline-offset-4 hover:opacity-75 transition-opacity ml-1">Login Here</a>
+                {{ __trans('Sudah memiliki akun?', 'Already have an account?') }} 
+                <a href="{{ route('login') }}" class="font-semibold text-[#121212] underline underline-offset-4 hover:opacity-75 transition-opacity ml-1">{{ __trans('Masuk di Sini', 'Login Here') }}</a>
             </div>
         </div>
     </div>
