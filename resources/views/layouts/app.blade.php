@@ -131,6 +131,9 @@
             scroll-behavior: smooth;
             -webkit-text-size-adjust: 100%;
         }
+        html.lenis, html.lenis-scrolling {
+            scroll-behavior: auto !important;
+        }
         body {
             background-color: #FFFFFF;
             color: #121212;
@@ -648,23 +651,29 @@
             // Jika GPU aktif dan bukan Safari -> Jalankan Lenis & GSAP
             if (hasGPU && typeof Lenis !== 'undefined' && !isSafari) {
                 const lenis = new Lenis({
-                    duration: 0.9,
+                    duration: 0.65,
                     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                     smoothWheel: true,
                     wheelMultiplier: 1.0,
-                    touchMultiplier: 1.0,
+                    touchMultiplier: 1.2,
                     infinite: false,
                 });
 
-                function raf(time) {
-                    lenis.raf(time);
+                if (typeof gsap !== 'undefined') {
+                    if (typeof ScrollTrigger !== 'undefined') {
+                        gsap.registerPlugin(ScrollTrigger);
+                        lenis.on('scroll', ScrollTrigger.update);
+                    }
+                    gsap.ticker.add((time) => {
+                        lenis.raf(time * 1000);
+                    });
+                    gsap.ticker.lagSmoothing(0);
+                } else {
+                    function raf(time) {
+                        lenis.raf(time);
+                        requestAnimationFrame(raf);
+                    }
                     requestAnimationFrame(raf);
-                }
-                requestAnimationFrame(raf);
-
-                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-                    gsap.registerPlugin(ScrollTrigger);
-                    lenis.on('scroll', ScrollTrigger.update);
                 }
             } else {
                 // Jika GPU dimatikan -> Gunakan Native Browser Scroll (0% JS CPU Overhead)
