@@ -363,17 +363,13 @@
                     <div class="qris-card border border-[#E5E7EB] bg-brand-cream p-5 sm:p-8 text-center space-y-6">
                         {{-- Total to Pay --}}
                         <div>
-                            <p class="label-tiny text-neutral-400 mb-1">{{ __trans('Total Pembayaran (Nominal Otomatis)', 'Total Payment (Auto Locked Amount)') }}</p>
+                            <p class="label-tiny text-neutral-400 mb-1">{{ __trans('Total Pembayaran', 'Total Payment') }}</p>
                             <div class="font-display text-4xl sm:text-5xl md:text-6xl text-[#121212] amount-display">
                                 {!! $order->formatted_total_paid !!}
                             </div>
-                            <div class="inline-flex items-center gap-1.5 bg-emerald-100/80 text-emerald-800 text-[10px] font-semibold px-2.5 py-0.5 mt-2 rounded-full">
-                                <span class="material-symbols-outlined text-[13px]">bolt</span>
-                                <span>{{ __trans('QRIS Dinamis — Nominal Terisi Otomatis Pas', 'Dynamic QRIS — Amount Auto Locked') }}</span>
-                            </div>
                         </div>
 
-                        {{-- QRIS Code Rendering Container (Idea 1 & Dynamic Payload) --}}
+                        {{-- QRIS Code Rendering Container (Dynamic Payload) --}}
                         <div class="relative inline-block">
                             {{-- Container Dynamic QR Code --}}
                             <div id="dynamic-qris-card" class="w-64 h-64 md:w-72 md:h-72 mx-auto bg-white p-3 border border-[#E5E7EB] shadow-lg flex flex-col justify-center items-center">
@@ -384,13 +380,9 @@
                             <div id="static-qris-card" class="hidden w-64 h-64 md:w-72 md:h-72 mx-auto bg-white p-3 border border-[#E5E7EB] shadow-lg">
                                 <img src="{{ asset('images/qris-toko.jpg') }}" alt="QRIS Toko Kopi Sembilan Manual" class="w-full h-full object-contain">
                             </div>
-
-                            <div id="qris-status-badge" class="absolute -top-2 -right-2 bg-[#25D366] text-white px-2 py-0.5 label-tiny text-[9px] badge-glow font-bold">
-                                DINAMIS AKTIF
-                            </div>
                         </div>
 
-                        {{-- Action Buttons: Download to Gallery & Fallback Switcher (Idea 1 & Idea 4) --}}
+                        {{-- Action Buttons: Download to Gallery & Fallback Switcher --}}
                         <div class="space-y-3 max-w-sm mx-auto pt-2">
                             {{-- Tombol Simpan QRIS ke Galeri --}}
                             <button type="button" onclick="downloadQrisImage()" 
@@ -399,29 +391,10 @@
                                 <span>{{ __trans('Simpan Gambar QRIS ke Galeri', 'Save QRIS Image to Gallery') }}</span>
                             </button>
 
-                            {{-- Petunjuk Pengguna HP --}}
-                            <p class="font-sans text-[11px] text-neutral-500 leading-relaxed bg-white/60 p-3 border border-neutral-200/80">
-                                💡 <strong>{{ __trans('Pengguna HP / Mobile:', 'Mobile Users:') }}</strong> {{ __trans('Simpan gambar QRIS di atas ke galeri foto, lalu buka aplikasi m-banking / e-wallet Anda & pilih', 'Save QRIS image above to your photo gallery, then open your banking app & select') }} <strong>"{{ __trans('Scan dari Galeri / Impor Gambar', 'Scan from Gallery / Import Image') }}"</strong>.
-                            </p>
-
                             {{-- Fallback Switcher Link --}}
                             <button type="button" onclick="toggleQrisMode()" id="qris-toggle-btn" class="text-[11px] text-neutral-500 underline hover:text-[#121212] transition-colors block mx-auto pt-1">
                                 {{ __trans('🔄 Scan bermasalah? Tampilkan QRIS Manual Statis', '🔄 Having scan issues? Switch to Manual Static QRIS') }}
                             </button>
-                        </div>
-
-                        {{-- Mobile E-Wallet Shortcuts (Idea 4) --}}
-                        <div class="border-t border-neutral-200/80 pt-4 text-center">
-                            <p class="label-tiny text-[9px] text-neutral-400 mb-2.5">{{ __trans('Bisa Didecode / Discan oleh Semua Aplikasi Digital Indonesia:', 'Supported by All Indonesian Digital Apps:') }}</p>
-                            <div class="flex flex-wrap items-center justify-center gap-1.5 font-sans text-[10px] font-bold text-neutral-600">
-                                <span class="bg-white px-2 py-1 border border-neutral-200">BCA Mobile</span>
-                                <span class="bg-white px-2 py-1 border border-neutral-200">Livin Mandiri</span>
-                                <span class="bg-white px-2 py-1 border border-neutral-200">BRImo</span>
-                                <span class="bg-white px-2 py-1 border border-neutral-200">GoPay</span>
-                                <span class="bg-white px-2 py-1 border border-neutral-200">ShopeePay</span>
-                                <span class="bg-white px-2 py-1 border border-neutral-200">DANA</span>
-                                <span class="bg-white px-2 py-1 border border-neutral-200">OVO</span>
-                            </div>
                         </div>
                     </div>
 
@@ -932,21 +905,16 @@
         setInterval(updateTimer, 1000);
     }
 
-    // Idea 4: Toggle Dynamic vs Static Mode
+    // Toggle Dynamic vs Static Mode
     function toggleQrisMode() {
         const dynamicCard = document.getElementById('dynamic-qris-card');
         const staticCard = document.getElementById('static-qris-card');
-        const badge = document.getElementById('qris-status-badge');
         const toggleBtn = document.getElementById('qris-toggle-btn');
 
         if (window.qrisMode === 'dynamic') {
             window.qrisMode = 'static';
             dynamicCard.classList.add('hidden');
             staticCard.classList.remove('hidden');
-            if (badge) {
-                badge.textContent = 'STATIS MANUAL';
-                badge.className = 'absolute -top-2 -right-2 bg-neutral-700 text-white px-2 py-0.5 label-tiny text-[9px] font-bold';
-            }
             if (toggleBtn) {
                 toggleBtn.textContent = '⚡ Kembalikan ke QRIS Dinamis (Nominal Otomatis)';
             }
@@ -954,10 +922,6 @@
             window.qrisMode = 'dynamic';
             staticCard.classList.add('hidden');
             dynamicCard.classList.remove('hidden');
-            if (badge) {
-                badge.textContent = 'DINAMIS AKTIF';
-                badge.className = 'absolute -top-2 -right-2 bg-[#25D366] text-white px-2 py-0.5 label-tiny text-[9px] badge-glow font-bold';
-            }
             if (toggleBtn) {
                 toggleBtn.textContent = '🔄 Scan bermasalah? Tampilkan QRIS Manual Statis';
             }
