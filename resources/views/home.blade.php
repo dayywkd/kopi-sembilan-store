@@ -412,7 +412,7 @@
                     {{ __trans('Datang dan cicipi sajian kopi musiman kami secara langsung. Barista kami siap membantu Anda memilih profil roasting yang paling sesuai dengan selera seduh Anda.', 'Visit and taste our seasonal coffee offerings in person. Our baristas are ready to help you select roasting profiles that suit your brewing style.') }}
                 </p>
                 
-                <div class="space-y-4 pt-4 border-t border-neutral-200 text-xs">
+                <div class="space-y-4 pt-4 border-top border-neutral-200 text-xs">
                     <div class="flex justify-between items-baseline gap-4">
                         <span class="label-tiny text-neutral-400">{{ __trans('ALAMAT', 'ADDRESS') }}</span>
                         <span class="text-neutral-700 text-right leading-relaxed font-medium">
