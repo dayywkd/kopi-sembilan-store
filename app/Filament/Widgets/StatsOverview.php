@@ -18,23 +18,33 @@ class StatsOverview extends BaseWidget
         $startDate = $this->filters['startDate'] ?? null;
         $endDate = $this->filters['endDate'] ?? null;
 
-        $query = Order::query()
+        // Satu query agregat untuk pendapatan + jumlah pesanan
+        $ordersQuery = Order::query()
             ->whereIn('status', ['Paid', 'Packing', 'Shipped', 'Delivered']);
 
         if ($startDate) {
-            $query->where('created_at', '>=', Carbon::parse($startDate)->startOfDay());
+            $ordersQuery->where('created_at', '>=', Carbon::parse($startDate)->startOfDay());
         }
 
         if ($endDate) {
-            $query->where('created_at', '<=', Carbon::parse($endDate)->endOfDay());
+            $ordersQuery->where('created_at', '<=', Carbon::parse($endDate)->endOfDay());
         }
 
-        $totalRevenue = $query->sum('total_paid');
-        $totalOrders = $query->count();
+        $aggregate = (clone $ordersQuery)
+            ->selectRaw('COALESCE(SUM(total_paid), 0) as revenue, COUNT(*) as total_orders')
+            ->first();
 
-        // Cari total QTY produk terjual dalam rentang tanggal
-        $orderIds = $query->pluck('id');
-        $totalProductsSold = OrderItem::whereIn('order_id', $orderIds)->sum('quantity');
+        $totalRevenue = (float) ($aggregate->revenue ?? 0);
+        $totalOrders = (int) ($aggregate->total_orders ?? 0);
+
+        // Total QTY produk terjual via subquery (JOIN), tidak perlu memuat
+        // seluruh ID order ke memori seperti pluck()->whereIn() sebelumnya.
+        $totalProductsSold = OrderItem::query()
+            ->join('orders', 'order_items.order_id', '=', 'orders.id')
+            ->whereIn('orders.status', ['Paid', 'Packing', 'Shipped', 'Delivered'])
+            ->when($startDate, fn ($q) => $q->where('orders.created_at', '>=', Carbon::parse($startDate)->startOfDay()))
+            ->when($endDate, fn ($q) => $q->where('orders.created_at', '<=', Carbon::parse($endDate)->endOfDay()))
+            ->sum('order_items.quantity');
 
         return [
             Stat::make('Pendapatan Penjualan', 'Rp. ' . number_format($totalRevenue, 0, ',', '.'))

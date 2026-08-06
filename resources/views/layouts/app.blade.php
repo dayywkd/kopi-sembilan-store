@@ -94,6 +94,11 @@
         html {
             scroll-behavior: smooth;
         }
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
         body {
             background-color: #FFFFFF;
             color: #121212;
@@ -219,21 +224,35 @@
             }
         }
 
-        // Dynamic Navbar styling on scroll
-        function updateNavbar() {
-            const nav = document.getElementById('main-nav');
-            const logo = document.getElementById('nav-logo');
-            const menuCenter = document.getElementById('nav-menu-center');
-            const menuRight = document.getElementById('nav-menu-right');
-            
+        // Dynamic Navbar styling on scroll (optimized: throttled with rAF,
+        // DOM references cached once, class changes only when state flips)
+        let navEls = null;
+        let navIsScrolled = false;
+        let navFramePending = false;
+
+        function applyNavbarState() {
+            if (!navEls) {
+                navEls = {
+                    nav: document.getElementById('main-nav'),
+                    logo: document.getElementById('nav-logo'),
+                    menuCenter: document.getElementById('nav-menu-center'),
+                    menuRight: document.getElementById('nav-menu-right'),
+                };
+            }
+
+            const { nav, logo, menuCenter, menuRight } = navEls;
             if (!nav) return;
-            
+
+            const isScrolled = window.scrollY > 10;
+            if (isScrolled === navIsScrolled) return; // tidak ada perubahan state
+            navIsScrolled = isScrolled;
+
             const isDarkDefault = nav.getAttribute('data-theme-default') === 'dark';
-            
-            if (window.scrollY > 10) {
+
+            if (isScrolled) {
                 nav.classList.remove('bg-transparent', 'border-transparent');
                 nav.classList.add('bg-[#FFFFFF]/95', 'backdrop-blur-md', 'border-[#F2F2F2]', 'shadow-[0_1px_3px_rgba(0,0,0,0.02)]');
-                
+
                 if (isDarkDefault) {
                     if (menuCenter) {
                         menuCenter.classList.remove('text-white');
@@ -250,7 +269,7 @@
             } else {
                 nav.classList.remove('bg-[#FFFFFF]/95', 'backdrop-blur-md', 'border-[#F2F2F2]', 'shadow-[0_1px_3px_rgba(0,0,0,0.02)]');
                 nav.classList.add('bg-transparent', 'border-transparent');
-                
+
                 if (isDarkDefault) {
                     if (menuCenter) {
                         menuCenter.classList.remove('text-[#111111]');
@@ -266,9 +285,20 @@
                 }
             }
         }
-        
-        window.addEventListener('scroll', updateNavbar);
-        document.addEventListener('DOMContentLoaded', updateNavbar);
+
+        // Bungkus dengan requestAnimationFrame agar handler scroll hanya
+        // diproses maksimal 1x per frame (tidak memblokir rendering/scrolling).
+        function updateNavbar() {
+            if (navFramePending) return;
+            navFramePending = true;
+            requestAnimationFrame(() => {
+                navFramePending = false;
+                applyNavbarState();
+            });
+        }
+
+        window.addEventListener('scroll', updateNavbar, { passive: true });
+        document.addEventListener('DOMContentLoaded', applyNavbarState);
 
         function formatSizeJS(size) {
             if (!size) return '';

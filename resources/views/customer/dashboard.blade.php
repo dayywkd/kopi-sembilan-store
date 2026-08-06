@@ -17,7 +17,10 @@
         }
     }
     .order-row {
-        transition: all 0.2s ease;
+        transition: background-color 0.2s ease;
+        /* Skip rendering baris order yang di luar viewport agar scrolling tetap lancar */
+        content-visibility: auto;
+        contain-intrinsic-size: auto 88px;
     }
     .order-row:hover {
         background-color: #F9F9F9;
