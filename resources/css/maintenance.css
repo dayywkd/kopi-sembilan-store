@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+
+@source '../views/errors/*.blade.php';
+
+@theme {
+    /* ==== Tema khusus halaman 503 (dari tailwind.config lama di errors/503.blade.php) ==== */
+    --color-brand-cream: #FBF9F5;
+    --color-brand-dark: #121212;
+    --color-brand-accent: #C8A97E;
+
+    --font-sans: 'Inter', 'Hanken Grotesk', sans-serif;
+    --font-display: 'Playfair Display', serif;
+    --font-mono: 'Courier', monospace;
+}

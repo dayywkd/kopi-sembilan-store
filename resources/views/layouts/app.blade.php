@@ -23,69 +23,14 @@
     <meta name="twitter:description" content="@yield('meta_description', 'Toko Kopi Sembilan menyediakan biji kopi pilihan (specialty coffee) berkualitas tinggi.')">
     <meta name="twitter:image" content="@yield('meta_image', asset('images/hero_default.jpg'))">
     
-    <!-- Tailwind CSS & Plugins (CDN) -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    
+    <!-- Tailwind CSS (Vite build lokal — menggantikan Play CDN yang lambat) -->
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/css/app.css'])
+    @endif
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-    
-    <!-- Tailwind Configuration -->
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "secondary-container": "#F9F9F9",
-                        "on-background": "#121212",
-                        "inverse-surface": "#121212",
-                        "surface-tint": "#121212",
-                        "background": "#FFFFFF",
-                        "surface": "#FFFFFF",
-                        "primary": "#121212",
-                        "on-primary": "#FFFFFF",
-                        "outline": "#E5E7EB",
-                        "brand-dark": "#121212",
-                        "brand-accent": "#121212",
-                        "brand-cream": "#F9F9F9",
-                        "brand-light": "#FFFFFF",
-                        "brand-gray": "#F9F9F9",
-                        "brand-outline": "#E5E7EB"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0px",
-                        "lg": "0px",
-                        "xl": "0px",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-mobile": "24px",
-                        "container-max": "1440px",
-                        "stack-xl": "120px",
-                        "gutter": "32px",
-                        "stack-sm": "8px",
-                        "margin-desktop": "80px",
-                        "stack-md": "24px",
-                        "unit": "4px",
-                        "stack-lg": "64px"
-                    },
-                    "fontFamily": {
-                        "display": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "sans": ["Outfit", "sans-serif"],
-                        "headline-lg": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "button": ["Outfit", "sans-serif"],
-                        "display-lg-mobile": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "display-lg": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "headline-md": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "body-lg": ["Outfit", "sans-serif"],
-                        "body-md": ["Outfit", "sans-serif"],
-                        "label-caps": ["Outfit", "sans-serif"]
-                    }
-                }
-            }
-        }
-    </script>
     
     <style>
         .material-symbols-outlined {
