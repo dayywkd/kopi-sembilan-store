@@ -832,6 +832,10 @@
                 colorLight : "#ffffff",
                 correctLevel : QRCode.CorrectLevel.M
             });
+            // Immediately strip title attributes created by QRCode.js to prevent browser tooltip popups
+            setTimeout(() => {
+                target.querySelectorAll('*').forEach(el => el.removeAttribute('title'));
+            }, 50);
         } else {
             // Fallback render canvas if CDN hasn't loaded yet
             const canvas = document.createElement('canvas');
