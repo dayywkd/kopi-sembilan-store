@@ -108,7 +108,7 @@
                     <button type="button" 
                             class="gallery-thumb w-16 h-20 bg-white border {{ $index === 0 ? 'border-[#121212] border-2' : 'border-neutral-200' }} p-1 hover:border-[#121212] transition-all duration-150 flex-shrink-0"
                             onclick="changeActiveImage(this, '{{ $imgUrl }}', {{ $index }})">
-                        <img class="w-full h-full object-cover" src="{{ $imgUrl }}" alt="Gallery thumbnail {{ $index + 1 }}">
+                        <img class="w-full h-full object-cover" src="{{ $imgUrl }}" alt="Gallery thumbnail {{ $index + 1 }}" loading="lazy" decoding="async">
                     </button>
                 @endforeach
             </div>

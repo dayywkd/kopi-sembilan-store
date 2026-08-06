@@ -49,7 +49,7 @@
 <!-- Hero Section (Revealed - Video Loop Background) -->
 <section class="relative min-h-[65vh] flex items-center justify-center bg-black pt-24 border-b border-neutral-800 reveal overflow-hidden">
     <!-- Video Loop Background (Aesthetic Slow Motion Coffee Roasting) -->
-    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-45 z-0">
+    <video autoplay loop muted playsinline preload="metadata" class="absolute inset-0 w-full h-full object-cover opacity-45 z-0">
         <source src="{{ asset('videos/roasting_loop.mp4') }}" type="video/mp4">
     </video>
     <!-- Dark Gradient Overlay -->
@@ -77,14 +77,14 @@
             </div>
             <!-- Menggunakan Foto Area Bar Kopi & Roaster Asli User -->
             <div class="lg:col-span-7 aspect-[16/10] overflow-hidden bg-neutral-100 border border-neutral-200 shadow-sm">
-                <img alt="heritage_roastery_bar" class="w-full h-full object-cover" src="{{ asset('images/about_2.jpg') }}"/>
+                <img alt="heritage_roastery_bar" class="w-full h-full object-cover" src="{{ asset('images/about_2.webp') }}" loading="lazy" decoding="async"/>
             </div>
         </div>
     </div>
 </section>
 
 <!-- The Values Section (Revealed) -->
-<section class="relative py-24 border-b border-neutral-900 reveal overflow-hidden" style="background-image: url('{{ asset('images/roasting_bg.jpg') }}'); background-size: cover; background-position: center; background-attachment: fixed;">
+<section class="relative py-24 border-b border-neutral-900 reveal overflow-hidden" style="background-image: url('{{ asset('images/roasting_bg.webp') }}'); background-size: cover; background-position: center; background-attachment: fixed;">
     <!-- Dark/Warm Overlay -->
     <div class="absolute inset-0 bg-[#121212]/85 z-0"></div>
     
@@ -131,23 +131,23 @@
         <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
             {{-- Foto 1: Sertifikat Rak Kopi --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
-                <img src="{{ asset('images/about_1.jpg') }}" alt="{{ __trans('Sertifikat SCA Certified', 'SCA Certified Certificate') }}" class="gallery-img w-full h-full object-cover">
+                <img src="{{ asset('images/about_1.webp') }}" alt="{{ __trans('Sertifikat SCA Certified', 'SCA Certified Certificate') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
             {{-- Foto 2: Bar & Roaster --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
-                <img src="{{ asset('images/about_2.jpg') }}" alt="{{ __trans('Mesin Roaster & Bar', 'Roaster Machine & Bar') }}" class="gallery-img w-full h-full object-cover">
+                <img src="{{ asset('images/about_2.webp') }}" alt="{{ __trans('Mesin Roaster & Bar', 'Roaster Machine & Bar') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
             {{-- Foto 3: Wide View Bar --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
-                <img src="{{ asset('images/about_3.jpg') }}" alt="{{ __trans('Sudut Luas Bar Kopi Sembilan', 'Wide View of Sembilan Coffee Bar') }}" class="gallery-img w-full h-full object-cover">
+                <img src="{{ asset('images/about_3.webp') }}" alt="{{ __trans('Sudut Luas Bar Kopi Sembilan', 'Wide View of Sembilan Coffee Bar') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
             {{-- Foto 4: Luar Kedai Halaman Kerikil --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
-                <img src="{{ asset('images/about_4.jpg') }}" alt="{{ __trans('Tampak Depan Kedai', 'Store Front View') }}" class="gallery-img w-full h-full object-cover">
+                <img src="{{ asset('images/about_4.webp') }}" alt="{{ __trans('Tampak Depan Kedai', 'Store Front View') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
             {{-- Foto 5: Tempat Duduk Outdoor --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[16/9] lg:aspect-[3/4] col-span-2 lg:col-span-1 group bg-neutral-50">
-                <img src="{{ asset('images/about_5.jpg') }}" alt="{{ __trans('Area Bersantai Outdoor', 'Outdoor Seating Area') }}" class="gallery-img w-full h-full object-cover">
+                <img src="{{ asset('images/about_5.webp') }}" alt="{{ __trans('Area Bersantai Outdoor', 'Outdoor Seating Area') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
