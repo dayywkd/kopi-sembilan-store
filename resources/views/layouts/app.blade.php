@@ -703,12 +703,15 @@
                 rootMargin: "0px 0px -40px 0px"
             });
 
-            // Hapus attribute 'title' pada gambar agar tidak memicu popup teks tooltip bawaan browser saat kursor diarahkan ke gambar
-            document.querySelectorAll('img[title]').forEach(img => img.removeAttribute('title'));
+            // Hapus attribute 'title' pada gambar, canvas & SVG agar tidak memicu popup teks tooltip mentah bawaan browser saat kursor diarahkan
+            document.querySelectorAll('img[title], canvas[title], svg[title]').forEach(el => el.removeAttribute('title'));
             document.addEventListener('mouseover', (e) => {
-                const img = e.target ? e.target.closest('img') : null;
-                if (img && img.hasAttribute('title')) {
-                    img.removeAttribute('title');
+                const target = e.target;
+                if (target && target.hasAttribute('title')) {
+                    const tag = target.tagName;
+                    if (tag === 'IMG' || tag === 'CANVAS' || tag === 'SVG' || target.closest('#qris-code-target')) {
+                        target.removeAttribute('title');
+                    }
                 }
             });
 
