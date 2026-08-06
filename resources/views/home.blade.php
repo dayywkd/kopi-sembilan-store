@@ -477,7 +477,7 @@
                     trigger: ".img-zoom-parallax",
                     start: "top bottom",
                     end: "bottom top",
-                    scrub: 2
+                    scrub: true
                 }
             });
         }
