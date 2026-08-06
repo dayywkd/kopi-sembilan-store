@@ -703,6 +703,15 @@
                 rootMargin: "0px 0px -40px 0px"
             });
 
+            // Hapus attribute 'title' pada gambar agar tidak memicu popup teks tooltip bawaan browser saat kursor diarahkan ke gambar
+            document.querySelectorAll('img[title]').forEach(img => img.removeAttribute('title'));
+            document.addEventListener('mouseover', (e) => {
+                const img = e.target ? e.target.closest('img') : null;
+                if (img && img.hasAttribute('title')) {
+                    img.removeAttribute('title');
+                }
+            });
+
             revealElements.forEach(el => observer.observe(el));
         });
     </script>
