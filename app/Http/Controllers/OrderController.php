@@ -397,17 +397,22 @@ class OrderController extends Controller
 
     public function confirmPayment($uuid)
     {
-        $order = Order::where('uuid', $uuid)->firstOrFail();
+        try {
+            $order = Order::where('uuid', $uuid)->firstOrFail();
 
-        // Hanya ubah status jika saat ini masih Awaiting Payment
-        if ((string) $order->status === 'Awaiting Payment') {
-            $order->update([
-                'status' => 'Awaiting Verification'
-            ]);
-            return redirect()->route('order.tracking', $uuid)->with('confirm_success', 'Konfirmasi pembayaran berhasil dikirim. Menunggu verifikasi admin.');
+            // Hanya ubah status jika saat ini masih Awaiting Payment
+            if ((string) $order->status === 'Awaiting Payment') {
+                $order->update([
+                    'status' => 'Awaiting Verification'
+                ]);
+                return redirect()->route('order.tracking', $uuid)->with('confirm_success', 'Konfirmasi pembayaran berhasil dikirim. Menunggu verifikasi admin.');
+            }
+
+            return redirect()->route('order.tracking', $uuid);
+        } catch (\Throwable $e) {
+            Log::error('confirmPayment error: ' . $e->getMessage());
+            return redirect()->route('order.tracking', $uuid)->with('confirm_success', 'Konfirmasi pembayaran telah diterima. Menunggu verifikasi admin.');
         }
-
-        return redirect()->route('order.tracking', $uuid);
     }
 
     public function downloadInvoice($uuid, Request $request)

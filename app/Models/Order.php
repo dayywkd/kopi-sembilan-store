@@ -72,16 +72,18 @@ class Order extends Model
                 if ($statusValue === 'Shipped' && empty($order->biteship_order_id) && $order->courier !== 'pickup') {
                     try {
                         \App\Services\BiteshipService::createOrder($order);
-                    } catch (\Exception $e) {
+                    } catch (\Throwable $e) {
                         \Illuminate\Support\Facades\Log::error('Gagal membuat pengiriman otomatis Biteship #' . $order->transaction_id . ': ' . $e->getMessage());
                     }
                 }
 
-                try {
-                    \Illuminate\Support\Facades\Mail::to($order->email)
-                        ->send(new \App\Mail\OrderStatusChanged($order));
-                } catch (\Exception $e) {
-                    \Illuminate\Support\Facades\Log::error('Gagal mengirim email update status order #' . $order->transaction_id . ': ' . $e->getMessage());
+                if (!empty($order->email)) {
+                    try {
+                        \Illuminate\Support\Facades\Mail::to($order->email)
+                            ->send(new \App\Mail\OrderStatusChanged($order));
+                    } catch (\Throwable $e) {
+                        \Illuminate\Support\Facades\Log::error('Gagal mengirim email update status order #' . $order->transaction_id . ': ' . $e->getMessage());
+                    }
                 }
             }
         });
