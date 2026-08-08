@@ -347,7 +347,7 @@
                 
                 <!-- FOOTER STRUK -->
                 <div class="receipt-footer">
-                    @if ($order->status === 'Awaiting Payment')
+                    @if ((string) $order->status === 'Awaiting Payment')
                         <div>Silakan Selesaikan Pembayaran Anda</div>
                     @else
                         <div>Terima Kasih Telah Berbelanja</div>

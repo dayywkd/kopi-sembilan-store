@@ -457,7 +457,7 @@
                 </div>
             @endif
 
-            @if (in_array($order->status, ['Awaiting Payment', 'Awaiting Verification']))
+            @if (in_array((string) $order->status, ['Awaiting Payment', 'Awaiting Verification']))
                 <section class="border border-[#E5E7EB] bg-white p-5 sm:p-7 space-y-5" aria-labelledby="payment-proof-title">
                     <div class="border-b border-[#E5E7EB] pb-3">
                         <h2 id="payment-proof-title" class="label-tiny text-neutral-500">

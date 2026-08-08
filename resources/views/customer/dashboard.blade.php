@@ -140,26 +140,27 @@
                 <div class="divide-y divide-neutral-100 text-[#121212]">
                     @forelse ($orders as $order)
                         @php
+                            $statusStr = (string) $order->status;
                             $statusClass = 'border-neutral-300 text-neutral-500 bg-transparent';
-                            if ($order->status === 'Awaiting Payment') {
+                            if ($statusStr === 'Awaiting Payment') {
                                 $statusClass = 'border-[#D7D5D5] text-[#5B5B5B] bg-[#F9F9F9]';
-                            } elseif ($order->status === 'Paid') {
+                            } elseif ($statusStr === 'Paid') {
                                 $statusClass = 'border-blue-200 text-blue-800 bg-blue-50';
-                            } elseif ($order->status === 'Packing') {
+                            } elseif ($statusStr === 'Packing') {
                                 $statusClass = 'border-yellow-200 text-yellow-800 bg-yellow-50';
-                            } elseif ($order->status === 'Shipped') {
+                            } elseif ($statusStr === 'Shipped') {
                                 $statusClass = 'border-green-200 text-green-800 bg-green-50';
-                            } elseif ($order->status === 'Delivered') {
+                            } elseif ($statusStr === 'Delivered') {
                                 $statusClass = 'border-emerald-200 text-emerald-800 bg-emerald-50';
                             }
 
-                            $statusLabel = match($order->status) {
+                            $statusLabel = match($statusStr) {
                                 'Awaiting Payment' => 'Belum Bayar',
                                 'Paid'             => 'Dibayar',
                                 'Packing'          => 'Dikemas',
                                 'Shipped'          => 'Dikirim',
                                 'Delivered'        => 'Sampai ✓',
-                                default            => $order->status,
+                                default            => $statusStr,
                             };
                         @endphp
 
@@ -189,7 +190,7 @@
                             
                             <!-- Action Link -->
                             <div class="col-span-2 text-right flex items-center justify-end gap-2">
-                                @if ($order->status === 'Awaiting Payment')
+                                @if ($statusStr === 'Awaiting Payment')
                                     @if ($order->uuid)
                                         <a href="{{ route('order.payment', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
                                             <span>BAYAR</span>
@@ -237,7 +238,7 @@
                             </div>
                             
                             <div class="pt-2 border-t border-neutral-100 flex justify-end gap-2">
-                                @if ($order->status === 'Awaiting Payment')
+                                @if ($statusStr === 'Awaiting Payment')
                                     @if ($order->uuid)
                                         <a href="{{ route('order.payment', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
                                             Bayar Sekarang

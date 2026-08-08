@@ -274,7 +274,7 @@
                 <div class="invoice-date">Tanggal: {{ $order->created_at ? $order->created_at->timezone('Asia/Jakarta')->format('d M Y, H:i') : now()->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</div>
                 
                 @php
-                    $statusVal = $order->status ?? 'Awaiting Payment';
+                    $statusVal = (string) ($order->status ?? 'Awaiting Payment');
                     $badgeText = match($statusVal) {
                         'Awaiting Payment'      => 'BELUM DIBAYAR',
                         'Awaiting Verification' => 'MENUNGGU VERIFIKASI',

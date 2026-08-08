@@ -154,11 +154,12 @@
     </div>
 
     @php
-        $statusName = $order->status;
-        $statusClass = 'status-' . str_replace(' ', '-', $order->status);
+        $statusStr = (string) $order->status;
+        $statusName = $statusStr;
+        $statusClass = 'status-' . str_replace(' ', '-', $statusStr);
         $statusDescription = 'Status pesanan Anda telah diperbarui.';
         
-        switch ($order->status) {
+        switch ($statusStr) {
             case 'Paid':
                 $statusName = 'Pembayaran Diterima';
                 $statusDescription = 'Terima kasih! Pembayaran Anda telah kami terima dan diverifikasi. Pesanan Anda kini masuk ke dalam antrean persiapan.';
