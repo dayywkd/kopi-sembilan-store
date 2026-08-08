@@ -23,7 +23,7 @@ class OrderResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Card::make()
+                Forms\Components\Section::make('Informasi Pesanan & Status')
                     ->schema([
                         Forms\Components\TextInput::make('courier')
                             ->disabled()
@@ -72,7 +72,25 @@ class OrderResource extends Resource
                             ->maxLength(255)
                             ->label('Nomor Resi / Tracking Number')
                             ->hidden(fn ($get, $record) => ($get('courier') === 'pickup') || ($record && $record->courier === 'pickup')),
+                    ])->columns(2),
+
+                Forms\Components\Section::make('Detail Produk Yang Dibeli')
+                    ->description('Daftar item produk, varian gilingan, jumlah, dan rincian subtotal pembayaran.')
+                    ->schema([
+                        Forms\Components\ViewField::make('items_detail')
+                            ->view('filament.order_items_detail')
+                            ->dehydrated(false)
+                    ]),
+
+                Forms\Components\Section::make('Bukti Pembayaran')
+                    ->description('Preview foto bukti transfer/QRIS yang diunggah pembeli beserta opsi unduh.')
+                    ->schema([
+                        Forms\Components\ViewField::make('payment_proof')
+                            ->view('filament.payment_proof_preview')
+                            ->dehydrated(false)
                     ])
+                    ->collapsible()
+                    ->visible(fn ($record) => $record && filled($record->payment_proof_path)),
             ]);
     }
 
@@ -216,8 +234,10 @@ class OrderResource extends Resource
                     ->icon('heroicon-o-document-magnifying-glass')
                     ->color('warning')
                     ->visible(fn (Order $record): bool => filled($record->payment_proof_path))
-                    ->url(fn (Order $record): string => route('admin.order.payment-proof', $record))
-                    ->openUrlInNewTab(),
+                    ->modalHeading(fn (Order $record): string => 'Preview Bukti Pembayaran - #' . $record->transaction_id)
+                    ->modalContent(fn (Order $record) => view('filament.payment_proof_preview', ['record' => $record]))
+                    ->modalSubmitAction(false)
+                    ->modalCancelActionLabel('Tutup'),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])
