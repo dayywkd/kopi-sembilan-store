@@ -678,7 +678,7 @@
                     <span class="material-symbols-outlined text-[16px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">track_changes</span>
                     <span>Lihat Status Pesanan</span>
                 </a>
-                <a href="{{ route('order.invoice.download', $order->uuid) }}"
+                <a href="{{ route('order.invoice.download', $order->uuid) }}" target="_blank"
                    class="group flex w-full items-center justify-center gap-2.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_25px_rgba(18,18,18,0.35)] hover:scale-[1.01] active:scale-95 cursor-pointer">
                     <span class="material-symbols-outlined text-[16px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">receipt</span>
                     <span>{{ __trans('Unduh Invoice PDF', 'Download PDF Invoice') }}</span>

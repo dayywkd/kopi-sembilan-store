@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <title>Invoice {{ $order->transaction_id }} - Toko Kopi Sembilan</title>
     <style>
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
         @page {
             margin: 35pt 40pt;
         }
@@ -246,6 +251,11 @@
     </style>
 </head>
 <body>
+
+    <div class="no-print" style="background: #121212; color: #ffffff; padding: 10px 20px; font-family: sans-serif; font-size: 11px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Invoice {{ $order->transaction_id }} — Toko Kopi Sembilan</span>
+        <button onclick="window.print()" style="background: #25d366; color: #ffffff; border: none; padding: 6px 14px; font-weight: 700; cursor: pointer; text-transform: uppercase; font-size: 10px; letter-spacing: 1px; border-radius: 4px;">Cetak / Simpan PDF</button>
+    </div>
 
     <!-- Header -->
     <table class="header-table">

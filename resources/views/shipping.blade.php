@@ -674,11 +674,16 @@
             </div>
             @endif
 
-            <div class="border-t border-[#E5E7EB] pt-8">
-                <a href="{{ route('order.invoice.download', $order->uuid) }}"
-                   class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
-                    <span class="material-symbols-outlined text-[20px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">receipt</span>
+            <div class="border-t border-[#E5E7EB] pt-8 flex flex-col sm:flex-row gap-3">
+                <a href="{{ route('order.invoice.download', $order->uuid) }}" target="_blank"
+                   class="group flex-1 flex items-center justify-center gap-2.5 bg-[#121212] text-white px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-neutral-800 hover:scale-[1.01] active:scale-95 cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]">download</span>
                     <span>{{ __trans('Unduh Invoice PDF', 'Download PDF Invoice') }}</span>
+                </a>
+                <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank"
+                   class="group flex-1 flex items-center justify-center gap-2.5 bg-white border border-neutral-300 text-[#121212] px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-neutral-100 hover:scale-[1.01] active:scale-95 cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]">print</span>
+                    <span>{{ __trans('Lihat & Cetak Invoice', 'View & Print Invoice') }}</span>
                 </a>
             </div>
         </div>
