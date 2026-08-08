@@ -15,9 +15,16 @@ class BiteshipWebhookController extends Controller
     public function handle(Request $request)
     {
         $payload = $request->all();
-        Log::info('Biteship Webhook Received:', $payload);
+        if (empty($payload)) {
+            $rawContent = $request->getContent();
+            if (!empty($rawContent)) {
+                $payload = json_decode($rawContent, true) ?? [];
+            }
+        }
 
-        // Jika request kosong (tes instalasi ping dari Biteship)
+        Log::info('Biteship Webhook Received:', is_array($payload) ? $payload : []);
+
+        // Jika request benar-benar kosong (tes ping tanpa body dari Biteship)
         if (empty($payload)) {
             return response()->json([
                 'success' => true,
