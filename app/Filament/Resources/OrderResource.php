@@ -77,17 +77,17 @@ class OrderResource extends Resource
                 Forms\Components\Section::make('Detail Produk Yang Dibeli')
                     ->description('Daftar item produk, varian gilingan, jumlah, dan rincian subtotal pembayaran.')
                     ->schema([
-                        Forms\Components\ViewField::make('items_detail')
-                            ->view('filament.order_items_detail')
-                            ->dehydrated(false)
+                        Forms\Components\Placeholder::make('items_detail')
+                            ->hiddenLabel()
+                            ->content(fn ($record) => view('filament.order_items_detail', ['record' => $record]))
                     ]),
 
                 Forms\Components\Section::make('Bukti Pembayaran')
                     ->description('Preview foto bukti transfer/QRIS yang diunggah pembeli beserta opsi unduh.')
                     ->schema([
-                        Forms\Components\ViewField::make('payment_proof')
-                            ->view('filament.payment_proof_preview')
-                            ->dehydrated(false)
+                        Forms\Components\Placeholder::make('payment_proof')
+                            ->hiddenLabel()
+                            ->content(fn ($record) => view('filament.payment_proof_preview', ['record' => $record]))
                     ])
                     ->collapsible()
                     ->visible(fn ($record) => $record && filled($record->payment_proof_path)),
