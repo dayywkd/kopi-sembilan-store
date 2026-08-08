@@ -76,30 +76,7 @@ class BiteshipService
             $destPostalCode = '62311';
         }
 
-        // 5. Auto-lookup Area ID jika belum ada
-        $areaId = $order->biteship_area_id;
-        if (empty($areaId)) {
-            $queryTerm = $destPostalCode ?: ($order->city ?: 'Indonesia');
-            try {
-                $areaRes = Http::timeout(10)->withHeaders(['authorization' => $apiKey])
-                    ->get("{$baseUrl}/maps/areas", ['countries' => 'ID', 'input' => $queryTerm]);
-
-                if ($areaRes->successful()) {
-                    $areasList = $areaRes->json()['areas'] ?? [];
-                    if (!empty($areasList[0]['id'])) {
-                        $areaId = $areasList[0]['id'];
-                        $order->biteship_area_id    = $areaId;
-                        $order->biteship_area_name  = $areasList[0]['name'] ?? null;
-                        $order->save();
-                        Log::info("Biteship area lookup OK for #{$order->transaction_id}: {$areaId}");
-                    }
-                }
-            } catch (\Exception $e) {
-                Log::warning("Biteship area lookup failed for #{$order->transaction_id}: " . $e->getMessage());
-            }
-        }
-
-        // 6. Panggil Rates API untuk mendapatkan courier+type yang valid
+        // 5. Panggil Rates API dengan postal_code saja (tanpa area_id agar tidak crash 400)
         $validCourier = null;
         $validType    = null;
 
@@ -108,7 +85,7 @@ class BiteshipService
             $savedCourier = 'jne';
         }
 
-        // Kurir yang didukung di production Biteship
+        // Daftar kurir yang akan ditanyakan ongkirnya
         $allCouriers = implode(',', array_unique(array_filter([
             $savedCourier, 'jne', 'jnt', 'sicepat', 'anteraja', 'ninja', 'tiki', 'lion', 'pos', 'idexpress'
         ])));
@@ -120,11 +97,8 @@ class BiteshipService
                 'couriers'                => $allCouriers,
                 'items'                   => $items,
             ];
-            if ($areaId) {
-                $ratesBody['destination_area_id'] = $areaId;
-            }
 
-            $ratesRes   = Http::timeout(20)->withHeaders([
+            $ratesRes = Http::timeout(20)->withHeaders([
                 'authorization' => $apiKey,
                 'content-type'  => 'application/json',
             ])->post("{$baseUrl}/rates/couriers", $ratesBody);
@@ -168,7 +142,7 @@ class BiteshipService
                     $validType    = strtolower($pricings[0]['courier_service_code'] ?? 'reg');
                 }
 
-                Log::info("Biteship Rates OK for #{$order->transaction_id}: {$validCourier}/{$validType} (" . count($pricings) . " opsi)");
+                Log::info("Biteship Rates OK for #{$order->transaction_id}: {$validCourier}/{$validType}");
             } else {
                 Log::warning("Biteship Rates kosong untuk #{$order->transaction_id}: " . $ratesRes->body());
             }
@@ -176,19 +150,19 @@ class BiteshipService
             Log::warning("Biteship Rates exception untuk #{$order->transaction_id}: " . $e->getMessage());
         }
 
-        // Fallback jika Rates API tidak menghasilkan apa-apa
+        // Fallback jika Rates API gagal
         if (!$validCourier) {
             $validCourier = $savedCourier ?: 'jne';
             $validType    = 'reg';
-            Log::warning("Biteship Rates gagal, pakai fallback {$validCourier}/reg untuk #{$order->transaction_id}");
         }
 
-        // 7. Buat Order ke Biteship
+        // 6. Format nomor telepon penerima
         $destinationPhone = preg_replace('/[^0-9]/', '', $order->phone ?: '081234567890');
         if (!str_starts_with($destinationPhone, '0') && !str_starts_with($destinationPhone, '62')) {
             $destinationPhone = '0' . $destinationPhone;
         }
 
+        // 7. Buat Order ke Biteship
         $orderBody = [
             'origin_contact_name'  => config('services.biteship.origin_name', 'Toko Kopi Sembilan'),
             'origin_contact_phone' => config('services.biteship.origin_phone', '085336688839'),
@@ -198,7 +172,7 @@ class BiteshipService
 
             'destination_contact_name'  => trim($order->first_name . ' ' . $order->last_name) ?: 'Pelanggan Toko Kopi 9',
             'destination_contact_phone' => $destinationPhone,
-            'destination_contact_email' => $order->email ?: '',
+            'destination_contact_email' => $order->email ?: 'customer@tokokopisembilan.com',
             'destination_address'       => $order->shipping_address ?: 'Alamat Pembeli',
             'destination_postal_code'   => (int) $destPostalCode,
             'destination_note'          => $order->order_notes ?: '',
@@ -209,15 +183,10 @@ class BiteshipService
             'items'           => $items,
         ];
 
-        if ($areaId) {
-            $orderBody['destination_area_id'] = $areaId;
-        }
-
         Log::info("Membuat Biteship order untuk #{$order->transaction_id}", [
             'courier'   => $validCourier,
             'type'      => $validType,
             'dest_code' => $destPostalCode,
-            'area_id'   => $areaId,
         ]);
 
         try {
@@ -227,9 +196,9 @@ class BiteshipService
             ])->post("{$baseUrl}/orders", $orderBody);
 
             if ($response->successful()) {
-                $data           = $response->json();
+                $data            = $response->json();
                 $biteshipOrderId = $data['id'] ?? null;
-                $waybillId      = $data['courier']['waybill_id']
+                $waybillId       = $data['courier']['waybill_id']
                     ?? $data['courier']['tracking_id']
                     ?? $data['waybill_id']
                     ?? null;
@@ -261,10 +230,10 @@ class BiteshipService
                 ]);
 
                 return [
-                    'success'          => true,
-                    'message'          => 'Pesanan berhasil dikirim via ' . strtoupper($validCourier) . ' ' . strtoupper($validType) . '!'
+                    'success'           => true,
+                    'message'           => 'Pesanan berhasil dikirim via ' . strtoupper($validCourier) . ' ' . strtoupper($validType) . '!'
                         . ($waybillId ? ' Nomor Resi: ' . $waybillId : ' (Resi akan dikirim oleh kurir)'),
-                    'waybill_id'       => $waybillId,
+                    'waybill_id'        => $waybillId,
                     'biteship_order_id' => $biteshipOrderId,
                 ];
             }
@@ -272,6 +241,11 @@ class BiteshipService
             $errorBody = $response->json();
             $errorMsg  = $errorBody['error'] ?? $errorBody['message'] ?? $response->body();
             Log::error("Biteship order GAGAL untuk #{$order->transaction_id}: " . $response->body());
+
+            // Deteksi jika Bite points / Saldo Biteship kurang
+            if (str_contains(strtolower($errorMsg), 'bite points') || str_contains(strtolower($errorMsg), 'tidak cukup')) {
+                $errorMsg = 'Saldo / Bite Points pada akun Biteship Anda tidak cukup. Silakan lakukan Top Up saldo di Dashboard Biteship (dashboard.biteship.com).';
+            }
 
             return [
                 'success'    => false,
