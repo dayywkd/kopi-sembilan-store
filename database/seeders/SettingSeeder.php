@@ -19,7 +19,7 @@ class SettingSeeder extends Seeder
     {
         Setting::updateOrCreate(
             ['key' => 'shipping_threshold'],
-            ['value' => '500000']
+            ['value' => '0']
         );
 
         Setting::updateOrCreate(
