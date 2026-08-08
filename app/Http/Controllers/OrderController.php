@@ -757,9 +757,13 @@ class OrderController extends Controller
                 
                 $rates = [];
                 foreach ($pricings as $pricing) {
+                    $serviceCode = strtolower($pricing['courier_service_code'] ?? 'reg');
+                    $serviceName = $pricing['courier_service_name'] ?? strtoupper($serviceCode);
+                    
                     $rates[] = [
                         'courier' => strtolower($pricing['courier_code']),
-                        'service' => $pricing['courier_service_name'] ?? $pricing['courier_service_code'],
+                        'service' => $serviceCode,
+                        'service_name' => $serviceName,
                         'cost' => (float) ($pricing['price'] ?? 0),
                         'etd' => $pricing['duration'] ?? ''
                     ];
