@@ -90,106 +90,137 @@ class BiteshipService
             ];
         }
 
-        $courierCode = strtolower($order->courier ?: 'jne');
-        $courierService = strtolower($order->shipping_service ?: 'reg');
-        if (str_contains($courierService, ' ')) {
-            $parts = explode(' ', $courierService);
-            $courierService = end($parts);
+        $courierCode = strtolower(trim($order->courier ?: 'jne'));
+        $rawService = strtolower(trim($order->shipping_service ?: 'reg'));
+
+        // Normalisasi kode courier_type resmi Biteship
+        $primaryType = $rawService;
+        if (str_contains($rawService, '|')) {
+            $parts = explode('|', $rawService);
+            $primaryType = trim($parts[0]);
         }
+
+        // Map nama populer ke kode resmi Biteship
+        if (str_contains($primaryType, 'reg')) {
+            $primaryType = 'reg';
+        } elseif (str_contains($primaryType, 'ctc')) {
+            $primaryType = 'ctc';
+        } elseif (str_contains($primaryType, 'yes')) {
+            $primaryType = 'yes';
+        } elseif (str_contains($primaryType, 'ez')) {
+            $primaryType = 'ez';
+        } else {
+            $primaryType = preg_replace('/[^a-z0-9_]/', '', $primaryType);
+            if (empty($primaryType)) {
+                $primaryType = 'reg';
+            }
+        }
+
+        // Daftar fallback kandidat type jika type utama tidak didukung oleh lokasi tujuan/asal
+        $candidateTypes = array_unique([$primaryType, 'reg', 'ctc', 'standard']);
 
         $destPostalCode = preg_replace('/[^0-9]/', '', (string) $order->postal_code);
         if (empty($destPostalCode)) {
             $destPostalCode = '62311';
         }
 
-        $body = [
-            'origin_contact_name' => 'Toko Kopi Sembilan',
-            'origin_contact_phone' => '085336688839',
-            'origin_address' => 'Kutorejo, Kec. Tuban, Kabupaten Tuban, Jawa Timur 62311',
-            'origin_note' => 'Specialty Coffee Roastery',
-            'origin_postal_code' => $originPostalCode,
-            
-            'destination_contact_name' => trim($order->first_name . ' ' . $order->last_name) ?: 'Pelanggan Toko Kopi 9',
-            'destination_contact_phone' => preg_replace('/[^0-9]/', '', $order->phone ?: '081234567890'),
-            'destination_contact_email' => $order->email ?: 'customer@tokokopisembilan.com',
-            'destination_address' => $order->shipping_address ?: 'Alamat Pembeli',
-            'destination_postal_code' => (int) $destPostalCode,
-            'destination_area_id' => $order->biteship_area_id,
+        $baseUrl = config('services.biteship.base_url', 'https://api.biteship.com/v1');
+        $endpoint = rtrim($baseUrl, '/') . '/orders';
 
-            'courier_company' => $courierCode,
-            'courier_type' => $courierService,
-            'delivery_type' => 'now',
-            'items' => $items,
-        ];
+        $lastErrorMsg = '';
+        $lastResponse = null;
 
-        try {
-            $baseUrl = config('services.biteship.base_url', 'https://api.biteship.com/v1');
-            $endpoint = rtrim($baseUrl, '/') . '/orders';
+        foreach ($candidateTypes as $typeToTry) {
+            $body = [
+                'origin_contact_name' => 'Toko Kopi Sembilan',
+                'origin_contact_phone' => '085336688839',
+                'origin_address' => 'Kutorejo, Kec. Tuban, Kabupaten Tuban, Jawa Timur 62311',
+                'origin_note' => 'Specialty Coffee Roastery',
+                'origin_postal_code' => $originPostalCode,
+                
+                'destination_contact_name' => trim($order->first_name . ' ' . $order->last_name) ?: 'Pelanggan Toko Kopi 9',
+                'destination_contact_phone' => preg_replace('/[^0-9]/', '', $order->phone ?: '081234567890'),
+                'destination_contact_email' => $order->email ?: 'customer@tokokopisembilan.com',
+                'destination_address' => $order->shipping_address ?: 'Alamat Pembeli',
+                'destination_postal_code' => (int) $destPostalCode,
+                'destination_area_id' => $order->biteship_area_id,
 
-            $response = Http::withHeaders([
-                'authorization' => $apiKey,
-                'content-type' => 'application/json'
-            ])->post($endpoint, $body);
+                'courier_company' => $courierCode,
+                'courier_type' => $typeToTry,
+                'delivery_type' => 'now',
+                'items' => $items,
+            ];
 
-            if ($response->successful()) {
-                $data = $response->json();
-                $biteshipOrderId = $data['id'] ?? null;
-                $waybillId = $data['courier']['waybill_id'] 
-                    ?? $data['courier']['tracking_id'] 
-                    ?? $data['waybill_id'] 
-                    ?? $data['courier_waybill_id'] 
-                    ?? null;
+            try {
+                $response = Http::withHeaders([
+                    'authorization' => $apiKey,
+                    'content-type' => 'application/json'
+                ])->post($endpoint, $body);
 
-                $order->biteship_order_id = $biteshipOrderId;
-                if ($waybillId) {
-                    $order->tracking_number = $waybillId;
+                $lastResponse = $response;
+
+                if ($response->successful()) {
+                    $data = $response->json();
+                    $biteshipOrderId = $data['id'] ?? null;
+                    $waybillId = $data['courier']['waybill_id'] 
+                        ?? $data['courier']['tracking_id'] 
+                        ?? $data['waybill_id'] 
+                        ?? $data['courier_waybill_id'] 
+                        ?? null;
+
+                    $order->biteship_order_id = $biteshipOrderId;
+                    if ($waybillId) {
+                        $order->tracking_number = $waybillId;
+                    }
+                    $order->status = 'Shipped';
+
+                    // Tambahkan event ke riwayat tracking
+                    $events = $order->tracking_events ?? [];
+                    $events[] = [
+                        'event' => 'order.created',
+                        'status' => 'allocated',
+                        'waybill_id' => $waybillId,
+                        'note' => 'Order pengiriman otomatis dibuat di Biteship. Resi: ' . ($waybillId ?: 'Menunggu kurir'),
+                        'timestamp' => now()->toIso8601String()
+                    ];
+                    $order->tracking_events = $events;
+                    $order->tracking_synced_at = now();
+
+                    $order->save();
+
+                    Log::info("Biteship order created successfully for Order #{$order->transaction_id}", [
+                        'biteship_order_id' => $biteshipOrderId,
+                        'waybill_id' => $waybillId,
+                        'courier_type' => $typeToTry
+                    ]);
+
+                    return [
+                        'success' => true,
+                        'message' => 'Pesanan Biteship berhasil dibuat!' . ($waybillId ? ' Nomor Resi: ' . $waybillId : ''),
+                        'waybill_id' => $waybillId,
+                        'biteship_order_id' => $biteshipOrderId
+                    ];
                 }
-                $order->status = 'Shipped';
 
-                // Tambahkan event ke riwayat tracking
-                $events = $order->tracking_events ?? [];
-                $events[] = [
-                    'event' => 'order.created',
-                    'status' => 'allocated',
-                    'waybill_id' => $waybillId,
-                    'note' => 'Order pengiriman otomatis dibuat di Biteship. Resi: ' . ($waybillId ?: 'Menunggu kurir'),
-                    'timestamp' => now()->toIso8601String()
-                ];
-                $order->tracking_events = $events;
-                $order->tracking_synced_at = now();
+                $errorBody = $response->json();
+                $lastErrorMsg = $errorBody['error'] ?? $errorBody['message'] ?? $response->body();
+                Log::warning("Biteship create order retry for type '{$typeToTry}': " . $response->body());
 
-                $order->save();
-
-                Log::info("Biteship order created successfully for Order #{$order->transaction_id}", [
-                    'biteship_order_id' => $biteshipOrderId,
-                    'waybill_id' => $waybillId
-                ]);
-
-                return [
-                    'success' => true,
-                    'message' => 'Pesanan Biteship berhasil dibuat!' . ($waybillId ? ' Nomor Resi: ' . $waybillId : ''),
-                    'waybill_id' => $waybillId,
-                    'biteship_order_id' => $biteshipOrderId
-                ];
+                // Jika error bukan karena 'service type does not exist', jangan retry type lain
+                if (stripos($lastErrorMsg, 'service type') === false && stripos($lastErrorMsg, 'does not exist') === false) {
+                    break;
+                }
+            } catch (\Exception $e) {
+                $lastErrorMsg = $e->getMessage();
+                Log::error("Biteship create order exception for #{$order->transaction_id}: " . $e->getMessage());
+                break;
             }
-
-            $errorBody = $response->json();
-            $errorMsg = $errorBody['error'] ?? $errorBody['message'] ?? $response->body();
-            Log::error("Failed to create Biteship order for #{$order->transaction_id}: " . $response->body());
-
-            return [
-                'success' => false,
-                'message' => 'Gagal membuat order di Biteship: ' . $errorMsg,
-                'waybill_id' => null
-            ];
-        } catch (\Exception $e) {
-            Log::error("Biteship create order exception for #{$order->transaction_id}: " . $e->getMessage());
-
-            return [
-                'success' => false,
-                'message' => 'Terjadi kesalahan sistem saat menghubungi API Biteship: ' . $e->getMessage(),
-                'waybill_id' => null
-            ];
         }
+
+        return [
+            'success' => false,
+            'message' => 'Gagal membuat order di Biteship: ' . ($lastErrorMsg ?: 'Courier service type does not exist'),
+            'waybill_id' => null
+        ];
     }
 }
