@@ -22,12 +22,16 @@ class DashboardController extends Controller
         return view('admin.print_receipt', compact('order'));
     }
 
-    public function paymentProof(Order $order)
+    public function paymentProof(Request $request, Order $order)
     {
         abort_unless($order->payment_proof_path, 404);
 
         $disk = Storage::disk('public');
         abort_unless($disk->exists($order->payment_proof_path), 404);
+
+        if ($request->query('download') === '1') {
+            return $disk->download($order->payment_proof_path);
+        }
 
         return $disk->response($order->payment_proof_path);
     }
