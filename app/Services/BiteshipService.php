@@ -130,38 +130,45 @@ class BiteshipService
         $validType = null;
 
         try {
+            // Hanya query jne,jnt untuk menghindari error kurir lain di Sandbox
+            $savedCourier = strtolower(trim($order->courier ?: 'jne'));
+            if (in_array($savedCourier, ['', 'courier', 'pickup'])) {
+                $savedCourier = 'jne';
+            }
+            // Selalu sertakan kurir yang dipilih + jne sebagai backup
+            $courierList = implode(',', array_unique(array_filter([$savedCourier, 'jne', 'jnt'])));
+
             $ratesBody = [
                 'origin_postal_code' => $originPostalCode,
                 'destination_postal_code' => (int) $destPostalCode,
-                'couriers' => 'jne,jnt,sicepat,anteraja,ninja,tiki,lion',
+                'couriers' => $courierList,
                 'items' => $items
             ];
             if ($areaId) {
                 $ratesBody['destination_area_id'] = $areaId;
             }
 
-            $ratesRes = Http::withHeaders([
+            $ratesRes = Http::timeout(15)->withHeaders([
                 'authorization' => $apiKey,
                 'content-type' => 'application/json'
             ])->post("{$baseUrl}/rates/couriers", $ratesBody);
 
-            if ($ratesRes->successful()) {
-                $pricings = $ratesRes->json()['pricing'] ?? [];
+            // Biteship kadang mengembalikan 200 atau partial-error, parsing tetap bisa dilakukan
+            $ratesJson = $ratesRes->json();
+            $pricings = $ratesJson['pricing'] ?? [];
 
-                // Cari kurir yang diminta pembeli terlebih dahulu
-                $savedCourier = strtolower(trim($order->courier ?: 'jne'));
-                $savedService = strtolower(trim($order->shipping_service ?: ''));
+            // Normalisasi: "Reguler" → "reg", "Regular" → "reg", dll.
+            $savedService = strtolower(trim($order->shipping_service ?: ''));
+            $serviceMap = [
+                'reguler' => 'reg', 'regular' => 'reg', 'ekonomi' => 'oke',
+                'economy' => 'oke', 'express' => 'yes', 'ekspres' => 'yes',
+                'yes' => 'yes', 'oke' => 'oke', 'reg' => 'reg', 'ez' => 'ez',
+                'ctc' => 'ctc', 'best' => 'best', 'sds' => 'sds',
+            ];
+            $normalizedSaved = $serviceMap[$savedService] ?? $savedService;
 
-                // Normalisasi: "Reguler" → "reg", "Regular" → "reg", dll.
-                $serviceMap = [
-                    'reguler' => 'reg', 'regular' => 'reg', 'ekonomi' => 'oke',
-                    'economy' => 'oke', 'express' => 'yes', 'ekspres' => 'yes',
-                    'yes' => 'yes', 'oke' => 'oke', 'reg' => 'reg', 'ez' => 'ez',
-                    'ctc' => 'ctc', 'best' => 'best', 'sds' => 'sds',
-                ];
-                $normalizedSaved = $serviceMap[$savedService] ?? $savedService;
-
-                // Coba match dengan kurir & tipe yang dipilih pembeli
+            if (!empty($pricings)) {
+                // Coba match kurir + tipe persis
                 foreach ($pricings as $p) {
                     $pCourier = strtolower($p['courier_code'] ?? '');
                     $pType = strtolower($p['courier_service_code'] ?? '');
@@ -171,8 +178,7 @@ class BiteshipService
                         break;
                     }
                 }
-
-                // Jika tidak cocok persis, ambil kurir yang diminta dengan tipe apapun yang tersedia
+                // Fallback: kurir sama, tipe apapun
                 if (!$validCourier) {
                     foreach ($pricings as $p) {
                         $pCourier = strtolower($p['courier_code'] ?? '');
@@ -183,18 +189,15 @@ class BiteshipService
                         }
                     }
                 }
-
-                // Jika kurir pembeli tidak tersedia sama sekali, ambil yang pertama dari daftar
-                if (!$validCourier && !empty($pricings)) {
+                // Fallback: kurir pertama yang tersedia
+                if (!$validCourier) {
                     $validCourier = strtolower($pricings[0]['courier_code'] ?? 'jne');
                     $validType = strtolower($pricings[0]['courier_service_code'] ?? 'reg');
                 }
 
-                Log::info("Rates API resolved for #{$order->transaction_id}: courier={$validCourier}, type={$validType}", [
-                    'total_available' => count($pricings)
-                ]);
+                Log::info("Rates API resolved for #{$order->transaction_id}: courier={$validCourier}, type={$validType} (from " . count($pricings) . " options)");
             } else {
-                Log::warning("Rates API failed for #{$order->transaction_id}: " . $ratesRes->body());
+                Log::warning("Rates API returned no pricing for #{$order->transaction_id}: " . $ratesRes->body());
             }
         } catch (\Exception $e) {
             Log::warning("Rates API exception for #{$order->transaction_id}: " . $e->getMessage());
