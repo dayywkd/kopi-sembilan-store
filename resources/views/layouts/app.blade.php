@@ -603,20 +603,24 @@
         @endif
 
         // Global Add To Bag function for landing/catalog page
-        function addToBag(id, name, price, size = '100gr', image = '') {
+        function addToBag(id, name, price, size = '100gr', image = '', slug = '') {
             let cart = getCart();
             let existingItem = cart.find(item => item.id === id && item.grind_size === size);
+            const cleanSlug = slug || (name ? name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') : '');
             
             if (existingItem) {
                 existingItem.quantity += 1;
+                if (!existingItem.slug && cleanSlug) existingItem.slug = cleanSlug;
+                if (image) existingItem.image = image;
             } else {
                 cart.push({
                     id: id,
                     name: name,
+                    slug: cleanSlug,
                     price: price,
                     grind_size: size,
                     quantity: 1,
-                    image: image || "https://lh3.googleusercontent.com/aida-public/AB6AXuDb1xpGK5YLtJgXI-Ej1XU8ac6A9zyZ3XMT2g1GnouDhIOXyC-Fh84tjYy6_XxxAxnRgIQNWAC7YknFDTODxK-LmO33YfLZkTikQ2NqiTIx13hRNaJ_l5JBC_6eXsTpsGE5SaZhf-jW8qhKaqWnrC6r0exbZgrfWGpxCAKsHrS3IGSDSs8d2qdXT1iynwNKSuA0ZasXNXXWld-R4vJZkRF5jPsQlHUonMDp1PeAJAQdY4q6g0xNazyE_dgGTy_s46dg1Fdd0H1og7w"
+                    image: image
                 });
             }
             
