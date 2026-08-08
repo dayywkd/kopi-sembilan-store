@@ -35,8 +35,16 @@ class BiteshipWebhookController extends Controller
         $event = $payload['event'] ?? $payload['event_type'] ?? null;
         $orderId = $payload['order_id'] ?? $payload['id'] ?? null;
         $referenceId = $payload['reference_id'] ?? $payload['order_reference_id'] ?? null;
-        $waybillId = $payload['courier_waybill_id'] ?? $payload['waybill_id'] ?? null;
-        $biteshipStatus = strtolower($payload['status'] ?? $payload['order_status'] ?? '');
+        
+        // Ekstraksi Waybill ID / Resi dari berbagai kemungkinan struktur JSON Biteship (termasuk nested courier object)
+        $waybillId = $payload['courier_waybill_id']
+            ?? $payload['waybill_id']
+            ?? ($payload['courier']['waybill_id'] ?? null)
+            ?? ($payload['courier']['tracking_id'] ?? null)
+            ?? ($payload['tracking_id'] ?? null)
+            ?? ($payload['courier_tracking_id'] ?? null);
+
+        $biteshipStatus = strtolower($payload['status'] ?? $payload['order_status'] ?? ($payload['courier']['status'] ?? ''));
 
         // Cari order berdasarkan transaction_id atau Biteship order ID
         $order = null;
@@ -60,30 +68,31 @@ class BiteshipWebhookController extends Controller
             $order->biteship_order_id = $orderId;
         }
 
-        // 1. Update Nomor Resi jika dikirimkan oleh Biteship (order.waybill_id)
+        // 1. Update Nomor Resi jika dikirimkan oleh Biteship
         if ($waybillId && $order->tracking_number !== $waybillId) {
             $order->tracking_number = $waybillId;
-            if ($order->status === 'Processing' || $order->status === 'Awaiting Verification') {
+            if (in_array($order->status, ['Awaiting Payment', 'Awaiting Verification', 'Paid', 'Packing'])) {
                 $order->status = 'Shipped';
             }
         }
 
-        // 2. Pemetaan Status Biteship ke Status Order Toko Kopi 9
+        // 2. Pemetaan Status Biteship ke Status Order Toko Kopi 9 (Harus sesuai Enum DB: Shipped, Delivered, Cancelled)
         if (!empty($biteshipStatus)) {
             switch ($biteshipStatus) {
                 case 'allocated':
                 case 'picking_up':
                 case 'picked_up':
                 case 'dropping_off':
-                    if ($order->status !== 'Completed') {
+                    if ($order->status !== 'Delivered') {
                         $order->status = 'Shipped';
                     }
                     break;
                 case 'delivered':
-                    $order->status = 'Completed';
+                    $order->status = 'Delivered';
                     break;
                 case 'cancelled':
                 case 'rejected':
+                case 'courier_not_found':
                     $order->status = 'Cancelled';
                     break;
             }
