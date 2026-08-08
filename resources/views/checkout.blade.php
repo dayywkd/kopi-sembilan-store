@@ -176,12 +176,26 @@
                                 <div class="leading-relaxed text-[11px] text-neutral-600">
                                     <span class="font-bold uppercase tracking-wider text-[10px] text-neutral-500 block mb-0.5">{{ __trans('Pengiriman Luar Negeri / International Shipping', 'International Shipping') }}</span>
                                     <span>{{ __trans('Pemesanan otomatis di website saat ini khusus wilayah Indonesia. Jika Anda berada di luar negeri dan ingin memesan, silakan ', 'Automated checkout currently supports destinations within Indonesia. If you are located overseas and wish to order, please ') }}</span>
-                                    <a href="https://wa.me/6285336688839?text=Halo%20Toko%20Kopi%20Sembilan%2C%20saya%20berada%20di%20luar%20negeri%20dan%20ingin%20berdiskusi%20mengenai%20pemesanan%20kopi..." target="_blank" rel="noopener noreferrer" class="text-[#121212] underline hover:text-brand-accent transition-colors">
+                                    <a href="https://wa.me/628132869806?text=Halo%20Toko%20Kopi%20Sembilan%2C%20saya%20berada%20di%20luar%20negeri%20dan%20ingin%20berdiskusi%20mengenai%20pemesanan%20kopi..." target="_blank" rel="noopener noreferrer" class="text-[#121212] underline hover:text-brand-accent transition-colors">
                                         {{ __trans('diskusi dengan Admin via WhatsApp', 'discuss with Admin via WhatsApp') }}
                                     </a>
                                     <span> {{ __trans('terlebih dahulu.', 'first.') }}</span>
                                 </div>
                             </div>
+                        </div>
+
+                        <!-- Autofill Current Location Banner (Courier Delivery Only) -->
+                        <div id="autofill-location-banner" class="col-span-full mb-2 bg-[#E6F8FF] border border-[#B3EEFF] text-[#0A5666] p-4 rounded-xl flex items-center justify-between gap-4 font-sans shadow-sm transition-all duration-300">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-[#0284C7] text-2xl flex-shrink-0">my_location</span>
+                                <span class="text-xs font-semibold tracking-wide text-[#0369A1]">
+                                    {{ __trans('Hemat waktu. Isi lokasi Anda saat ini secara otomatis.', 'Save time. Autofill your current location.') }}
+                                </span>
+                            </div>
+                            <button type="button" onclick="autofillCurrentLocation()" id="autofill-btn" class="flex-shrink-0 bg-white border border-[#0284C7] text-[#0284C7] hover:bg-[#0284C7] hover:text-white font-bold text-xs px-4 py-2 rounded-full transition-all duration-200 shadow-sm active:scale-95 flex items-center gap-1.5 cursor-pointer">
+                                <span class="material-symbols-outlined text-base">near_me</span>
+                                <span>Autofill</span>
+                            </button>
                         </div>
 
                         <!-- Address field container -->
@@ -547,7 +561,7 @@
                         `Catatan: ${orderNotes}\n\n` +
                         footerText;
                         
-        const phoneNumber = '6285336688839';
+        const phoneNumber = '628132869806';
         const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
         
         const waButton = document.getElementById('whatsapp-fallback-button');
@@ -674,17 +688,20 @@
                 // Populate options
                 let optionsHtml = '';
                 sortedRates.forEach((rate) => {
-                    let courierName = rate.courier.toUpperCase();
+                    let brandName = rate.courier.toUpperCase();
                     const courierLower = rate.courier.toLowerCase();
                     if (courierLower === 'jne') {
-                        courierName = 'JNE Reguler';
+                        brandName = 'JNE';
                     } else if (courierLower === 'jnt' || courierLower === 'j&t') {
-                        courierName = 'J&T';
+                        brandName = 'J&T';
                     } else if (courierLower === 'pos') {
-                        courierName = 'POS Indonesia';
+                        brandName = 'POS Indonesia';
                     } else if (courierLower === 'sicepat') {
-                        courierName = 'SiCepat';
+                        brandName = 'SiCepat';
                     }
+                    
+                    const serviceName = rate.service || '';
+                    const courierName = `${brandName} ${serviceName}`.trim();
                     
                     // Parse and clean estimated delivery time
                     let etdText = '1-3 Hari';
@@ -827,11 +844,13 @@
             const addressFieldContainer = document.getElementById('address-field-container');
             const areaSearchFieldContainer = document.getElementById('area-search-field-container');
             const shippingServiceContainer = document.getElementById('shipping-service-container');
+            const autofillBanner = document.getElementById('autofill-location-banner');
             
             const addressInput = document.getElementById('address');
             const areaSearchInput = document.getElementById('area-search');
             
             if (method === 'pickup') {
+                if (autofillBanner) autofillBanner.style.display = 'none';
                 if (addressFieldContainer) addressFieldContainer.style.display = 'none';
                 if (areaSearchFieldContainer) areaSearchFieldContainer.style.display = 'none';
                 if (shippingServiceContainer) shippingServiceContainer.style.display = 'none';
@@ -846,6 +865,7 @@
                 renderSummary(0);
                 disableWhatsappFallback();
             } else {
+                if (autofillBanner) autofillBanner.style.display = 'flex';
                 if (addressFieldContainer) addressFieldContainer.style.display = 'block';
                 if (areaSearchFieldContainer) areaSearchFieldContainer.style.display = 'block';
                 
@@ -855,6 +875,92 @@
                 checkAndFetchShippingCost();
             }
             updateWhatsappLink();
+        };
+
+        // Function to detect browser GPS location & auto-fill address & area
+        window.autofillCurrentLocation = function() {
+            const btn = document.getElementById('autofill-btn');
+            if (!navigator.geolocation) {
+                alert(AppLocale === 'en' ? 'Geolocation is not supported by your browser.' : 'Fitur lokasi tidak didukung oleh browser Anda.');
+                return;
+            }
+
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<span class="material-symbols-outlined text-base animate-spin">progress_activity</span> <span>${AppLocale === 'en' ? 'Detecting...' : 'Mendeteksi...'}</span>`;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                async (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    
+                    try {
+                        const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&addressdetails=1`);
+                        const data = await response.json();
+                        
+                        if (data && data.address) {
+                            const addr = data.address;
+                            const road = addr.road || addr.pedestrian || addr.suburb || addr.neighbourhood || '';
+                            const village = addr.village || addr.suburb || addr.town || '';
+                            const district = addr.city_district || addr.county || addr.subdistrict || addr.district || '';
+                            const city = addr.city || addr.regency || addr.municipality || addr.town || '';
+                            const state = addr.state || '';
+                            
+                            // Ekstraksi kode pos 5 digit presisi
+                            let postcode = (addr.postcode || '').toString().trim();
+                            const matchPostcode = (data.display_name || '').match(/\b\d{5}\b/);
+                            if (matchPostcode && matchPostcode[0]) {
+                                postcode = matchPostcode[0];
+                            }
+
+                            // Bersihkan pengulangan string alamat (deduplikasi komponen alamat)
+                            const rawParts = [road, village, district, city, state, postcode, 'Indonesia'];
+                            const cleanParts = [];
+                            rawParts.forEach(part => {
+                                const clean = part ? part.toString().trim() : '';
+                                if (clean && !cleanParts.includes(clean)) {
+                                    cleanParts.push(clean);
+                                }
+                            });
+                            const fullAddress = cleanParts.join(', ');
+
+                            const addressTextarea = document.getElementById('address');
+                            if (addressTextarea) {
+                                addressTextarea.value = fullAddress;
+                            }
+
+                            const areaSearchInput = document.getElementById('area-search');
+                            if (areaSearchInput && postcode) {
+                                // Masukkan HANYA kode pos 5 digit pada kolom search region
+                                areaSearchInput.value = postcode;
+                                areaSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+                            }
+                        }
+                    } catch (err) {
+                        console.error("Reverse geocoding error:", err);
+                        alert(AppLocale === 'en' ? 'Unable to retrieve location details.' : 'Gagal mendapatkan rincian alamat lokasi.');
+                    } finally {
+                        if (btn) {
+                            btn.disabled = false;
+                            btn.innerHTML = `<span class="material-symbols-outlined text-base">near_me</span> <span>Autofill</span>`;
+                        }
+                    }
+                },
+                (error) => {
+                    console.warn("Geolocation error:", error);
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = `<span class="material-symbols-outlined text-base">near_me</span> <span>Autofill</span>`;
+                    }
+                    if (error.code === error.PERMISSION_DENIED) {
+                        alert(AppLocale === 'en' ? 'Location permission was denied by user.' : 'Akses lokasi ditolak oleh pengguna.');
+                    } else {
+                        alert(AppLocale === 'en' ? 'Failed to detect current location.' : 'Gagal mendeteksi lokasi saat ini.');
+                    }
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+            );
         };
 
         // Global function for selecting shipping rate card

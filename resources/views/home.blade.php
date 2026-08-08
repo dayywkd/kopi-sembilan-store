@@ -67,19 +67,22 @@
         color: #FFFFFF;
     }
 
-    /* Infinite Marquee Banner */
+    /* Infinite Marquee Banner (Pure Hardware-Accelerated Continuous Loop) */
     .marquee-container {
         overflow: hidden;
         white-space: nowrap;
         user-select: none;
     }
     .marquee-content {
-        display: inline-flex;
-        animation: marquee 25s linear infinite;
+        display: flex;
+        flex-wrap: nowrap;
+        width: max-content;
+        will-change: transform;
+        animation: marquee 30s linear infinite !important;
     }
     @keyframes marquee {
-        0% { transform: translateX(0%); }
-        100% { transform: translateX(-50%); }
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-50%, 0, 0); }
     }
 
     /* Scroll Reveal & Line Masking Effects (GPU & Non-GPU Balanced) */
@@ -132,7 +135,7 @@
             <div class="flex flex-wrap items-center gap-3 mb-8 reveal-item delay-1">
                 <span class="badge-outline bg-[#121212] text-white border-[#121212]">SCA CERTIFIED</span>
                 <span class="badge-outline">TUBAN ROASTERY</span>
-                <span class="label-tiny text-neutral-400">EST. 2026</span>
+                <span class="label-tiny text-neutral-400">EST. 2024</span>
             </div>
             
             <!-- Headline -->
@@ -141,7 +144,7 @@
             </h1>
             
             <p class="font-sans text-neutral-600 text-base md:text-lg leading-relaxed mb-10 max-w-xl font-light reveal-item delay-3">
-                {{ __trans('Menyajikan biji kopi pilihan dari berbagai sudut Nusantara. Setiap batch dipanggang secara terukur untuk mengeluarkan profil aroma dan cita rasa paling autentik.', 'Serving curated coffee beans from across the Indonesian archipelago. Every batch is precisely roasted to express authentic flavor profiles.') }}
+                {{ __trans('Menyajikan biji kopi pilihan dari berbagai sudut Nusantara. Setiap batch disangrai secara terukur untuk mengeluarkan profil aroma dan cita rasa paling autentik.', 'Serving curated coffee beans from across the Indonesian archipelago. Every batch is precisely roasted to express authentic flavor profiles.') }}
             </p>
             
             <!-- CTAs -->
@@ -166,9 +169,9 @@
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                 </div>
                 <span class="font-bold text-[#121212]">4.9 / 5.0</span>
-                <span class="text-neutral-400">({{ __trans('10.000+ Ulasan Pelanggan', '10,000+ Customer Reviews') }})</span>
+                <span class="text-neutral-400">({{ __trans('1000+ Ulasan Pelanggan', '1,000+ Customer Reviews') }})</span>
             </div>
-            <div class="label-tiny text-neutral-400">{{ __trans('DIPANGGANG SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
+            <div class="label-tiny text-neutral-400">{{ __trans('DISANGRAI SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
         </div>
     </div>
     
@@ -186,17 +189,23 @@
             poster="{{ asset('images/hero_default.webp') }}"
             class="hero-video-el absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-transform duration-700"
         >
-            <source src="{{ asset('videos/home_loop.mp4') }}" type="video/mp4">
+            <source src="{{ asset('videos/roasting(home).mp4') }}" type="video/mp4">
         </video>
         <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none"></div>
     </div>
 </section>
 
 <!-- Continuous Running Marquee Banner (Monochrome Architectural Line) -->
-<div class="border-b border-neutral-200 bg-white py-4 marquee-container">
-    <div class="marquee-content gap-12 text-xs font-mono tracking-widest text-[#121212] uppercase font-bold">
-        <span>TOKO KOPI SEMBILAN &middot; SPECIALTY ROASTERY &middot; TUBAN, JAWA TIMUR &middot; SINGLE ORIGIN & SIGNATURE BLENDS &middot; SCA CERTIFIED &middot; FRESH ROASTED WEEKLY &middot;</span>
-        <span>TOKO KOPI SEMBILAN &middot; SPECIALTY ROASTERY &middot; TUBAN, JAWA TIMUR &middot; SINGLE ORIGIN & SIGNATURE BLENDS &middot; SCA CERTIFIED &middot; FRESH ROASTED WEEKLY &middot;</span>
+<div class="border-b border-neutral-200 bg-white py-4 marquee-container overflow-hidden">
+    <div class="marquee-content text-xs font-mono tracking-widest text-[#121212] uppercase font-bold">
+        <div class="flex shrink-0 items-center gap-12 pr-12">
+            <span>TOKO KOPI SEMBILAN &middot; SPECIALTY ROASTERY &middot; TUBAN, JAWA TIMUR &middot; SINGLE ORIGIN & SIGNATURE BLENDS &middot; SCA CERTIFIED &middot; FRESH ROASTED WEEKLY &middot;</span>
+            <span>TOKO KOPI SEMBILAN &middot; SPECIALTY ROASTERY &middot; TUBAN, JAWA TIMUR &middot; SINGLE ORIGIN & SIGNATURE BLENDS &middot; SCA CERTIFIED &middot; FRESH ROASTED WEEKLY &middot;</span>
+        </div>
+        <div class="flex shrink-0 items-center gap-12 pr-12" aria-hidden="true">
+            <span>TOKO KOPI SEMBILAN &middot; SPECIALTY ROASTERY &middot; TUBAN, JAWA TIMUR &middot; SINGLE ORIGIN & SIGNATURE BLENDS &middot; SCA CERTIFIED &middot; FRESH ROASTED WEEKLY &middot;</span>
+            <span>TOKO KOPI SEMBILAN &middot; SPECIALTY ROASTERY &middot; TUBAN, JAWA TIMUR &middot; SINGLE ORIGIN & SIGNATURE BLENDS &middot; SCA CERTIFIED &middot; FRESH ROASTED WEEKLY &middot;</span>
+        </div>
     </div>
 </div>
 
@@ -206,7 +215,7 @@
         <p class="label-tiny text-neutral-400">{{ __trans('MANIFESTO TOKO KOPI SEMBILAN', 'TOKO KOPI SEMBILAN MANIFESTO') }}</p>
         
         <h2 class="editorial-quote font-display italic font-normal text-white max-w-4xl mx-auto leading-tight reveal-item delay-1">
-            "{{ __trans('Kami percaya kopi terbaik lahir dari presisi pemanggangan, ketelitian memilih biji, dan penghormatan pada setiap proses.', 'We believe great coffee is born from roasting precision, careful bean selection, and respect for every step of the process.') }}"
+            "{{ __trans('Kami percaya kopi terbaik lahir dari presisi penyangraian, ketelitian memilih biji, dan penghormatan pada setiap proses.', 'We believe great coffee is born from roasting precision, careful bean selection, and respect for every step of the process.') }}"
         </h2>
         
         <!-- Stats Grid with Fine Borders & Staggered Scroll Animation -->
@@ -218,11 +227,11 @@
             </div>
             <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-3">
                 <p class="text-4xl font-display font-bold text-white">100% FRESH</p>
-                <p class="label-tiny text-neutral-400">{{ __trans('DIPANGGANG SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</p>
-                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Biji kopi dipanggang berkala untuk menjaga rasa dan kesegaran terbaik.', 'Beans are roasted in fresh batches to ensure optimal flavor and freshness.') }}</p>
+                <p class="label-tiny text-neutral-400">{{ __trans('DISANGRAI SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Biji kopi disangrai berkala untuk menjaga rasa dan kesegaran terbaik.', 'Beans are roasted in fresh batches to ensure optimal flavor and freshness.') }}</p>
             </div>
             <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-4">
-                <p class="text-4xl font-display font-bold text-white">0% ARTIFISIAL</p>
+                <p class="text-4xl font-display font-bold text-white">{{ __trans('0% ARTIFISIAL', '0% ARTIFICIAL') }}</p>
                 <p class="label-tiny text-neutral-400">{{ __trans('KARAKTER RASA ALAMI', 'NATURAL FLAVOR PROFILE') }}</p>
                 <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Tanpa tambahan perasa sintetis, murni profil alami terroir kopi Nusantara.', 'Zero synthetic flavorings, pure natural terroir profile of Indonesian origin.') }}</p>
             </div>

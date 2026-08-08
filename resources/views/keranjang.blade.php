@@ -120,12 +120,46 @@
             </div>
         </div>
     </div>
+
+    <!-- Your Items Section (Saved for Later & Buy it Again) -->
+    <section class="mt-20 pt-12 border-t border-[#E5E7EB] font-sans">
+        <h2 class="font-display text-3xl uppercase italic mb-6 text-[#121212]">{{ __trans('Item Anda', 'Your Items') }}</h2>
+        
+        <!-- Tabs Header -->
+        <div class="flex items-center gap-8 border-b border-[#E5E7EB] mb-8">
+            <button onclick="switchYourItemsTab('saved')" id="tab-btn-saved" class="py-3 font-sans text-xs md:text-sm font-bold tracking-wider uppercase border-b-2 border-[#121212] text-[#121212] transition-all flex items-center gap-2 cursor-pointer">
+                <span class="material-symbols-outlined text-base">bookmark</span>
+                <span>{{ __trans('Disimpan Nanti', 'Saved for later') }}</span>
+                <span id="saved-items-count" class="bg-neutral-100 text-neutral-600 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+            </button>
+            <button onclick="switchYourItemsTab('reorder')" id="tab-btn-reorder" class="py-3 font-sans text-xs md:text-sm font-bold tracking-wider uppercase border-b-2 border-transparent text-neutral-400 hover:text-[#121212] transition-all flex items-center gap-2 cursor-pointer">
+                <span class="material-symbols-outlined text-base">autorenew</span>
+                <span>{{ __trans('Beli Lagi', 'Buy it again') }}</span>
+                <span id="reorder-items-count" class="bg-neutral-100 text-neutral-600 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+            </button>
+        </div>
+
+        <!-- Tab Content: Saved for Later -->
+        <div id="tab-content-saved" class="block">
+            <div id="saved-items-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Tab Content: Buy it Again -->
+        <div id="tab-content-reorder" class="hidden">
+            <div id="reorder-items-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamically populated from user order history -->
+            </div>
+        </div>
+    </section>
 </main>
 @endsection
 
 @section('scripts')
 <script>
     window.serverCart = @json($serverCart ?? []);
+    window.pastOrderItems = @json($pastOrderItems ?? []);
 
     function saveCart(cart) {
         localStorage.setItem('cart', JSON.stringify(cart));
@@ -147,6 +181,203 @@
                 el.classList.remove('animate-price-pulse');
                 void el.offsetWidth; // Force reflow
                 el.classList.add('animate-price-pulse');
+            }
+        }
+    }
+
+    function getSavedItems() {
+        return JSON.parse(localStorage.getItem('saved_items')) || [];
+    }
+
+    function saveForLater(id, grindSize) {
+        let cart = getCart();
+        const targetSize = grindSize ? grindSize.toString().trim().toLowerCase() : '';
+        let itemIndex = cart.findIndex(i => i.id === parseInt(id) && (i.grind_size ? i.grind_size.toString().trim().toLowerCase() : '') === targetSize);
+        
+        if (itemIndex !== -1) {
+            const item = cart[itemIndex];
+            cart.splice(itemIndex, 1);
+            saveCart(cart);
+
+            let savedItems = getSavedItems();
+            let existingSaved = savedItems.find(i => i.id === item.id && (i.grind_size || 'WHOLE BEAN') === (item.grind_size || 'WHOLE BEAN'));
+            if (!existingSaved) {
+                savedItems.push(item);
+            }
+            localStorage.setItem('saved_items', JSON.stringify(savedItems));
+            renderYourItems();
+        }
+    }
+
+    function moveToBag(id, grindSize) {
+        let savedItems = getSavedItems();
+        const targetSize = grindSize ? grindSize.toString().trim().toLowerCase() : '';
+        let itemIndex = savedItems.findIndex(i => i.id === parseInt(id) && (i.grind_size ? i.grind_size.toString().trim().toLowerCase() : '') === targetSize);
+        
+        if (itemIndex !== -1) {
+            const item = savedItems[itemIndex];
+            savedItems.splice(itemIndex, 1);
+            localStorage.setItem('saved_items', JSON.stringify(savedItems));
+
+            let cart = getCart();
+            let existingCartItem = cart.find(i => i.id === item.id && (i.grind_size || 'WHOLE BEAN') === (item.grind_size || 'WHOLE BEAN'));
+            if (existingCartItem) {
+                existingCartItem.quantity += (item.quantity || 1);
+            } else {
+                cart.push(item);
+            }
+            saveCart(cart);
+            renderYourItems();
+        }
+    }
+
+    function removeSavedItem(id, grindSize) {
+        let savedItems = getSavedItems();
+        const targetSize = grindSize ? grindSize.toString().trim().toLowerCase() : '';
+        savedItems = savedItems.filter(i => !(i.id === parseInt(id) && (i.grind_size ? i.grind_size.toString().trim().toLowerCase() : '') === targetSize));
+        localStorage.setItem('saved_items', JSON.stringify(savedItems));
+        renderYourItems();
+    }
+
+    function buyItAgain(itemData) {
+        let cart = getCart();
+        let existing = cart.find(i => i.id === itemData.id && (i.grind_size || '100gr') === (itemData.grind_size || '100gr'));
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({
+                id: itemData.id,
+                name: itemData.name,
+                slug: itemData.slug || '',
+                price: itemData.price,
+                grind_size: itemData.grind_size || '100gr',
+                quantity: 1,
+                image: itemData.image
+            });
+        }
+        saveCart(cart);
+    }
+
+    function switchYourItemsTab(tabName) {
+        const btnSaved = document.getElementById('tab-btn-saved');
+        const btnReorder = document.getElementById('tab-btn-reorder');
+        const contentSaved = document.getElementById('tab-content-saved');
+        const contentReorder = document.getElementById('tab-content-reorder');
+
+        if (!btnSaved || !btnReorder) return;
+
+        if (tabName === 'saved') {
+            btnSaved.className = 'py-3 font-sans text-xs md:text-sm font-bold tracking-wider uppercase border-b-2 border-[#121212] text-[#121212] transition-all flex items-center gap-2 cursor-pointer';
+            btnReorder.className = 'py-3 font-sans text-xs md:text-sm font-bold tracking-wider uppercase border-b-2 border-transparent text-neutral-400 hover:text-[#121212] transition-all flex items-center gap-2 cursor-pointer';
+            if (contentSaved) contentSaved.classList.remove('hidden');
+            if (contentReorder) contentReorder.classList.add('hidden');
+        } else {
+            btnReorder.className = 'py-3 font-sans text-xs md:text-sm font-bold tracking-wider uppercase border-b-2 border-[#121212] text-[#121212] transition-all flex items-center gap-2 cursor-pointer';
+            btnSaved.className = 'py-3 font-sans text-xs md:text-sm font-bold tracking-wider uppercase border-b-2 border-transparent text-neutral-400 hover:text-[#121212] transition-all flex items-center gap-2 cursor-pointer';
+            if (contentReorder) contentReorder.classList.remove('hidden');
+            if (contentSaved) contentSaved.classList.add('hidden');
+        }
+    }
+
+    function renderYourItems() {
+        const savedItems = getSavedItems();
+        const savedContainer = document.getElementById('saved-items-container');
+        const savedCountEl = document.getElementById('saved-items-count');
+
+        if (savedCountEl) savedCountEl.textContent = savedItems.length;
+
+        if (savedContainer) {
+            if (savedItems.length === 0) {
+                const noSavedText = AppLocale === 'en' ? 'No items saved for later.' : 'Belum ada produk yang disimpan untuk nanti.';
+                savedContainer.innerHTML = `
+                    <div class="col-span-full py-10 border border-dashed border-[#E5E7EB] text-center bg-neutral-50/50">
+                        <span class="material-symbols-outlined text-neutral-300 text-4xl mb-2">bookmark_border</span>
+                        <p class="text-xs text-neutral-400 font-sans">${noSavedText}</p>
+                    </div>
+                `;
+            } else {
+                let html = '';
+                savedItems.forEach(item => {
+                    const productUrl = item.slug ? `/product/${item.slug}` : `{{ route('shop') }}`;
+                    const moveBagLabel = AppLocale === 'en' ? 'Move to Bag' : 'Pindahkan ke Keranjang';
+                    const removeLabel = AppLocale === 'en' ? 'Remove' : 'Hapus';
+                    const displaySize = item.grind_size ? formatSizeJS(item.grind_size) : 'WHOLE BEAN';
+
+                    html += `
+                        <div class="border border-[#E5E7EB] p-5 bg-white flex flex-col justify-between hover:border-[#121212] transition-colors shadow-sm">
+                            <div class="flex items-center gap-4 mb-4">
+                                <a href="${productUrl}" class="w-16 h-20 bg-white border border-[#E5E7EB] flex-shrink-0 flex items-center justify-center p-1">
+                                    <img src="${item.image}" alt="${item.name}" class="w-full h-full object-contain">
+                                </a>
+                                <div class="min-w-0">
+                                    <a href="${productUrl}" class="font-display text-base font-bold uppercase italic text-[#121212] truncate block hover:text-brand-accent transition-colors">
+                                        ${item.name}
+                                    </a>
+                                    <p class="label-tiny text-[9px] text-neutral-400 mt-0.5">${displaySize}</p>
+                                    <p class="font-sans font-bold text-sm text-neutral-800 mt-1">${formatRupiah(item.price)}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pt-3 border-t border-[#E5E7EB]">
+                                <button onclick="moveToBag(${item.id}, '${item.grind_size || 'WHOLE BEAN'}')" class="flex-1 bg-[#121212] text-white hover:bg-neutral-800 text-[10px] font-bold uppercase tracking-wider py-2.5 px-3 transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <span class="material-symbols-outlined text-sm">shopping_bag</span>
+                                    <span>${moveBagLabel}</span>
+                                </button>
+                                <button onclick="removeSavedItem(${item.id}, '${item.grind_size || 'WHOLE BEAN'}')" class="text-red-500 hover:text-red-700 p-2 transition-colors cursor-pointer" title="${removeLabel}">
+                                    <span class="material-symbols-outlined text-lg">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                savedContainer.innerHTML = html;
+            }
+        }
+
+        const reorderContainer = document.getElementById('reorder-items-container');
+        const reorderCountEl = document.getElementById('reorder-items-count');
+        const pastOrderItems = window.pastOrderItems || [];
+
+        if (reorderCountEl) reorderCountEl.textContent = pastOrderItems.length;
+
+        if (reorderContainer) {
+            if (pastOrderItems.length === 0) {
+                const noOrdersText = AppLocale === 'en' ? 'No past order items found.' : 'Belum ada produk dari riwayat pesanan sebelumnya.';
+                reorderContainer.innerHTML = `
+                    <div class="col-span-full py-10 border border-dashed border-[#E5E7EB] text-center bg-neutral-50/50">
+                        <span class="material-symbols-outlined text-neutral-300 text-4xl mb-2">history</span>
+                        <p class="text-xs text-neutral-400 font-sans">${noOrdersText}</p>
+                    </div>
+                `;
+            } else {
+                let html = '';
+                pastOrderItems.forEach(item => {
+                    const productUrl = item.slug ? `/product/${item.slug}` : `{{ route('shop') }}`;
+                    const buyAgainLabel = AppLocale === 'en' ? 'Buy It Again' : 'Beli Lagi';
+                    const displaySize = item.grind_size ? formatSizeJS(item.grind_size) : 'WHOLE BEAN';
+                    const safeJson = JSON.stringify(item).replace(/'/g, "&apos;");
+
+                    html += `
+                        <div class="border border-[#E5E7EB] p-5 bg-white flex flex-col justify-between hover:border-[#121212] transition-colors shadow-sm">
+                            <div class="flex items-center gap-4 mb-4">
+                                <a href="${productUrl}" class="w-16 h-20 bg-white border border-[#E5E7EB] flex-shrink-0 flex items-center justify-center p-1">
+                                    <img src="${item.image}" alt="${item.name}" class="w-full h-full object-contain">
+                                </a>
+                                <div class="min-w-0">
+                                    <a href="${productUrl}" class="font-display text-base font-bold uppercase italic text-[#121212] truncate block hover:text-brand-accent transition-colors">
+                                        ${item.name}
+                                    </a>
+                                    <p class="label-tiny text-[9px] text-neutral-400 mt-0.5">${displaySize}</p>
+                                    <p class="font-sans font-bold text-sm text-neutral-800 mt-1">${formatRupiah(item.price)}</p>
+                                </div>
+                            </div>
+                            <button onclick='buyItAgain(${safeJson})' class="w-full bg-white border border-[#121212] text-[#121212] hover:bg-[#121212] hover:text-white text-[10px] font-bold uppercase tracking-wider py-2.5 px-3 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                                <span class="material-symbols-outlined text-sm">refresh</span>
+                                <span>${buyAgainLabel}</span>
+                            </button>
+                        </div>
+                    `;
+                });
+                reorderContainer.innerHTML = html;
             }
         }
     }
@@ -176,6 +407,7 @@
             if (typeof updateCartCount === 'function') {
                 updateCartCount();
             }
+            renderYourItems();
             return;
         }
 
@@ -194,27 +426,42 @@
             const displaySize = item.grind_size ? formatSizeJS(item.grind_size) : 'WHOLE BEAN';
             const sizeKey = rawSize.replace(/\s+/g, '-');
             const removeLabel = AppLocale === 'en' ? 'Remove' : 'Hapus';
+            const saveLaterLabel = AppLocale === 'en' ? 'Save for later' : 'Simpan nanti';
             
+            const productUrl = item.slug ? `/product/${item.slug}` : `{{ route('shop') }}`;
+            const viewProductLabel = AppLocale === 'en' ? 'View Product →' : 'Lihat Produk →';
+
             html += `
                 <div id="cart-row-${item.id}-${sizeKey}" class="grid grid-cols-12 py-6 border-b border-[#E5E7EB] items-center hover:bg-brand-cream transition-colors duration-75">
                     <div class="col-span-12 md:col-span-6 flex items-center space-x-6 mb-4 md:mb-0">
-                        <div class="w-24 h-32 bg-white border border-[#E5E7EB] overflow-hidden flex-shrink-0 flex items-center justify-center p-2">
-                            <img class="w-full h-full object-contain" src="${item.image}" alt="${item.name}">
-                        </div>
+                        <a href="${productUrl}" class="w-24 h-32 bg-white border border-[#E5E7EB] overflow-hidden flex-shrink-0 flex items-center justify-center p-2 group hover:border-[#121212] transition-colors">
+                            <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" src="${item.image}" alt="${item.name}">
+                        </a>
                         <div>
-                            <h3 class="font-display text-xl uppercase italic text-[#121212]">${item.name}</h3>
+                            <a href="${productUrl}" class="font-display text-xl uppercase italic text-[#121212] hover:text-brand-accent transition-colors block">
+                                ${item.name}
+                            </a>
                             <p class="label-tiny text-[10px] mt-1 text-neutral-400">${displaySize}</p>
-                            <button onclick="animateRemoveItem(this, ${item.id}, '${rawSize}')" class="mt-4 flex items-center gap-1.5 text-red-600 hover:text-red-800 transition-colors duration-150" title="${removeLabel}">
-                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'wght' 300;">delete</span>
-                                <span class="label-tiny text-[10px] tracking-wider font-semibold">${removeLabel}</span>
-                            </button>
+                            <div class="flex flex-wrap items-center gap-4 mt-3">
+                                <a href="${productUrl}" class="label-tiny text-[10px] text-neutral-500 hover:text-[#121212] font-semibold underline underline-offset-2 transition-colors">
+                                    ${viewProductLabel}
+                                </a>
+                                <button onclick="saveForLater(${item.id}, '${rawSize}')" class="flex items-center gap-1 text-neutral-500 hover:text-[#121212] transition-colors duration-150 cursor-pointer" title="${saveLaterLabel}">
+                                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'wght' 400;">bookmark</span>
+                                    <span class="label-tiny text-[10px] tracking-wider font-semibold">${saveLaterLabel}</span>
+                                </button>
+                                <button onclick="animateRemoveItem(this, ${item.id}, '${rawSize}')" class="flex items-center gap-1.5 text-red-600 hover:text-red-800 transition-colors duration-150 cursor-pointer" title="${removeLabel}">
+                                    <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'wght' 300;">delete</span>
+                                    <span class="label-tiny text-[10px] tracking-wider font-semibold">${removeLabel}</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                     <div class="col-span-6 md:col-span-3 flex justify-start md:justify-center">
                         <div class="flex border border-[#E5E7EB] h-10 w-28 bg-[#FFFFFF] text-[#121212]">
-                            <button class="flex-1 hover:bg-brand-accent hover:text-white transition-colors font-bold" onclick="changeQuantity(${item.id}, '${rawSize}', -1)">-</button>
+                            <button class="flex-1 hover:bg-brand-accent hover:text-white transition-colors font-bold cursor-pointer" onclick="changeQuantity(${item.id}, '${rawSize}', -1)">-</button>
                             <span id="qty-${item.id}-${sizeKey}" class="w-8 flex items-center justify-center font-sans text-sm font-semibold">${item.quantity}</span>
-                            <button class="flex-1 hover:bg-brand-accent hover:text-white transition-colors font-bold" onclick="changeQuantity(${item.id}, '${rawSize}', 1)">+</button>
+                            <button class="flex-1 hover:bg-brand-accent hover:text-white transition-colors font-bold cursor-pointer" onclick="changeQuantity(${item.id}, '${rawSize}', 1)">+</button>
                         </div>
                     </div>
                     <div class="col-span-6 md:col-span-3 text-right">
@@ -231,25 +478,23 @@
         if (typeof updateCartCount === 'function') {
             updateCartCount();
         }
+        renderYourItems();
     }
 
     function changeQuantity(id, grindSize, change) {
         let cart = getCart();
         let item = cart.find(item => item.id === id && item.grind_size === grindSize);
         if (item) {
-            // Mencegah kuantitas berkurang di bawah 1 (pelanggan harus menggunakan tombol Hapus/Sampah secara eksplisit)
             if (item.quantity === 1 && change === -1) {
                 return;
             }
             item.quantity += change;
             
-            // Simpan cart ke localStorage & memory asinkron
             localStorage.setItem('cart', JSON.stringify(cart));
             window.serverCart = cart;
             updateCartCount();
             syncCartToServer(cart);
 
-            // Update DOM secara in-place dengan animasi pulse/bounce
             const sizeKey = grindSize.replace(/\s+/g, '-');
             const qtySpan = document.getElementById(`qty-${id}-${sizeKey}`);
             const totalSpan = document.getElementById(`total-${id}-${sizeKey}`);
@@ -257,7 +502,7 @@
             if (qtySpan) {
                 qtySpan.textContent = item.quantity;
                 qtySpan.classList.remove('animate-qty-bounce');
-                void qtySpan.offsetWidth; // Force reflow
+                void qtySpan.offsetWidth;
                 qtySpan.classList.add('animate-qty-bounce');
             }
 
@@ -266,7 +511,6 @@
                 updatePriceWithPulse(`total-${id}-${sizeKey}`, formatRupiah(itemTotal));
             }
 
-            // Recalculate subtotal & total rincian belanja
             let subtotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
             updatePriceWithPulse('cart-subtotal', formatRupiah(subtotal));
             updatePriceWithPulse('cart-total', formatRupiah(subtotal));
@@ -277,12 +521,10 @@
         const sizeKey = grindSize ? grindSize.toString().replace(/\s+/g, '-') : '';
         const row = document.getElementById(`cart-row-${id}-${sizeKey}`) || button.closest('.grid.grid-cols-12');
         if (row) {
-            // Apply slide-out/fade-out transition
             row.style.transition = 'all 400ms cubic-bezier(0.4, 0, 0.2, 1)';
             row.style.transform = 'translateX(50px)';
             row.style.opacity = '0';
             
-            // Animate height collapse
             const height = row.offsetHeight;
             row.style.height = height + 'px';
             
@@ -315,18 +557,17 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        // Load notes jika sebelumnya sudah diisi
         const notesArea = document.getElementById('order-notes');
         if (notesArea) {
             notesArea.value = localStorage.getItem('order_notes') || '';
             
-            // Simpan otomatis ke local storage setiap kali mengetik
             notesArea.addEventListener('input', function() {
                 localStorage.setItem('order_notes', notesArea.value);
             });
         }
         
         renderCart();
+        renderYourItems();
     });
 </script>
 @endsection

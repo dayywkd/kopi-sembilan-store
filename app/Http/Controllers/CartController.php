@@ -14,8 +14,39 @@ class CartController extends Controller
      */
     public function index()
     {
+        $pastOrderItems = collect();
+
+        if (Auth::check()) {
+            $pastOrderItems = \App\Models\OrderItem::whereHas('order', function ($q) {
+                $q->where('user_id', Auth::id());
+            })->with('product')->get()->unique('product_id')->map(function ($item) {
+                $product = $item->product;
+                return [
+                    'id' => $product ? $product->id : $item->product_id,
+                    'name' => $product ? $product->name : $item->product_name,
+                    'slug' => $product ? $product->slug : '',
+                    'price' => (float) $item->price,
+                    'grind_size' => $item->grind_size ?? '100gr',
+                    'image' => $product ? $product->image_url : asset('images/hero_default.webp'),
+                ];
+            })->values();
+        } else {
+            // Fallback untuk guest: ambil 3 produk rekomendasi roastery dari DB
+            $pastOrderItems = Product::inRandomOrder()->take(3)->get()->map(function ($product) {
+                return [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'slug' => $product->slug,
+                    'price' => (float) $product->price,
+                    'grind_size' => $product->sizes[0]['size'] ?? '100gr',
+                    'image' => $product->image_url,
+                ];
+            })->values();
+        }
+
         return view('keranjang', [
             'serverCart' => $this->cartPayload($this->queryCart()->get()),
+            'pastOrderItems' => $pastOrderItems,
         ]);
     }
 

@@ -167,7 +167,7 @@
                 <div class="space-y-4 pt-6 border-t border-neutral-200 text-xs">
                     <div class="flex justify-between items-baseline py-1">
                         <span class="label-tiny text-neutral-400">{{ __trans('Telepon', 'Phone') }}</span>
-                        <a href="tel:+6285336688839" class="font-medium text-neutral-700 hover:text-black transition-colors">+62 853-3668-8839</a>
+                        <a href="tel:+628132869806" class="font-medium text-neutral-700 hover:text-black transition-colors">+62 813-2869-806</a>
                     </div>
                     <div class="flex justify-between items-baseline py-1">
                         <span class="label-tiny text-neutral-400">{{ __trans('Email', 'Email') }}</span>
@@ -211,7 +211,7 @@
     <div class="relative max-w-2xl mx-auto px-margin-mobile space-y-6 z-20">
         <h2 class="text-3xl md:text-4xl font-display font-bold text-white italic">{{ __trans('Nikmati Kopi Terbaik Hari Ini', 'Enjoy the Finest Coffee Today') }}</h2>
         <p class="text-xs text-neutral-300 leading-relaxed font-light">
-            {{ __trans('Temukan koleksi biji kopi single origin dan blend unggulan kami yang dipanggang dengan penuh kehati-hatian.', 'Discover our collection of outstanding single origin and blend coffee beans roasted with utmost care.') }}
+            {{ __trans('Temukan koleksi biji kopi single origin dan blend unggulan kami yang disangrai dengan penuh kehati-hatian.', 'Discover our collection of outstanding single origin and blend coffee beans roasted with utmost care.') }}
         </p>
         <a href="{{ route('shop') }}" class="inline-block bg-white text-black hover:bg-neutral-200 transition-all px-12 py-5 label-tiny tracking-wider font-bold">
             {{ __trans('MULAI BELANJA', 'SHOP NOW') }}

@@ -142,7 +142,7 @@
 
                 <!-- Intro Description -->
                 <p class="font-sans font-light text-sm text-neutral-600 leading-relaxed">
-                    {{ __trans('Menghadirkan keunikan rasa dengan dominasi aroma ' . strtolower($product->sensory_notes) . '. Biji kopi pilihan ini dipanggang dengan presisi tinggi di roastery kami untuk mengeluarkan keseimbangan rasa yang optimal.', 'Delivering a unique flavor profile with sensory notes of ' . strtolower($product->sensory_notes) . '. These selected coffee beans are precision roasted in our roastery to unlock their optimal flavor balance.') }}
+                    {{ __trans('Menghadirkan keunikan rasa dengan dominasi aroma ' . strtolower($product->sensory_notes) . '. Biji kopi pilihan ini disangrai dengan presisi tinggi di roastery kami untuk mengeluarkan keseimbangan rasa yang optimal.', 'Delivering a unique flavor profile with sensory notes of ' . strtolower($product->sensory_notes) . '. These selected coffee beans are precision roasted in our roastery to unlock their optimal flavor balance.') }}
                 </p>
                 
                 <!-- Selection & Action -->
@@ -179,10 +179,17 @@
                             {{ __trans('HABIS', 'SOLD OUT') }}
                         </button>
                     @else
-                        <button id="add-to-bag-btn" class="btn-primary-action group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
-                            <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">add_shopping_cart</span>
-                            <span>{{ __trans('Tambah ke Keranjang', 'Add to Bag') }}</span>
-                        </button>
+                        <div class="space-y-3">
+                            <button id="add-to-bag-btn" class="btn-primary-action group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                                <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">add_shopping_cart</span>
+                                <span>{{ __trans('Masukkan Keranjang', 'Add to Bag') }}</span>
+                            </button>
+
+                            <button id="buy-now-btn" class="flex w-full items-center justify-center gap-2.5 bg-[#121212] text-white border border-[#121212] px-5 py-5 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg transition-all duration-300 hover:bg-neutral-800 hover:scale-[1.01] active:scale-95 cursor-pointer">
+                                <span class="material-symbols-outlined text-[18px]">bolt</span>
+                                <span>{{ __trans('Belanja Langsung', 'Buy Now') }}</span>
+                            </button>
+                        </div>
                     @endif
                 </div>
 
@@ -500,10 +507,12 @@
                 
                 if (existingItem) {
                     existingItem.quantity += 1;
+                    if (!existingItem.slug) existingItem.slug = "{{ $product->slug }}";
                 } else {
                     cart.push({
                         id: {{ $product->id }},
                         name: "{{ $product->name }}",
+                        slug: "{{ $product->slug }}",
                         price: currentPrice,
                         grind_size: grindSize,
                         quantity: 1,
@@ -514,6 +523,36 @@
                 saveCart(cart);
                 const addedMsg = AppLocale === 'en' ? `"${grindSize} - {{ $product->name }}" added.` : `"${grindSize} - {{ $product->name }}" ditambahkan.`;
                 showToast(addedMsg);
+            });
+        }
+
+        const buyNowBtn = document.getElementById('buy-now-btn');
+        if (buyNowBtn) {
+            buyNowBtn.addEventListener('click', () => {
+                const grindSize = nativeSelect ? nativeSelect.value : '100gr';
+                const selectedPill = document.querySelector(`.size-pill[data-value="${grindSize}"]`);
+                const currentPrice = selectedPill ? parseInt(selectedPill.getAttribute('data-price')) : {{ (int)$product->price }};
+
+                let cart = getCart();
+                let existingItem = cart.find(item => item.id === {{ $product->id }} && item.grind_size === grindSize);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                    if (!existingItem.slug) existingItem.slug = "{{ $product->slug }}";
+                } else {
+                    cart.push({
+                        id: {{ $product->id }},
+                        name: "{{ $product->name }}",
+                        slug: "{{ $product->slug }}",
+                        price: currentPrice,
+                        grind_size: grindSize,
+                        quantity: 1,
+                        image: "{{ $product->image_url }}"
+                    });
+                }
+                
+                saveCart(cart, false);
+                window.location.href = "{{ route('checkout') }}";
             });
         }
 

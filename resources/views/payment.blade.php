@@ -697,7 +697,7 @@
         const name = '{{ $order->first_name }} {{ $order->last_name }}';
         const total = '{{ number_format($order->total_paid, 0, ",", ".") }}';
         const method = '{{ $order->payment_method }}';
-        const phoneOwner = '6285336688839';
+        const phoneOwner = '628132869806';
 
         let message = '';
         if (method !== 'QRIS') {

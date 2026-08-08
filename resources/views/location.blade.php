@@ -35,7 +35,7 @@
         <span class="label-tiny text-[#5B5B5B] block mb-3">{{ __trans('KUNJUNGI KAMI', 'VISIT US') }}</span>
         <h1 class="font-display text-4xl md:text-6xl uppercase italic text-brand-dark leading-tight">{{ __trans('Lokasi Roastery', 'Roastery Location') }}</h1>
         <p class="font-sans text-sm text-neutral-500 max-w-md mx-auto mt-4 leading-relaxed">
-            {{ __trans('Menyajikan kopi segar beraroma khas yang dipanggang langsung di Kutorejo, Tuban. Datang dan rasakan aromanya.', 'Serving freshly roasted coffee with unique aromas roasted right in Kutorejo, Tuban. Visit and experience the aroma.') }}
+            {{ __trans('Menyajikan kopi segar beraroma khas yang disangrai langsung di Kutorejo, Tuban. Datang dan rasakan aromanya.', 'Serving freshly roasted coffee with unique aromas roasted right in Kutorejo, Tuban. Visit and experience the aroma.') }}
         </p>
     </section>
 
@@ -58,8 +58,8 @@
                 <h3 class="label-tiny text-neutral-400">{{ __trans('Kontak WA', 'WhatsApp Contact') }}</h3>
                 <div class="flex items-center gap-3">
                     <span class="material-symbols-outlined text-[#000000]">call</span>
-                    <a href="https://wa.me/6285336688839" target="_blank" class="font-sans text-base font-bold text-neutral-800 hover:text-[#5B5B5B] transition-colors">
-                        085336688839
+                    <a href="https://wa.me/628132869806" target="_blank" class="font-sans text-base font-bold text-neutral-800 hover:text-[#5B5B5B] transition-colors">
+                        08132869806
                     </a>
                 </div>
             </div>
