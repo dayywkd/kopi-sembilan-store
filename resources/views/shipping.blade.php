@@ -64,7 +64,6 @@
      *   'active'  = statusIndex === faseIndex → sedang berlangsung
      *   'pending' = statusIndex < faseIndex  → belum sampai
      */
-@php
     $statusStr = (string) $order->status;
     $statusOrder = [
         'Awaiting Payment'      => 0,
