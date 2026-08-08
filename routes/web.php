@@ -77,7 +77,7 @@ Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(
     Route::get('/order/{transaction_id}/print', [AdminDashboardController::class, 'printReceipt'])->name('order.print');
     Route::get('/orders/{order}/payment-proof', [AdminDashboardController::class, 'paymentProof'])->name('order.payment-proof');
 });
-Route::middleware(['auth', 'is_admin'])->get('/admin/order/{transaction_id}/print-alias', [AdminDashboardController::class, 'printReceipt'])->name('admin.order.print');
+Route::middleware(['auth', 'is_admin'])->get('/admin/order/{transaction_id}/print-alias', [AdminDashboardController::class, 'printReceipt'])->name('admin.order.print-alias');
 
 // Halaman Legal
 Route::view('/privacy-policy', 'legal.privacy_policy')->name('legal.privacy');
