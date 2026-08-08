@@ -41,11 +41,14 @@ return [
     ],
 
     'biteship' => [
-        'api_key' => env('BITESHIP_API_KEY'),
-        'base_url' => env('BITESHIP_BASE_URL', 'https://api.biteship.com/v1'),
-        'mock' => env('BITESHIP_MOCK', false),
-        'origin_postal_code' => env('BITESHIP_ORIGIN_POSTAL_CODE', '62311'),
-        'origin_area_id' => env('BITESHIP_ORIGIN_AREA_ID', 'IDNP3523011001'),
+        'api_key'             => env('BITESHIP_API_KEY'),
+        'base_url'            => env('BITESHIP_BASE_URL', 'https://api.biteship.com/v1'),
+        'mock'                => env('BITESHIP_MOCK', false),
+        'origin_postal_code'  => env('BITESHIP_ORIGIN_POSTAL_CODE', '62311'),
+        'origin_area_id'      => env('BITESHIP_ORIGIN_AREA_ID', ''),
+        'origin_name'         => env('BITESHIP_ORIGIN_NAME', 'Toko Kopi Sembilan'),
+        'origin_phone'        => env('BITESHIP_ORIGIN_PHONE', '085336688839'),
+        'origin_address'      => env('BITESHIP_ORIGIN_ADDRESS', 'Kutorejo, Kec. Tuban, Kabupaten Tuban, Jawa Timur 62311'),
     ],
 
 ];
