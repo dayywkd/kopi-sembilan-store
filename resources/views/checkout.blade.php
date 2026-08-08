@@ -1164,9 +1164,112 @@
             orderNotesInput.value = localStorage.getItem('order_notes') || '';
         }
 
+        // --- SISTEM OTOMATIS SIMPAN & PULIHKAN DRAFT CHECKOUT FORM (SESSIONSTORAGE) ---
+        const DRAFT_KEY = 'checkout_form_draft';
+
+        function saveFormDraft() {
+            const draft = {
+                first_name: document.getElementById('first-name')?.value || '',
+                last_name: document.getElementById('last-name')?.value || '',
+                email: document.getElementById('email')?.value || '',
+                phone: document.getElementById('phone')?.value || '',
+                address: document.getElementById('address')?.value || '',
+                area_search: document.getElementById('area-search')?.value || '',
+                biteship_area_id: document.getElementById('biteship-area-id')?.value || '',
+                biteship_area_name: document.getElementById('biteship-area-name')?.value || '',
+                city: document.getElementById('city')?.value || '',
+                postal_code: document.getElementById('postal-code')?.value || '',
+                courier: document.getElementById('courier')?.value || '',
+                shipping_service: document.getElementById('shipping_service')?.value || '',
+                shipping_cost: document.getElementById('shipping_cost')?.value || '',
+                coupon_code: document.getElementById('coupon_code')?.value || '',
+                delivery_method: document.querySelector('input[name="delivery_method"]:checked')?.value || 'shipping',
+                payment_method: document.querySelector('input[name="payment"]:checked')?.value || 'Bank Transfer'
+            };
+            try {
+                sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+            } catch (e) {}
+        }
+
+        function restoreFormDraft() {
+            try {
+                const raw = sessionStorage.getItem(DRAFT_KEY);
+                if (!raw) return;
+                const draft = JSON.parse(raw);
+                if (!draft) return;
+
+                if (draft.first_name && document.getElementById('first-name') && !document.getElementById('first-name').value) {
+                    document.getElementById('first-name').value = draft.first_name;
+                }
+                if (draft.last_name && document.getElementById('last-name') && !document.getElementById('last-name').value) {
+                    document.getElementById('last-name').value = draft.last_name;
+                }
+                if (draft.email && document.getElementById('email') && !document.getElementById('email').value) {
+                    document.getElementById('email').value = draft.email;
+                }
+                if (draft.phone && document.getElementById('phone') && (!document.getElementById('phone').value || document.getElementById('phone').value === '')) {
+                    document.getElementById('phone').value = draft.phone;
+                }
+                if (draft.address && document.getElementById('address') && (!document.getElementById('address').value || document.getElementById('address').value === '')) {
+                    document.getElementById('address').value = draft.address;
+                }
+                if (draft.coupon_code && document.getElementById('coupon_code')) {
+                    document.getElementById('coupon_code').value = draft.coupon_code;
+                }
+
+                if (draft.delivery_method) {
+                    const radio = document.querySelector(`input[name="delivery_method"][value="${draft.delivery_method}"]`);
+                    if (radio) {
+                        radio.checked = true;
+                        if (typeof toggleDeliveryMethod === 'function') {
+                            toggleDeliveryMethod(draft.delivery_method);
+                        }
+                    }
+                }
+
+                if (draft.payment_method) {
+                    const payRadio = document.querySelector(`input[name="payment"][value="${draft.payment_method}"]`);
+                    if (payRadio) {
+                        payRadio.checked = true;
+                        if (typeof updatePaymentSelectionUI === 'function') {
+                            updatePaymentSelectionUI();
+                        }
+                    }
+                }
+
+                if (draft.delivery_method === 'shipping' && draft.biteship_area_id && draft.biteship_area_name) {
+                    if (document.getElementById('area-search')) document.getElementById('area-search').value = draft.area_search || draft.biteship_area_name;
+                    if (document.getElementById('biteship-area-id')) document.getElementById('biteship-area-id').value = draft.biteship_area_id;
+                    if (document.getElementById('biteship-area-name')) document.getElementById('biteship-area-name').value = draft.biteship_area_name;
+                    if (document.getElementById('city')) document.getElementById('city').value = draft.city;
+                    if (document.getElementById('postal-code')) document.getElementById('postal-code').value = draft.postal_code;
+
+                    if (typeof calculateShippingRates === 'function') {
+                        setTimeout(() => {
+                            calculateShippingRates(draft.biteship_area_id, draft.postal_code);
+                        }, 400);
+                    }
+                }
+            } catch (e) {
+                console.error('Error restoring checkout draft:', e);
+            }
+        }
+
+        function clearFormDraft() {
+            try {
+                sessionStorage.removeItem(DRAFT_KEY);
+            } catch (e) {}
+        }
+
+        // Jalankan restore saat pertama dimuat
+        restoreFormDraft();
+
         // Tangkap event submit untuk menyalin cart data ke input tersembunyi
         const form = document.getElementById('checkout-form');
         if (form) {
+            form.addEventListener('input', saveFormDraft);
+            form.addEventListener('change', saveFormDraft);
+
             form.addEventListener('submit', function(e) {
                 if (!validatePhoneInput()) {
                     e.preventDefault();
@@ -1209,6 +1312,9 @@
                 }
                 
                 document.getElementById('cart-data-input').value = JSON.stringify(cart);
+
+                // Hapus draft jika form berhasil disubmit
+                clearFormDraft();
             });
         }
 
