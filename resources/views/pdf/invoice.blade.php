@@ -261,17 +261,18 @@
             <td style="text-align: right;">
                 <h1 class="invoice-title">INVOICE</h1>
                 <div class="invoice-number">#{{ $order->transaction_id }}</div>
-                <div class="invoice-date">Tanggal: {{ $order->created_at->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</div>
+                <div class="invoice-date">Tanggal: {{ $order->created_at ? $order->created_at->timezone('Asia/Jakarta')->format('d M Y, H:i') : now()->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</div>
                 
                 @php
-                    $badgeText = match($order->status) {
+                    $statusVal = $order->status ?? 'Awaiting Payment';
+                    $badgeText = match($statusVal) {
                         'Awaiting Payment'      => 'BELUM DIBAYAR',
                         'Awaiting Verification' => 'MENUNGGU VERIFIKASI',
                         'Paid'                  => 'DIBAYAR',
                         'Packing'               => 'DIKEMAS',
                         'Shipped'               => 'DIKIRIM',
                         'Delivered'             => 'SELESAI',
-                        default                 => strtoupper($order->status),
+                        default                 => strtoupper($statusVal),
                     };
                 @endphp
                 <div class="status-badge-container">
@@ -296,14 +297,14 @@
             <td style="padding-left: 8pt;">
                 <div class="info-box">
                     <div class="info-label">Ditagihkan Kepada</div>
-                    <div class="info-name">{{ trim($order->first_name . ' ' . $order->last_name) }}</div>
-                    <div class="info-detail">Email: {{ $order->email }}</div>
-                    <div class="info-detail">Metode Pembayaran: <strong>{{ $order->payment_method }}</strong></div>
+                    <div class="info-name">{{ trim(($order->first_name ?? '') . ' ' . ($order->last_name ?? '')) ?: 'Pelanggan' }}</div>
+                    <div class="info-detail">Email: {{ $order->email ?? '-' }}</div>
+                    <div class="info-detail">Metode Pembayaran: <strong>{{ $order->payment_method ?? '-' }}</strong></div>
                     <div class="info-detail">Kurir / Pengiriman: <strong>{{ $order->shipping_service ?: ($order->courier ?: 'Ambil di Toko (Local Pickup)') }}</strong></div>
                     <div class="info-detail address-divider">
                         <strong>Alamat Tujuan:</strong><br>
-                        {{ $order->shipping_address }}<br>
-                        {{ $order->city }}{{ $order->postal_code ? ', ' . $order->postal_code : '' }}
+                        {{ $order->shipping_address ?? '-' }}<br>
+                        {{ $order->city ?? '' }}{{ !empty($order->postal_code) ? ', ' . $order->postal_code : '' }}
                     </div>
                 </div>
             </td>
@@ -326,12 +327,12 @@
             <tr>
                 <td style="color: #888888;">{{ $index + 1 }}</td>
                 <td>
-                    <div class="product-title">{{ $item->product_name }}</div>
-                    <div class="product-meta">Ukuran Gilingan / Profil: {{ $item->grind_size }}</div>
+                    <div class="product-title">{{ $item->product_name ?? 'Produk' }}</div>
+                    <div class="product-meta">Ukuran Gilingan / Profil: {{ $item->grind_size ?? '-' }}</div>
                 </td>
-                <td class="text-center" style="font-weight: 700;">{{ $item->quantity }}</td>
-                <td class="text-right">Rp {{ number_format($item->price, 0, ',', '.') }}</td>
-                <td class="text-right" style="font-weight: 700;">Rp {{ number_format($item->price * $item->quantity, 0, ',', '.') }}</td>
+                <td class="text-center" style="font-weight: 700;">{{ $item->quantity ?? 1 }}</td>
+                <td class="text-right">Rp {{ number_format((float)($item->price ?? 0), 0, ',', '.') }}</td>
+                <td class="text-right" style="font-weight: 700;">Rp {{ number_format((float)(($item->price ?? 0) * ($item->quantity ?? 1)), 0, ',', '.') }}</td>
             </tr>
             @endforeach
         </tbody>
@@ -350,23 +351,23 @@
                 <table class="totals-box">
                     <tr>
                         <td class="label">Subtotal Produk</td>
-                        <td class="value">Rp {{ number_format($order->subtotal, 0, ',', '.') }}</td>
+                        <td class="value">Rp {{ number_format((float)($order->subtotal ?? 0), 0, ',', '.') }}</td>
                     </tr>
                     <tr>
                         <td class="label">Ongkos Kirim</td>
                         <td class="value">
-                            {{ $order->shipping_cost == 0 ? 'GRATIS' : 'Rp ' . number_format($order->shipping_cost, 0, ',', '.') }}
+                            {{ (float)($order->shipping_cost ?? 0) == 0 ? 'GRATIS' : 'Rp ' . number_format((float)($order->shipping_cost ?? 0), 0, ',', '.') }}
                         </td>
                     </tr>
-                    @if ($order->discount_amount > 0)
+                    @if ((float)($order->discount_amount ?? 0) > 0)
                     <tr>
                         <td class="label" style="color: #25d366;">Diskon Promo</td>
-                        <td class="value" style="color: #25d366;">-Rp {{ number_format($order->discount_amount, 0, ',', '.') }}</td>
+                        <td class="value" style="color: #25d366;">-Rp {{ number_format((float)($order->discount_amount ?? 0), 0, ',', '.') }}</td>
                     </tr>
                     @endif
                     <tr class="grand-total">
                         <td class="label">Total Bayar</td>
-                        <td class="value">Rp {{ number_format($order->total_paid, 0, ',', '.') }}</td>
+                        <td class="value">Rp {{ number_format((float)($order->total_paid ?? 0), 0, ',', '.') }}</td>
                     </tr>
                 </table>
             </td>

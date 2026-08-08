@@ -524,7 +524,15 @@
                     <div>
                         <span class="label-tiny text-neutral-400 block mb-2 font-bold">Ongkir</span>
                         <span class="font-semibold text-neutral-800">
-                            {{ $order->shipping_cost == 0 ? 'GRATIS' : 'Rp. ' . number_format($order->shipping_cost, 0, ',', '.') }}
+                            @if ($order->shipping_cost == 0)
+                                @if ($isPickupOrder)
+                                    GRATIS (Ambil di Toko)
+                                @else
+                                    <span class="text-emerald-700 font-bold">GRATIS (Promo Bebas Ongkir)</span>
+                                @endif
+                            @else
+                                Rp. {{ number_format($order->shipping_cost, 0, ',', '.') }}
+                            @endif
                         </span>
                     </div>
                     <div>

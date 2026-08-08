@@ -420,15 +420,38 @@ class OrderController extends Controller
     {
         $order = Order::with('items')->where('uuid', $uuid)->firstOrFail();
 
+        // Pastikan direktori storage/fonts tersedia untuk cache Dompdf
+        $fontDir = storage_path('fonts');
+        if (!file_exists($fontDir)) {
+            @mkdir($fontDir, 0755, true);
+        }
+
         $logoPath = public_path('images/logo_toko_kopi_9.png');
         $logoBase64 = file_exists($logoPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath)) : '';
 
-        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.invoice', compact('order', 'logoBase64'));
-        $pdf->setPaper('a4', 'portrait');
+        try {
+            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.invoice', compact('order', 'logoBase64'));
+            $pdf->setPaper('a4', 'portrait');
+            $pdf->setOption([
+                'fontDir' => $fontDir,
+                'fontCache' => $fontDir,
+                'isRemoteEnabled' => true,
+                'isHtml5ParserEnabled' => true,
+                'chroot' => realpath(base_path()),
+            ]);
 
-        $filename = 'invoice-' . strtolower($order->transaction_id) . '.pdf';
+            $filename = 'invoice-' . strtolower($order->transaction_id) . '.pdf';
 
-        return $pdf->download($filename);
+            return $pdf->download($filename);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Invoice PDF generation exception: ' . $e->getMessage(), [
+                'uuid' => $uuid,
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            // Fallback: Jika PDF engine bermasalah di server, tampilkan invoice versi HTML siap cetak
+            return response()->view('pdf.invoice', compact('order', 'logoBase64'));
+        }
     }
 
     public function showTrackingForm()

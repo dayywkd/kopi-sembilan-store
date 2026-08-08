@@ -57,8 +57,10 @@
             <div class="flex justify-between text-gray-600">
                 <span>Ongkos Kirim:</span>
                 <span>
-                    @if($record->courier === 'pickup' || (int)$record->shipping_cost === 0)
+                    @if($record->courier === 'pickup' || str_contains(strtolower($record->shipping_address ?? ''), 'ambil di toko'))
                         <span class="text-emerald-600 font-semibold">Gratis (Ambil di Toko)</span>
+                    @elseif((int)$record->shipping_cost === 0)
+                        <span class="text-emerald-600 font-semibold">Gratis (Promo Bebas Ongkir)</span>
                     @else
                         Rp {{ number_format((int)$record->shipping_cost, 0, ',', '.') }}
                     @endif
