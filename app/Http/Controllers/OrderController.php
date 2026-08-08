@@ -410,8 +410,11 @@ class OrderController extends Controller
         return redirect()->route('order.tracking', $uuid);
     }
 
-    public function downloadInvoice($uuid)
+    public function downloadInvoice($uuid, Request $request)
     {
+        @ini_set('memory_limit', '256M');
+        @ini_set('max_execution_time', '120');
+
         $order = Order::with('items')->where('uuid', $uuid)->firstOrFail();
 
         // Pastikan direktori storage/fonts tersedia untuk cache Dompdf
@@ -423,18 +426,27 @@ class OrderController extends Controller
         $logoPath = public_path('images/logo_toko_kopi_9.png');
         $logoBase64 = file_exists($logoPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath)) : '';
 
+        // Jika user minta versi tampilan HTML siap cetak
+        if ($request->has('view') || $request->has('print')) {
+            return response()->view('pdf.invoice', compact('order', 'logoBase64'));
+        }
+
         try {
             $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.invoice', compact('order', 'logoBase64'));
             $pdf->setPaper('a4', 'portrait');
-            $pdf->setOption([
-                'fontDir' => $fontDir,
-                'fontCache' => $fontDir,
-                'isRemoteEnabled' => true,
-                'isHtml5ParserEnabled' => true,
-                'chroot' => realpath(base_path()),
-            ]);
+            
+            // Set options satu per satu untuk kompatibilitas penuh Dompdf
+            $pdf->setOption('fontDir', $fontDir);
+            $pdf->setOption('fontCache', $fontDir);
+            $pdf->setOption('isRemoteEnabled', true);
+            $pdf->setOption('isHtml5ParserEnabled', true);
+            $pdf->setOption('chroot', realpath(base_path()));
 
             $filename = 'invoice-' . strtolower($order->transaction_id) . '.pdf';
+
+            if ($request->has('stream')) {
+                return $pdf->stream($filename);
+            }
 
             return $pdf->download($filename);
         } catch (\Throwable $e) {
@@ -443,7 +455,7 @@ class OrderController extends Controller
                 'trace' => $e->getTraceAsString()
             ]);
 
-            // Fallback: Jika PDF engine bermasalah di server, tampilkan invoice versi HTML siap cetak
+            // Fallback: Tampilkan invoice versi HTML siap cetak jika PDF engine bermasalah
             return response()->view('pdf.invoice', compact('order', 'logoBase64'));
         }
     }
