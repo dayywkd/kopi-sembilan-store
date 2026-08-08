@@ -223,6 +223,30 @@ class OrderResource extends Resource
                     ])
             ])
             ->actions([
+                Tables\Actions\Action::make('createBiteshipOrder')
+                    ->label('Kirim via Biteship')
+                    ->icon('heroicon-o-truck')
+                    ->color('success')
+                    ->visible(fn (Order $record): bool => $record->courier !== 'pickup' && empty($record->biteship_order_id))
+                    ->requiresConfirmation()
+                    ->modalHeading(fn (Order $record) => 'Buat Order Pengiriman Biteship - #' . $record->transaction_id)
+                    ->modalDescription('Tindakan ini akan mendaftarkan pengiriman ke API Biteship dan mengambil nomor resi kurir secara otomatis.')
+                    ->action(function (Order $record) {
+                        $result = \App\Services\BiteshipService::createOrder($record);
+                        if ($result['success']) {
+                            \Filament\Notifications\Notification::make()
+                                ->title('Pengiriman Biteship Berhasil!')
+                                ->body($result['message'])
+                                ->success()
+                                ->send();
+                        } else {
+                            \Filament\Notifications\Notification::make()
+                                ->title('Gagal Membuat Order Biteship')
+                                ->body($result['message'])
+                                ->danger()
+                                ->send();
+                        }
+                    }),
                 Tables\Actions\Action::make('printReceipt')
                     ->label('Cetak Resi')
                     ->icon('heroicon-o-printer')

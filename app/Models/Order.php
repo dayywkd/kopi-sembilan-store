@@ -59,6 +59,15 @@ class Order extends Model
 
         static::updated(function ($order) {
             if ($order->isDirty('status')) {
+                // Otomatis buat pengiriman Biteship & dapatkan resi saat status berubah menjadi Paid, Packing, atau Shipped
+                if (in_array($order->status, ['Paid', 'Packing', 'Shipped']) && empty($order->biteship_order_id) && $order->courier !== 'pickup') {
+                    try {
+                        \App\Services\BiteshipService::createOrder($order);
+                    } catch (\Exception $e) {
+                        \Illuminate\Support\Facades\Log::error('Gagal membuat pengiriman otomatis Biteship #' . $order->transaction_id . ': ' . $e->getMessage());
+                    }
+                }
+
                 try {
                     \Illuminate\Support\Facades\Mail::to($order->email)
                         ->send(new \App\Mail\OrderStatusChanged($order));
