@@ -198,12 +198,6 @@ class OrderController extends Controller
                 // Jika berhasil diverifikasi, gunakan verified cost, jika gagal, gunakan cost dari request
                 $shippingCost = $verifiedCost !== null ? $verifiedCost : (float) $request->shipping_cost;
 
-                // Terapkan Free Shipping Threshold
-                $shippingThreshold = (int) Setting::getValue('shipping_threshold', 500000);
-                if ($subtotal >= $shippingThreshold) {
-                    $shippingCost = 0;
-                }
-
                 if ($shippingCost < 0) {
                     $shippingCost = 0;
                 }
