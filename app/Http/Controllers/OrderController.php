@@ -115,7 +115,7 @@ class OrderController extends Controller
 
             if (!$isPickup) {
                 if (config('services.biteship.mock', false)) {
-                    $mockCosts = $this->getMockCosts($request->courier);
+                    $mockCosts = $this->getMockCosts($request->courier, $totalWeight);
                     foreach ($mockCosts as $c) {
                         if (strtolower($c['service']) === strtolower($request->shipping_service)) {
                             $verifiedCost = (float) $c['price'];
@@ -594,19 +594,33 @@ class OrderController extends Controller
     public function calculateShipping(Request $request)
     {
         $request->validate([
-            'biteship_area_id' => 'nullable|string|max:100',
-            'destination_postal_code' => 'required|string|max:10',
-            'cart_data' => 'required|string',
+            'biteship_area_id' => ['nullable', 'string'],
+            'destination_postal_code' => ['nullable', 'string'],
+            'cart_data' => ['required', 'string'],
         ]);
 
         if (config('services.biteship.mock', false)) {
+            $cartData = json_decode($request->cart_data, true) ?? [];
+            $totalWeight = 0;
+            foreach ($cartData as $item) {
+                $product = Product::find($item['id'] ?? null);
+                if ($product) {
+                    $selectedSize = $item['grind_size'] ?? '100gr';
+                    $quantity = (int) ($item['quantity'] ?? 1);
+                    $totalWeight += $this->parseWeightInGrams($selectedSize) * $quantity;
+                }
+            }
+            if ($totalWeight <= 0) {
+                $totalWeight = 1000;
+            }
+
             $couriers = Courier::where('is_active', true)->pluck('code')->toArray();
             if (empty($couriers)) {
                 $couriers = ['jne', 'jnt', 'sicepat'];
             }
             $rates = [];
             foreach ($couriers as $courier) {
-                $mockCosts = $this->getMockCosts($courier);
+                $mockCosts = $this->getMockCosts($courier, $totalWeight);
                 foreach ($mockCosts as $c) {
                     $rates[] = [
                         'courier' => $courier,
@@ -673,21 +687,40 @@ class OrderController extends Controller
         }
 
         try {
-            $destPostalCode = (int) $request->destination_postal_code;
-            $originPostalCode = 62311; // Kode pos toko (Tuban)
+            $destPostalCode = preg_replace('/[^0-9]/', '', (string) $request->destination_postal_code);
+            
+            // Ekstraksi kode pos 5 digit dari area ID atau data request jika tersedia
+            if (empty($destPostalCode) && !empty($request->biteship_area_id)) {
+                if (preg_match('/\b\d{5}\b/', $request->biteship_area_id, $matches)) {
+                    $destPostalCode = $matches[0];
+                }
+            }
+
+            if (empty($destPostalCode)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Kode pos tujuan belum diisi. Silakan pilih wilayah dari daftar pencarian.'
+                ]);
+            }
+
+            $originPostalCode = (int) config('services.biteship.origin_postal_code', 62311);
 
             $activeCouriers = Courier::where('is_active', true)->pluck('code')->implode(',');
             if (empty($activeCouriers)) {
-                $activeCouriers = 'jne,jnt';
+                $activeCouriers = 'jne,jnt,sicepat';
             }
-            $response = Http::withHeaders([
-                'authorization' => $apiKey
-            ])->post($endpoint, [
+
+            // Gunakan origin_postal_code & destination_postal_code yang dinamis & aman dari config/request
+            $biteshipBody = [
                 'origin_postal_code' => $originPostalCode,
-                'destination_postal_code' => $destPostalCode,
+                'destination_postal_code' => (int) $destPostalCode,
                 'couriers' => $activeCouriers,
                 'items' => $items,
-            ]);
+            ];
+
+            $response = Http::withHeaders([
+                'authorization' => $apiKey
+            ])->post($endpoint, $biteshipBody);
 
             if ($response->successful()) {
                 $data = $response->json();
@@ -764,23 +797,24 @@ class OrderController extends Controller
     /**
      * Data mock biaya pengiriman Biteship untuk development.
      */
-    private function getMockCosts($courier)
+    private function getMockCosts($courier, $totalWeight = 1000)
     {
+        $weightKg = max(1, (int) ceil($totalWeight / 1000));
         $courier = strtolower($courier);
         if ($courier === 'jne') {
             return [
-                ['service' => 'REG', 'price' => 15000],
-                ['service' => 'OKE', 'price' => 12000],
+                ['service' => 'REG', 'price' => 15000 * $weightKg],
+                ['service' => 'OKE', 'price' => 12000 * $weightKg],
             ];
         } elseif ($courier === 'jnt') {
             return [
-                ['service' => 'EZ', 'price' => 14000],
-                ['service' => 'ECO', 'price' => 11000],
+                ['service' => 'EZ', 'price' => 14000 * $weightKg],
+                ['service' => 'ECO', 'price' => 11000 * $weightKg],
             ];
         } elseif ($courier === 'sicepat') {
             return [
-                ['service' => 'SIUNTUNG', 'price' => 13000],
-                ['service' => 'HALU', 'price' => 10000],
+                ['service' => 'SIUNTUNG', 'price' => 13000 * $weightKg],
+                ['service' => 'HALU', 'price' => 10000 * $weightKg],
             ];
         }
         return [];

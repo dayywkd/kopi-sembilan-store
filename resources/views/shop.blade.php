@@ -57,7 +57,7 @@
                 {{ __trans('Koleksi Biji Kopi.', 'Coffee Bean Collection.') }}
             </h1>
             <p class="text-neutral-500 text-sm max-w-xl mx-auto font-light leading-relaxed">
-                {{ __trans('Dikurasi dan dipanggang secara presisi dengan standar SCA Certified Roastery di Tuban, Jawa Timur.', 'Curated and precisely roasted to SCA Certified Roastery standards in Tuban, East Java.') }}
+                {{ __trans('Dikurasi dan disangrai secara presisi dengan standar SCA Certified Roastery di Tuban, Jawa Timur.', 'Curated and precisely roasted to SCA Certified Roastery standards in Tuban, East Java.') }}
             </p>
         </div>
 

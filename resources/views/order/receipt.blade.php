@@ -278,7 +278,7 @@
                     <div class="receipt-address">
                         Jl. Pemuda Kutorejo Gg. II No.230, Kutorejo, Kec. Tuban, Kabupaten Tuban, Jawa Timur 62311
                         <br>
-                        WA: 085336688839
+                        WA: 08132869806
                     </div>
                 </div>
                 

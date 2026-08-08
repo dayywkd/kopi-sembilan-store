@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ulasan Pelanggan | Toko Kopi Sembilan')
+@section('title', __trans('Ulasan Pelanggan | Toko Kopi Sembilan', 'Customer Reviews | Toko Kopi Sembilan'))
 
 @section('styles')
 <style>
@@ -31,10 +31,10 @@
     
     {{-- Hero Header --}}
     <section class="px-margin-mobile md:px-margin-desktop py-16 text-center max-w-container-max mx-auto border-b border-[#E5E7EB] mb-16 reveal">
-        <span class="label-tiny text-[#5B5B5B] block mb-3">TESTIMONI</span>
-        <h1 class="font-display text-4xl md:text-6xl uppercase italic text-brand-dark leading-tight">Ulasan Pelanggan</h1>
+        <span class="label-tiny text-[#5B5B5B] block mb-3">{{ __trans('TESTIMONI', 'TESTIMONIALS') }}</span>
+        <h1 class="font-display text-4xl md:text-6xl uppercase italic text-brand-dark leading-tight">{{ __trans('Ulasan Pelanggan', 'Customer Reviews') }}</h1>
         <p class="font-sans text-sm text-neutral-500 max-w-md mx-auto mt-4 leading-relaxed">
-            Temukan pendapat tulus dari para pelanggan setia kami tentang cita rasa kopi terbaik dari Roastery Toko Kopi Sembilan.
+            {{ __trans('Temukan pendapat tulus dari para pelanggan setia kami tentang cita rasa kopi terbaik dari Roastery Toko Kopi Sembilan.', 'Discover honest feedback from our loyal customers about the finest coffee flavors from Toko Kopi Sembilan Roastery.') }}
         </p>
     </section>
 
@@ -43,7 +43,7 @@
         @if($reviews->isEmpty())
             <div class="text-center py-20 border border-dashed border-[#E5E7EB] bg-brand-cream/10">
                 <span class="material-symbols-outlined text-neutral-300 text-5xl">rate_review</span>
-                <p class="font-sans text-sm text-neutral-500 mt-4">Belum ada ulasan terverifikasi saat ini.</p>
+                <p class="font-sans text-sm text-neutral-500 mt-4">{{ __trans('Belum ada ulasan terverifikasi saat ini.', 'No verified reviews available at this time.') }}</p>
             </div>
         @else
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -62,7 +62,7 @@
                             
                             {{-- Comment --}}
                             <p class="font-sans text-sm text-neutral-700 leading-relaxed italic">
-                                "{{ $review->comment ?? 'Tidak ada komentar tertulis.' }}"
+                                "{{ $review->comment ?? __trans('Tidak ada komentar tertulis.', 'No written comment provided.') }}"
                             </p>
                         </div>
                         

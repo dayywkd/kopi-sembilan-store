@@ -376,7 +376,7 @@
     <!-- Footer -->
     <div class="footer">
         <div class="footer-title">TOKO KOPI SEMBILAN — SPECIALTY COFFEE ROASTERY</div>
-        <div class="footer-text">Kutorejo, Tuban, Jawa Timur · Website Resmi: www.tokokopisembilan.com · WA: +62 853-3668-8839</div>
+        <div class="footer-text">Kutorejo, Tuban, Jawa Timur · Website Resmi: www.tokokopisembilan.com · WA: +62 813-2869-806</div>
         <div class="footer-text" style="margin-top: 3pt; font-size: 7pt; color: #aaaaaa;">Dokumen ini diterbitkan secara elektronik oleh Toko Kopi Sembilan dan sah tanpa tanda tangan basah.</div>
     </div>
 

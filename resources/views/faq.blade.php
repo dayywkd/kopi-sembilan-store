@@ -72,7 +72,7 @@
                 ],
                 [
                     'q' => __trans('Apakah biji kopi di sini fresh roasted?', 'Are the coffee beans freshly roasted?'),
-                    'a' => __trans('Ya, kami menerapkan sistem fresh roast. Semua pesanan biji kopi akan dipanggang dan dikemas secara khusus oleh tim roaster kami setelah pembayaran Anda terverifikasi, untuk memastikan aroma dan kesegaran rasa terbaik tetap terjaga.', 'Yes, we practice fresh roasting. All coffee bean orders are roasted and packed specially by our roastery team after your payment is verified to ensure peak aroma and flavor freshness.')
+                    'a' => __trans('Ya, kami menerapkan sistem fresh roast. Semua pesanan biji kopi akan disangrai dan dikemas secara khusus oleh tim roaster kami setelah pembayaran Anda terverifikasi, untuk memastikan aroma dan kesegaran rasa terbaik tetap terjaga.', 'Yes, we practice fresh roasting. All coffee bean orders are roasted and packed specially by our roastery team after your payment is verified to ensure peak aroma and flavor freshness.')
                 ],
                 [
                     'q' => __trans('Apakah Toko Kopi Sembilan melayani pengiriman luar negeri (International Shipping)?', 'Does Toko Kopi Sembilan offer international shipping?'),
@@ -126,7 +126,7 @@
                 </p>
             </div>
             <div>
-                <a href="https://wa.me/6285336688839?text=Halo%20Toko%20Kopi%20Sembilan%2C%20saya%20ingin%20bertanya%20mengenai..." 
+                <a href="https://wa.me/628132869806?text=Halo%20Toko%20Kopi%20Sembilan%2C%20saya%20ingin%20bertanya%20mengenai..." 
                    target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-3 bg-[#25D366] text-white hover:bg-[#128C7E] font-bold text-xs uppercase tracking-widest px-8 py-4 transition-all duration-300 active:scale-[0.98]">
                     <svg class="fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24">

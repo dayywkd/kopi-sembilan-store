@@ -264,7 +264,7 @@
                 </button>
 
                 <!-- Contact Us Direct WhatsApp Link -->
-                <a href="https://wa.me/6285336688839?text=Halo%20Toko%20Kopi%20Sembilan,%20saya%20ingin%20bertanya%20mengenai%20pesanan%20saat%20maintenance" 
+                <a href="https://wa.me/628132869806?text=Halo%20Toko%20Kopi%20Sembilan,%20saya%20ingin%20bertanya%20mengenai%20pesanan%20saat%20maintenance" 
                    target="_blank" rel="noopener noreferrer"
                    class="group flex w-full sm:w-auto flex-1 items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
                     <svg class="fill-current text-[#121212] transition-colors duration-300 group-hover:text-white group-hover:scale-110" style="width:18px;height:18px;" viewBox="0 0 24 24">

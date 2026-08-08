@@ -28,6 +28,7 @@ class Order extends Model
         'status',
         'biteship_area_id',
         'biteship_area_name',
+        'biteship_order_id',
         'tracking_number',
         'tracking_events',
         'tracking_synced_at',

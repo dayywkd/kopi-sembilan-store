@@ -48,6 +48,7 @@ Route::get('/api/cities', [OrderController::class, 'getCities']);
 Route::post('/api/shipping-cost', [OrderController::class, 'calculateShipping']);
 Route::get('/api/biteship/search-areas', [OrderController::class, 'searchAreas']);
 Route::post('/api/validate-coupon', [OrderController::class, 'validateCoupon']);
+Route::match(['get', 'post'], '/api/webhooks/biteship', [\App\Http\Controllers\BiteshipWebhookController::class, 'handle'])->name('biteship.webhook');
 
 // Autentikasi Kustom
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -76,6 +77,7 @@ Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(
     Route::get('/order/{transaction_id}/print', [AdminDashboardController::class, 'printReceipt'])->name('order.print');
     Route::get('/orders/{order}/payment-proof', [AdminDashboardController::class, 'paymentProof'])->name('order.payment-proof');
 });
+Route::middleware(['auth', 'is_admin'])->get('/admin/order/{transaction_id}/print-alias', [AdminDashboardController::class, 'printReceipt'])->name('admin.order.print');
 
 // Halaman Legal
 Route::view('/privacy-policy', 'legal.privacy_policy')->name('legal.privacy');
