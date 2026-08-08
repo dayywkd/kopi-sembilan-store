@@ -11,6 +11,7 @@ abstract class OrderStatus extends State
     {
         return parent::config()
             ->default(AwaitingPayment::class)
+            ->ignoreSameState()
             // Awaiting Payment -> Awaiting Verification, Paid, Cancelled
             ->allowTransition(AwaitingPayment::class, AwaitingVerification::class)
             ->allowTransition(AwaitingPayment::class, Paid::class)

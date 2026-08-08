@@ -360,7 +360,7 @@ class OrderController extends Controller
     {
         $order = Order::where('uuid', $uuid)->firstOrFail();
 
-        if (!in_array($order->status, ['Awaiting Payment', 'Awaiting Verification'], true)) {
+        if (!in_array((string) $order->status, ['Awaiting Payment', 'Awaiting Verification'])) {
             throw ValidationException::withMessages([
                 'payment_proof' => __trans(
                     'Bukti pembayaran tidak dapat diubah karena pesanan sudah diproses.',
@@ -400,7 +400,7 @@ class OrderController extends Controller
         $order = Order::where('uuid', $uuid)->firstOrFail();
 
         // Hanya ubah status jika saat ini masih Awaiting Payment
-        if ($order->status === 'Awaiting Payment') {
+        if ((string) $order->status === 'Awaiting Payment') {
             $order->update([
                 'status' => 'Awaiting Verification'
             ]);
@@ -945,7 +945,7 @@ class OrderController extends Controller
     {
         $order = Order::where('uuid', $uuid)->firstOrFail();
         
-        if ($order->status === 'Shipped') {
+        if ((string) $order->status === 'Shipped') {
             $order->update([
                 'status' => 'Delivered'
             ]);

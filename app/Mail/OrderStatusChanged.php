@@ -30,7 +30,7 @@ class OrderStatusChanged extends Mailable
     {
         $subject = 'Update Pesanan #' . $this->order->transaction_id;
         
-        switch ($this->order->status) {
+        switch ((string) $this->order->status) {
             case 'Paid':
                 $subject = 'Pembayaran Diterima - Pesanan #' . $this->order->transaction_id;
                 break;
