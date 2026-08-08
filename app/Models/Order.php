@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use App\States\Order\OrderStatus;
+use App\States\Order\Shipped as ShippedState;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\ModelStates\HasStates;
 
 class Order extends Model
 {
-    use HasFactory;
+    use HasFactory, HasStates;
 
     protected $fillable = [
         'uuid',
@@ -42,6 +45,7 @@ class Order extends Model
     ];
 
     protected $casts = [
+        'status' => OrderStatus::class,
         'tracking_events' => 'array',
         'tracking_synced_at' => 'datetime',
         'payment_proof_uploaded_at' => 'datetime',
@@ -59,8 +63,13 @@ class Order extends Model
 
         static::updated(function ($order) {
             if ($order->isDirty('status')) {
-                // Otomatis buat pengiriman Biteship & dapatkan resi saat status berubah menjadi Paid, Packing, atau Shipped
-                if (in_array($order->status, ['Paid', 'Packing', 'Shipped']) && empty($order->biteship_order_id) && $order->courier !== 'pickup') {
+                // Ambil nilai status sebagai string (state object atau string mentah)
+                $statusValue = $order->status instanceof OrderStatus
+                    ? (string) $order->status
+                    : (string) $order->status;
+
+                // Otomatis buat pengiriman Biteship & dapatkan resi HANYA saat status berubah menjadi Shipped
+                if ($statusValue === 'Shipped' && empty($order->biteship_order_id) && $order->courier !== 'pickup') {
                     try {
                         \App\Services\BiteshipService::createOrder($order);
                     } catch (\Exception $e) {
@@ -92,5 +101,27 @@ class Order extends Model
     public function getFormattedTotalPaidAttribute()
     {
         return 'Rp ' . number_format((int) $this->total_paid, 0, ',', '.');
+    }
+
+    /**
+     * Mendapatkan nilai status sebagai string murni (misal: 'Shipped').
+     * Berguna agar kode lama yang membandingkan string tetap berjalan.
+     */
+    public function getStatusStringAttribute(): string
+    {
+        $status = $this->status;
+        return $status instanceof OrderStatus ? (string) $status : (string) $status;
+    }
+
+    /**
+     * Mencoba melakukan transisi status dengan aturan state machine.
+     * Jika transisi tidak diizinkan, melempar exception.
+     *
+     * @param  string|class-string<OrderStatus>  $newStatus
+     * @throws \Spatie\ModelStates\Exceptions\TransitionNotFound
+     */
+    public function transitionStatus(string $newStatus): void
+    {
+        $this->status->transitionTo($newStatus);
     }
 }
