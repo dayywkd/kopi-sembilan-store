@@ -169,7 +169,7 @@
                                 {{ __trans('HABIS', 'SOLD OUT') }}
                             </button>
                         @else
-                            <button onclick="addToBag({{ $product->id }}, '{{ $product->name }}', {{ $product->price }}, '{{ (is_array($product->sizes) && count($product->sizes) > 0) ? $product->sizes[0]['size'] : '100gr' }}', '{{ $product->image_url }}')" class="w-full py-3.5 btn-lasolana-dark label-tiny text-[10px] font-bold">
+                            <button onclick="addToBag({{ $product->id }}, '{{ $product->name }}', {{ $product->price }}, '{{ (is_array($product->sizes) && count($product->sizes) > 0) ? $product->sizes[0]['size'] : '100gr' }}', '{{ $product->image_url }}', '{{ $product->slug }}')" class="w-full py-3.5 btn-lasolana-dark label-tiny text-[10px] font-bold">
                                 {{ __trans('TAMBAH KE KERANJANG', 'ADD TO BAG') }}
                             </button>
                         @endif

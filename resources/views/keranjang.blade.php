@@ -428,7 +428,9 @@
             const removeLabel = AppLocale === 'en' ? 'Remove' : 'Hapus';
             const saveLaterLabel = AppLocale === 'en' ? 'Save for later' : 'Simpan nanti';
             
-            const productUrl = item.slug ? `/product/${item.slug}` : `{{ route('shop') }}`;
+            // Otomatis ekstrak/repair slug dari nama jika slug belum terisi
+            const itemSlug = item.slug || (item.name ? item.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') : '');
+            const productUrl = itemSlug ? `/product/${itemSlug}` : `{{ route('shop') }}`;
             const viewProductLabel = AppLocale === 'en' ? 'View Product →' : 'Lihat Produk →';
 
             html += `
@@ -472,8 +474,8 @@
         });
 
         container.innerHTML = html;
-        document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
-        document.getElementById('cart-total').textContent = formatRupiah(subtotal);
+        updatePriceWithPulse('cart-subtotal', formatRupiah(subtotal));
+        updatePriceWithPulse('cart-total', formatRupiah(subtotal));
 
         if (typeof updateCartCount === 'function') {
             updateCartCount();

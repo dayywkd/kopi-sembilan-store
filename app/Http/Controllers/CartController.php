@@ -181,6 +181,7 @@ class CartController extends Controller
                 return [
                     'id' => $product->id,
                     'name' => $product->name,
+                    'slug' => $product->slug,
                     'price' => $price,
                     'grind_size' => $item->grind_size,
                     'quantity' => $item->quantity,
