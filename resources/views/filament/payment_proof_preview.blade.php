@@ -7,10 +7,10 @@
             $isPdf = $ext === 'pdf';
         @endphp
 
-        <div class="p-3.5 bg-gray-50/80 dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 rounded-xl space-y-3">
-            <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-gray-200/70 dark:border-gray-800">
+        <div class="p-4 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl space-y-3">
+            <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-gray-200 dark:border-gray-700">
                 <div>
-                    <span class="text-[11px] text-gray-500 dark:text-gray-400 font-semibold uppercase tracking-wider block">Bukti Pembayaran</span>
+                    <span class="text-[11px] text-gray-600 dark:text-gray-400 font-semibold uppercase tracking-wider block">Bukti Pembayaran</span>
                     <span class="text-xs font-bold text-gray-900 dark:text-white">{{ $record->payment_method }} &bull; Rp {{ number_format((int)$record->total_paid, 0, ',', '.') }}</span>
                 </div>
                 <a href="{{ $downloadUrl }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg shadow-sm transition-colors cursor-pointer">
@@ -24,20 +24,20 @@
             <!-- Compact Thumbnail Preview (Seukuran foto produk) -->
             <div class="flex items-center gap-4">
                 @if($isPdf)
-                    <div class="flex items-center gap-3 p-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm w-full">
+                    <div class="flex items-center gap-3 p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm w-full">
                         <div class="w-10 h-10 rounded bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center font-bold text-xs uppercase">
                             PDF
                         </div>
                         <div class="flex-1 min-w-0">
-                            <p class="text-xs font-semibold text-gray-800 dark:text-gray-200 truncate">{{ basename($record->payment_proof_path) }}</p>
+                            <p class="text-xs font-semibold text-gray-900 dark:text-gray-100 truncate">{{ basename($record->payment_proof_path) }}</p>
                             <p class="text-[11px] text-gray-500 dark:text-gray-400">Dokumen PDF Bukti Transfer</p>
                         </div>
-                        <a href="{{ $proofUrl }}" target="_blank" class="px-3 py-1.5 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 text-xs font-semibold rounded-md transition-colors">
+                        <a href="{{ $proofUrl }}" target="_blank" class="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-semibold rounded-md transition-colors">
                             Buka PDF
                         </a>
                     </div>
                 @else
-                    <div class="relative group cursor-pointer overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-900/5 shadow-sm hover:shadow transition-all flex-shrink-0"
+                    <div class="relative group cursor-pointer overflow-hidden rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-900/10 shadow-sm hover:shadow transition-all flex-shrink-0"
                          @click="openModal = true">
                         <img src="{{ $proofUrl }}" alt="Bukti Pembayaran #{{ $record->transaction_id }}" 
                              class="h-24 w-20 object-cover group-hover:scale-105 transition-transform duration-300">
