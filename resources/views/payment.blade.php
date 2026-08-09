@@ -631,6 +631,12 @@
                             <span class="text-neutral-500">Subtotal</span>
                             <span class="font-semibold text-neutral-800">Rp. {{ number_format($order->subtotal, 0, ',', '.') }}</span>
                         </div>
+                        @if ((float)($order->discount_amount ?? 0) > 0)
+                        <div class="flex justify-between text-emerald-600 font-medium">
+                            <span>Diskon Kupon {{ $order->coupon_code ? '(' . $order->coupon_code . ')' : '' }}</span>
+                            <span class="font-semibold">-Rp. {{ number_format((float)$order->discount_amount, 0, ',', '.') }}</span>
+                        </div>
+                        @endif
                         <div class="flex justify-between">
                             <span class="text-neutral-500">Ongkos Kirim</span>
                             <span class="font-semibold text-neutral-800">

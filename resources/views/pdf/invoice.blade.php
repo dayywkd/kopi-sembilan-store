@@ -360,10 +360,12 @@
     <table class="summary-table">
         <tr>
             <td class="notes-cell">
-                <div style="font-weight: 700; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 1pt; color: #121212; margin-bottom: 3pt;">Catatan Pesanan</div>
-                <p style="margin: 0; line-height: 1.4;">
-                    Seluruh produk kopi disangrai (roasted) segar sesuai standar SCA Roastery. Terima kasih telah mempercayakan kebutuhan specialty coffee Anda kepada Toko Kopi Sembilan.
-                </p>
+                @if(!empty(trim($order->order_notes ?? '')))
+                    <div style="font-weight: 700; text-transform: uppercase; font-size: 7.5pt; letter-spacing: 1pt; color: #121212; margin-bottom: 3pt;">Catatan Pesanan</div>
+                    <p style="margin: 0; line-height: 1.4; color: #333333; font-style: italic;">
+                        "{{ $order->order_notes }}"
+                    </p>
+                @endif
             </td>
             <td class="totals-cell">
                 <table class="totals-box">
