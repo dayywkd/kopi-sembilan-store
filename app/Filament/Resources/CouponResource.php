@@ -23,6 +23,8 @@ class CouponResource extends Resource
 
     protected static ?string $modelLabel = 'Kupon';
 
+    protected static ?int $navigationSort = 7;
+
     protected static ?string $navigationGroup = 'Manajemen Toko';
 
     public static function form(Form $form): Form

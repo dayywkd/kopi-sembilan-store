@@ -63,37 +63,42 @@ class BiteshipWebhookController extends Controller
             ]);
         }
 
-        // Simpan/update Biteship Order ID jika belum terisi
+        // 1. Update Nomor Resi jika dikirimkan oleh Biteship
+        // CATATAN: di sini kita simpan ke array $updates dulu, lalu panggil updateQuietly()
+        // agar bypass state machine (webhook adalah sumber terpercaya dari Biteship).
+        $updates = [];
+
         if ($orderId && empty($order->biteship_order_id)) {
-            $order->biteship_order_id = $orderId;
+            $updates['biteship_order_id'] = $orderId;
         }
 
-        // 1. Update Nomor Resi jika dikirimkan oleh Biteship
         if ($waybillId && $order->tracking_number !== $waybillId) {
-            $order->tracking_number = $waybillId;
-            if (in_array($order->status, ['Awaiting Payment', 'Awaiting Verification', 'Paid', 'Packing'])) {
-                $order->status = 'Shipped';
+            $updates['tracking_number'] = $waybillId;
+            if (in_array((string) $order->status, ['Awaiting Payment', 'Awaiting Verification', 'Paid', 'Packing'])) {
+                $updates['status'] = 'Shipped';
             }
         }
 
         // 2. Pemetaan Status Biteship ke Status Order Toko Kopi 9 (Harus sesuai Enum DB: Shipped, Delivered, Cancelled)
+        // Webhook dari Biteship adalah sumber terpercaya, sehingga diizinkan bypass aturan transisi state machine.
         if (!empty($biteshipStatus)) {
+            $currentStatus = (string) $order->status;
             switch ($biteshipStatus) {
                 case 'allocated':
                 case 'picking_up':
                 case 'picked_up':
                 case 'dropping_off':
-                    if ($order->status !== 'Delivered') {
-                        $order->status = 'Shipped';
+                    if ($currentStatus !== 'Delivered') {
+                        $updates['status'] = 'Shipped';
                     }
                     break;
                 case 'delivered':
-                    $order->status = 'Delivered';
+                    $updates['status'] = 'Delivered';
                     break;
                 case 'cancelled':
                 case 'rejected':
                 case 'courier_not_found':
-                    $order->status = 'Cancelled';
+                    $updates['status'] = 'Cancelled';
                     break;
             }
         }
@@ -107,10 +112,12 @@ class BiteshipWebhookController extends Controller
             'note' => $payload['note'] ?? $payload['description'] ?? 'Status updated via Biteship Webhook',
             'timestamp' => now()->toIso8601String()
         ];
-        $order->tracking_events = $events;
-        $order->tracking_synced_at = now();
+        $updates['tracking_events'] = $events;
+        $updates['tracking_synced_at'] = now();
 
-        $order->save();
+        // Simpan semua update sekaligus menggunakan updateQuietly untuk bypass HasStates observer
+        // dan langsung menulis ke DB tanpa melalui validasi transisi state machine.
+        $order->updateQuietly($updates);
 
         return response()->json([
             'success' => true,

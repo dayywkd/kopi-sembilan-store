@@ -57,7 +57,7 @@
         <span class="label-tiny text-[#5B5B5B] block mb-3">FAQ</span>
         <h1 class="font-display text-4xl md:text-6xl uppercase italic text-brand-dark leading-tight">{{ __trans('Pertanyaan Umum', 'Frequently Asked Questions') }}</h1>
         <p class="font-sans text-sm text-neutral-500 max-w-md mx-auto mt-4 leading-relaxed">
-            {{ __trans('Temukan jawaban cepat untuk pertanyaan-pertanyaan yang sering diajukan seputar biji kopi kami, pemesanan, dan pengiriman.', 'Find quick answers to frequently asked questions regarding our coffee beans, ordering, and delivery.') }}
+            {{ __trans('Seputar pemesanan, pengiriman kurir, dan biji kopi kami.', 'About ordering, courier shipping, and our coffee beans.') }}
         </p>
     </section>
 
@@ -88,11 +88,11 @@
                 ],
                 [
                     'q' => __trans('Apakah pesanan saya bisa diambil langsung di toko (Local Pickup)?', 'Can I pick up my order directly at the store (Local Pickup)?'),
-                    'a' => __trans('Tentu saja! Saat berada di halaman checkout, Anda dapat memilih opsi pengiriman "Ambil di Toko (Local Pickup)". Opsi ini gratis biaya pengiriman, dan pesanan Anda bisa diambil di Roastery kami di Kutorejo, Tuban setelah status pesanan berubah menjadi "Packing".', 'Of course! On the checkout page, select "Store Pickup (Local Pickup)". This option has no shipping fee, and your order can be picked up at our Roastery in Kutorejo, Tuban once the status updates to "Packing".')
+                    'a' => __trans('Pilih opsi Ambil di Toko saat checkout. Gratis ongkos kirim, tersedia di Roastery Kutorejo, Tuban setelah status pesanan berubah menjadi "Packing".', 'Select Store Pickup at checkout. No shipping fee. Available at our Roastery in Kutorejo, Tuban once the status updates to "Packing".')
                 ],
                 [
                     'q' => __trans('Kurir pengiriman apa saja yang didukung?', 'Which delivery couriers are supported?'),
-                    'a' => __trans('Kami bekerja sama dengan berbagai layanan kurir pengiriman terpercaya di Indonesia (seperti JNE, J&T, Sicepat, dll.) untuk menjamin paket biji kopi Anda sampai dengan aman dan tepat waktu di seluruh pelosok wilayah Indonesia.', 'We partner with trusted Indonesian shipping couriers (JNE, J&T, Sicepat, etc.) to ensure your coffee package arrives safely and promptly across Indonesia.')
+                    'a' => __trans('Kami mengirim via JNE, J&T, Sicepat, dan kurir lainnya ke seluruh Indonesia.', 'We ship via JNE, J&T, Sicepat, and other couriers across Indonesia.')
                 ]
             ];
         @endphp
@@ -122,7 +122,7 @@
             <div class="space-y-2">
                 <h3 class="font-display text-2xl md:text-3xl italic text-[#121212] font-bold">{{ __trans('Punya Pertanyaan Lain?', 'Have Other Questions?') }}</h3>
                 <p class="font-sans text-xs md:text-sm text-neutral-500 max-w-md mx-auto leading-relaxed">
-                    {{ __trans('Jika Anda memiliki pertanyaan khusus, keluhan, atau membutuhkan bantuan pemesanan wholesale B2B, tim support kami siap membantu Anda secara langsung via WhatsApp.', 'If you have specific questions, complaints, or need B2B wholesale assistance, our support team is ready to help you directly via WhatsApp.') }}
+                    {{ __trans('Ada pertanyaan lain soal produk atau pesanan? Kirim pesan ke admin kami via WhatsApp.', 'Have other questions about products or orders? Send a message to our admin via WhatsApp.') }}
                 </p>
             </div>
             <div>

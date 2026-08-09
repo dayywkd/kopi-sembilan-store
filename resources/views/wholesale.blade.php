@@ -49,7 +49,7 @@
             <p class="label-tiny text-neutral-400">{{ __trans('Kemitraan B2B', 'B2B Partnership') }}</p>
             <h1 class="font-display text-4xl md:text-5xl italic font-bold text-[#121212]">{{ __trans('Kemitraan Grosir Kopi.', 'Wholesale Coffee.') }}</h1>
             <p class="text-sm text-neutral-500 font-light leading-relaxed max-w-lg mx-auto">
-                {{ __trans('Tertarik menyajikan kopi spesial kami di kafe, kantor, atau hotel Anda? Isi formulir di bawah ini untuk mengajukan proposal kerjasama, tim kami akan segera menghubungi Anda.', 'Interested in serving our specialty coffee in your cafe, office, or hotel? Fill out the form below to submit a partnership proposal, and our team will get in touch with you shortly.') }}
+                {{ __trans('Mau suplai kopi ke kafe, kantor, atau hotel? Isi formulir di bawah — kami akan balas langsung via WhatsApp atau email.', 'Looking to supply coffee to your cafe, office, or hotel? Fill out the form below \u2014 we will reach out directly via WhatsApp or email.') }}
             </p>
         </div>
 

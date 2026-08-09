@@ -144,7 +144,7 @@
             </h1>
             
             <p class="font-sans text-neutral-600 text-base md:text-lg leading-relaxed mb-10 max-w-xl font-light reveal-item delay-3">
-                {{ __trans('Menyajikan biji kopi pilihan dari berbagai sudut Nusantara. Setiap batch disangrai secara terukur untuk mengeluarkan profil aroma dan cita rasa paling autentik.', 'Serving curated coffee beans from across the Indonesian archipelago. Every batch is precisely roasted to express authentic flavor profiles.') }}
+                {{ __trans('Biji kopi Nusantara dari petani lokal, disangrai mingguan di Tuban untuk menjaga kesegaran dan karakter rasa alaminya.', 'Indonesian coffee beans from local farmers, roasted weekly in Tuban to preserve freshness and natural flavor character.') }}
             </p>
             
             <!-- CTAs -->
@@ -215,7 +215,7 @@
         <p class="label-tiny text-neutral-400">{{ __trans('MANIFESTO TOKO KOPI SEMBILAN', 'TOKO KOPI SEMBILAN MANIFESTO') }}</p>
         
         <h2 class="editorial-quote font-display italic font-normal text-white max-w-4xl mx-auto leading-tight reveal-item delay-1">
-            "{{ __trans('Kami percaya kopi terbaik lahir dari presisi penyangraian, ketelitian memilih biji, dan penghormatan pada setiap proses.', 'We believe great coffee is born from roasting precision, careful bean selection, and respect for every step of the process.') }}"
+            "{{ __trans('Disangrai di Tuban dengan standar cupping SCA di atas 88 poin. 100% bebas perasa buatan.', 'Roasted in Tuban to SCA cupping standards above 88 points. 100% free of artificial flavoring.') }}"
         </h2>
         
         <!-- Stats Grid with Fine Borders & Staggered Scroll Animation -->
@@ -232,8 +232,8 @@
             </div>
             <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-4">
                 <p class="text-4xl font-display font-bold text-white">{{ __trans('0% ARTIFISIAL', '0% ARTIFICIAL') }}</p>
-                <p class="label-tiny text-neutral-400">{{ __trans('KARAKTER RASA ALAMI', 'NATURAL FLAVOR PROFILE') }}</p>
-                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Tanpa tambahan perasa sintetis, murni profil alami terroir kopi Nusantara.', 'Zero synthetic flavorings, pure natural terroir profile of Indonesian origin.') }}</p>
+                <p class="label-tiny text-neutral-400">{{ __trans('100% KOPI MURNI', '100% PURE COFFEE') }}</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Tanpa bahan kimia atau perasa sintetis.', 'No chemicals or synthetic flavorings.') }}</p>
             </div>
         </div>
     </div>
@@ -322,7 +322,7 @@
                 {{ __trans('Seni Roasting Presisi.', 'The Art of Precision Roasting.') }}
             </h2>
             <p class="text-xs text-neutral-500 font-light mt-3 leading-relaxed">
-                {{ __trans('Setiap batch biji kopi melalui tiga tahapan pengujian ketat sebelum siap dikemas dan dikirim ke cangkir Anda.', 'Every batch goes through three strict testing stages before being packaged and delivered to your cup.') }}
+                {{ __trans('3 langkah kontrol kualitas kami: sortasi biji mentah, pemantauan kurva sangrai, dan tes cupping.', '3 quality control steps: green bean sorting, roast curve monitoring, and cupping evaluation.') }}
             </p>
         </div>
 

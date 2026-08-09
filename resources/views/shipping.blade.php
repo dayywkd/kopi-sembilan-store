@@ -64,6 +64,7 @@
      *   'active'  = statusIndex === faseIndex → sedang berlangsung
      *   'pending' = statusIndex < faseIndex  → belum sampai
      */
+    $statusStr = (string) $order->status;
     $statusOrder = [
         'Awaiting Payment'      => 0,
         'Awaiting Verification' => 0,
@@ -72,7 +73,7 @@
         'Shipped'               => 3,
         'Delivered'             => 4,
     ];
-    $currentIdx = $statusOrder[$order->status] ?? 0;
+    $currentIdx = $statusOrder[$statusStr] ?? 0;
 
     // Helper closure: kembalikan class dot & connector berdasarkan indeks fase
     $phaseState = function(int $faseIdx) use ($currentIdx): string {
@@ -81,7 +82,7 @@
         return 'pending';
     };
 
-    $isPickupOrder = ($order->courier === 'pickup') || (strpos(strtolower($order->shipping_address), 'ambil di toko') !== false);
+    $isPickupOrder = ($order->courier === 'pickup') || (strpos(strtolower($order->shipping_address ?? ''), 'ambil di toko') !== false);
 @endphp
 
 <main class="mt-32 min-h-screen px-margin-mobile md:px-margin-desktop py-stack-xl max-w-container-max mx-auto bg-white">
@@ -106,7 +107,7 @@
         <div class="grid grid-cols-12 items-end gap-4">
             <div class="col-span-12 md:col-span-8">
                 @php
-                    $headerLabel = match($order->status) {
+                    $headerLabel = match($statusStr) {
                         'Awaiting Payment'      => 'Menunggu Pembayaran',
                         'Awaiting Verification' => 'Menunggu Verifikasi',
                         'Paid'                  => 'Pembayaran Diterima',
@@ -115,7 +116,7 @@
                         'Delivered'             => $isPickupOrder ? 'Pesanan Telah Diambil' : 'Pesanan Tiba',
                         default                 => 'Order Confirmed',
                     };
-                    $headerTitle = match($order->status) {
+                    $headerTitle = match($statusStr) {
                         'Awaiting Payment'      => 'Awaiting Payment',
                         'Awaiting Verification' => 'Awaiting Verification',
                         'Paid'                  => 'Paid — In Roast',
@@ -124,7 +125,7 @@
                         'Delivered'             => $isPickupOrder ? 'Picked Up' : 'Delivered',
                         default                 => 'Order Confirmed',
                     };
-                    $headerColor = match($order->status) {
+                    $headerColor = match($statusStr) {
                         'Awaiting Payment'      => 'text-[#5B5B5B]',
                         'Awaiting Verification' => 'text-amber-600',
                         'Paid'                  => 'text-[#000000]',
@@ -143,15 +144,15 @@
             </div>
             <div class="col-span-12 md:col-span-4 md:text-right">
                 <p class="font-sans text-neutral-500 text-sm max-w-xs md:ml-auto leading-relaxed">
-                    @if ($order->status === 'Awaiting Payment')
+                    @if ($statusStr === 'Awaiting Payment')
                         Segera selesaikan pembayaran agar pesanan Anda diproses.
-                    @elseif ($order->status === 'Awaiting Verification')
+                    @elseif ($statusStr === 'Awaiting Verification')
                         Konfirmasi pembayaran Anda telah kami terima dan sedang diverifikasi oleh admin.
-                    @elseif ($order->status === 'Paid')
+                    @elseif ($statusStr === 'Paid')
                         Pembayaran terverifikasi. Kopi Anda sedang masuk jadwal roasting.
-                    @elseif ($order->status === 'Packing')
+                    @elseif ($statusStr === 'Packing')
                         {{ $isPickupOrder ? 'Biji kopi sedang di-roast dan dipersiapkan untuk Anda ambil di roastery kami.' : 'Biji kopi sedang di-roast dan dikemas dengan presisi di Tuban Roastery.' }}
-                    @elseif ($order->status === 'Shipped')
+                    @elseif ($statusStr === 'Shipped')
                         {{ $isPickupOrder ? 'Pesanan Anda telah siap di roastery Tuban. Silakan ambil langsung di toko kami.' : 'Paket Anda telah diserahkan ke kurir dan sedang dalam perjalanan.' }}
                     @else
                         {{ $isPickupOrder ? 'Pesanan telah diambil langsung di toko. Terima kasih dan selamat menikmati!' : 'Paket telah tiba. Nikmati kopi terbaik Anda!' }}
@@ -162,7 +163,7 @@
     </section>
 
     {{-- ── Banner Belum Bayar / Dalam Perjalanan / Selesai ── --}}
-    @if ($order->status === 'Awaiting Payment')
+    @if ($statusStr === 'Awaiting Payment')
     <section class="mb-10">
         <div class="bg-brand-cream border border-brand-accent/20 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div class="flex items-start gap-4">
@@ -181,7 +182,7 @@
             </a>
         </div>
     </section>
-    @elseif ($order->status === 'Awaiting Verification')
+    @elseif ($statusStr === 'Awaiting Verification')
     <section class="mb-10">
         <div class="bg-amber-50 border border-amber-200 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div class="flex items-start gap-4">
@@ -202,7 +203,7 @@
             </a>
         </div>
     </section>
-    @elseif ($order->status === 'Shipped')
+    @elseif ($statusStr === 'Shipped')
     <section class="mb-10">
         <div class="bg-brand-cream border border-brand-accent/20 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div class="flex items-start gap-4">
@@ -232,7 +233,7 @@
             </form>
         </div>
     </section>
-    @elseif ($order->status === 'Delivered')
+    @elseif ($statusStr === 'Delivered')
     <section class="mb-10">
         <div class="bg-brand-cream border border-brand-accent/20 p-6 flex items-center gap-5">
             <span class="material-symbols-outlined text-brand-accent text-[32px]">
@@ -288,7 +289,7 @@
                         'label' => 'Pembayaran Terverifikasi',
                         'desc_done'    => 'Lunas via ' . $order->payment_method,
                         'desc_active'  => 'Pembayaran baru saja dikonfirmasi. Kopi masuk antrian roasting.',
-                        'desc_pending' => $order->status === 'Awaiting Verification' ? 'Menunggu verifikasi pembayaran oleh admin.' : 'Menunggu konfirmasi pembayaran.',
+                        'desc_pending' => $statusStr === 'Awaiting Verification' ? 'Menunggu verifikasi pembayaran oleh admin.' : 'Menunggu konfirmasi pembayaran.',
                         'icon'  => 'verified',
                     ],
                     [
@@ -454,7 +455,7 @@
                         </div>
                     </div>
 
-                    @if ($order->status === 'Delivered' && $item->product)
+                    @if ($statusStr === 'Delivered' && $item->product)
                         @php
                             $existingReview = \App\Models\Review::where('order_id', $order->id)
                                 ->where('product_id', $item->product_id)
@@ -642,12 +643,12 @@
                         </div>
                         <div>
                             <span class="label-tiny text-neutral-400 block mb-2 font-bold">Status Pembayaran</span>
-                            @if ($order->status === 'Awaiting Payment')
+                            @if ($statusStr === 'Awaiting Payment')
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 border border-brand-accent/20 bg-brand-cream text-brand-accent label-tiny text-[9px] font-bold">
                                     <span class="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse"></span>
                                     Belum Dibayar
                                 </span>
-                            @elseif ($order->status === 'Awaiting Verification')
+                            @elseif ($statusStr === 'Awaiting Verification')
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 border border-amber-300 bg-amber-50 text-amber-700 label-tiny text-[9px] font-bold">
                                     <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
                                     Menunggu Verifikasi
@@ -664,7 +665,7 @@
             </div>
 
             {{-- CTA ke halaman pembayaran jika belum bayar --}}
-            @if ($order->status === 'Awaiting Payment')
+            @if ($statusStr === 'Awaiting Payment')
             <div class="border-t border-[#E5E7EB] pt-8">
                 <a href="{{ route('order.payment', $order->uuid) }}"
                    class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
@@ -674,16 +675,11 @@
             </div>
             @endif
 
-            <div class="border-t border-[#E5E7EB] pt-8 flex flex-col sm:flex-row gap-3">
-                <a href="{{ route('order.invoice.download', $order->uuid) }}" target="_blank"
-                   class="group flex-1 flex items-center justify-center gap-2.5 bg-[#121212] text-white px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-neutral-800 hover:scale-[1.01] active:scale-95 cursor-pointer">
-                    <span class="material-symbols-outlined text-[18px]">download</span>
-                    <span>{{ __trans('Unduh Invoice PDF', 'Download PDF Invoice') }}</span>
-                </a>
+            <div class="border-t border-[#E5E7EB] pt-8 flex justify-center">
                 <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank"
-                   class="group flex-1 flex items-center justify-center gap-2.5 bg-white border border-neutral-300 text-[#121212] px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-neutral-100 hover:scale-[1.01] active:scale-95 cursor-pointer">
+                   class="group w-full sm:w-auto flex items-center justify-center gap-2.5 bg-[#121212] text-white px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-brand-accent hover:scale-[1.01] active:scale-95 cursor-pointer">
                     <span class="material-symbols-outlined text-[18px]">print</span>
-                    <span>{{ __trans('Lihat & Cetak Invoice', 'View & Print Invoice') }}</span>
+                    <span>{{ __trans('Cetak / Pratinjau Invoice', 'Print / Preview Invoice') }}</span>
                 </a>
             </div>
         </div>

@@ -338,7 +338,7 @@
             <div class="info-card-detail">No. Transaksi: <strong>#{{ $order->transaction_id }}</strong></div>
             <div class="info-card-detail">Metode Pembayaran: <strong>{{ $order->payment_method }}</strong></div>
             <div class="info-card-detail">Layanan Pengiriman: <strong>{{ $courierInfo ?? 'Ambil di Toko (Local Pickup)' }}</strong></div>
-            <div class="info-card-detail">Status Pesanan: <strong>{{ strtoupper($order->status) }}</strong></div>
+            <div class="info-card-detail">Status Pesanan: <strong>{{ strtoupper((string) $order->status) }}</strong></div>
         </div>
     </div>
 

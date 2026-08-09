@@ -30,10 +30,10 @@
     <!-- Header -->
     <header class="mb-stack-lg border-b border-neutral-200 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-            <span class="label-tiny text-neutral-500 text-xs block mb-2">Customer Portal</span>
+            <span class="label-tiny text-neutral-500 text-xs block mb-2">Akun Saya</span>
             <h1 class="font-display text-5xl md:text-7xl uppercase italic leading-none text-[#121212]">Your Dashboard</h1>
             <p class="font-sans text-neutral-500 text-sm mt-4">
-                Welcome back, <strong class="text-[#121212]">{{ Auth::user()->name }}</strong> ({{ Auth::user()->email }})
+                Halo, <strong class="text-[#121212]">{{ Auth::user()->name }}</strong>. Pesanan dan profil pengiriman Anda ada di sini.
             </p>
         </div>
         <div>
@@ -140,26 +140,27 @@
                 <div class="divide-y divide-neutral-100 text-[#121212]">
                     @forelse ($orders as $order)
                         @php
+                            $statusStr = (string) $order->status;
                             $statusClass = 'border-neutral-300 text-neutral-500 bg-transparent';
-                            if ($order->status === 'Awaiting Payment') {
+                            if ($statusStr === 'Awaiting Payment') {
                                 $statusClass = 'border-[#D7D5D5] text-[#5B5B5B] bg-[#F9F9F9]';
-                            } elseif ($order->status === 'Paid') {
+                            } elseif ($statusStr === 'Paid') {
                                 $statusClass = 'border-blue-200 text-blue-800 bg-blue-50';
-                            } elseif ($order->status === 'Packing') {
+                            } elseif ($statusStr === 'Packing') {
                                 $statusClass = 'border-yellow-200 text-yellow-800 bg-yellow-50';
-                            } elseif ($order->status === 'Shipped') {
+                            } elseif ($statusStr === 'Shipped') {
                                 $statusClass = 'border-green-200 text-green-800 bg-green-50';
-                            } elseif ($order->status === 'Delivered') {
+                            } elseif ($statusStr === 'Delivered') {
                                 $statusClass = 'border-emerald-200 text-emerald-800 bg-emerald-50';
                             }
 
-                            $statusLabel = match($order->status) {
+                            $statusLabel = match($statusStr) {
                                 'Awaiting Payment' => 'Belum Bayar',
                                 'Paid'             => 'Dibayar',
                                 'Packing'          => 'Dikemas',
                                 'Shipped'          => 'Dikirim',
                                 'Delivered'        => 'Sampai ✓',
-                                default            => $order->status,
+                                default            => $statusStr,
                             };
                         @endphp
 
@@ -189,10 +190,13 @@
                             
                             <!-- Action Link -->
                             <div class="col-span-2 text-right flex items-center justify-end gap-2">
-                                @if ($order->status === 'Awaiting Payment')
+                                @if ($statusStr === 'Awaiting Payment')
                                     @if ($order->uuid)
                                         <a href="{{ route('order.payment', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
                                             <span>BAYAR</span>
+                                        </a>
+                                        <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-neutral-600 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Cetak / Preview Invoice (Ctrl+P)">
+                                            <span>INVOICE</span>
                                         </a>
                                     @else
                                         <span class="inline-flex items-center gap-1.5 bg-neutral-100 text-neutral-400 px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest cursor-not-allowed">
@@ -204,8 +208,8 @@
                                         <a href="{{ route('order.tracking', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
                                             <span>LACAK</span>
                                         </a>
-                                        <a href="{{ route('order.invoice.download', $order->uuid) }}" target="_blank" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-neutral-600 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Unduh Invoice PDF">
-                                            <span>PDF</span>
+                                        <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-neutral-600 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Cetak / Preview Invoice (Ctrl+P)">
+                                            <span>INVOICE</span>
                                         </a>
                                     @else
                                         <span class="inline-flex items-center gap-1.5 bg-neutral-100 text-neutral-400 px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest cursor-not-allowed">
@@ -237,10 +241,13 @@
                             </div>
                             
                             <div class="pt-2 border-t border-neutral-100 flex justify-end gap-2">
-                                @if ($order->status === 'Awaiting Payment')
+                                @if ($statusStr === 'Awaiting Payment')
                                     @if ($order->uuid)
-                                        <a href="{{ route('order.payment', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
-                                            Bayar Sekarang
+                                        <a href="{{ route('order.payment', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
+                                            Bayar
+                                        </a>
+                                        <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-neutral-600 px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Cetak / Preview Invoice">
+                                            Invoice
                                         </a>
                                     @else
                                         <span class="inline-block bg-neutral-200 text-neutral-400 text-center px-4 py-1.5 rounded-full font-bold text-[9px] uppercase tracking-wider cursor-not-allowed">
@@ -249,8 +256,11 @@
                                     @endif
                                 @else
                                     @if ($order->uuid)
-                                        <a href="{{ route('order.tracking', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
-                                            Lacak Pesanan
+                                        <a href="{{ route('order.tracking', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
+                                            Lacak
+                                        </a>
+                                        <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-neutral-600 px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Cetak / Preview Invoice">
+                                            Invoice
                                         </a>
                                     @else
                                         <span class="inline-block border border-neutral-200 text-neutral-400 text-center px-4 py-1.5 rounded-full font-semibold text-[9px] uppercase tracking-wider cursor-not-allowed">

@@ -73,7 +73,7 @@
             </div>
             
             <div class="mt-stack-md">
-                <label class="label-tiny block mb-2 text-neutral-500 font-semibold">{{ __trans('Catatan Tambahan', 'Order Instructions') }}</label>
+                <label class="label-tiny block mb-2 text-neutral-500 font-semibold">{{ __trans('Permintaan Khusus (opsional)', 'Special Requests (optional)') }}</label>
                 <textarea id="order-notes" class="w-full bg-[#FFFFFF] border border-[#E5E7EB] p-4 font-sans focus:ring-1 focus:ring-brand-accent focus:border-brand-accent min-h-[100px] outline-none placeholder:opacity-30 text-sm text-[#121212] resize-none" placeholder="{{ __trans('TAMBAHKAN PERMINTAAN KHUSUS...', 'ADD SPECIAL REQUESTS...') }}"></textarea>
             </div>
         </div>
@@ -115,7 +115,7 @@
             <div class="mt-stack-md border border-[#E5E7EB] p-4 bg-brand-cream text-[#121212]">
                 <div class="flex items-center space-x-3">
                     <span class="material-symbols-outlined text-xl text-neutral-700 flex-shrink-0" style="font-variation-settings: 'wght' 300;">coffee</span>
-                    <span class="label-tiny text-[10px] md:text-[11px] text-neutral-700 leading-normal">{{ __trans('ROASTING FRESH SETIAP MINGGU UNTUK KESEGARAN AROMA & RASA OPTIMAL', 'ROASTED FRESH WEEKLY FOR PEAK AROMA & FLAVOR FRESHNESS') }}</span>
+                    <span class="label-tiny text-[10px] md:text-[11px] text-neutral-700 leading-normal">{{ __trans('DISANGRAI SETIAP MINGGU. DIKIRIM SEGAR.', 'ROASTED EVERY WEEK. SHIPPED FRESH.') }}</span>
                 </div>
             </div>
         </div>

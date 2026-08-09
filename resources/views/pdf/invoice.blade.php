@@ -5,12 +5,25 @@
     <title>Invoice {{ $order->transaction_id }} - Toko Kopi Sembilan</title>
     <style>
         @media print {
-            .no-print {
+            .no-print, .no-print * {
                 display: none !important;
+                visibility: hidden !important;
+                height: 0 !important;
+                width: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
             }
-        }
-        @page {
-            margin: 35pt 40pt;
+            html, body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 12mm 15mm;
+            }
         }
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -252,11 +265,6 @@
 </head>
 <body>
 
-    <div class="no-print" style="background: #121212; color: #ffffff; padding: 10px 20px; font-family: sans-serif; font-size: 11px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-        <span style="font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Invoice {{ $order->transaction_id }} — Toko Kopi Sembilan</span>
-        <button onclick="window.print()" style="background: #25d366; color: #ffffff; border: none; padding: 6px 14px; font-weight: 700; cursor: pointer; text-transform: uppercase; font-size: 10px; letter-spacing: 1px; border-radius: 4px;">Cetak / Simpan PDF</button>
-    </div>
-
     <!-- Header -->
     <table class="header-table">
         <tr>
@@ -274,7 +282,7 @@
                 <div class="invoice-date">Tanggal: {{ $order->created_at ? $order->created_at->timezone('Asia/Jakarta')->format('d M Y, H:i') : now()->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</div>
                 
                 @php
-                    $statusVal = $order->status ?? 'Awaiting Payment';
+                    $statusVal = (string) ($order->status ?? 'Awaiting Payment');
                     $badgeText = match($statusVal) {
                         'Awaiting Payment'      => 'BELUM DIBAYAR',
                         'Awaiting Verification' => 'MENUNGGU VERIFIKASI',
@@ -391,5 +399,21 @@
         <div class="footer-text" style="margin-top: 3pt; font-size: 7pt; color: #aaaaaa;">Dokumen ini diterbitkan secara elektronik oleh Toko Kopi Sembilan dan sah tanpa tanda tangan basah.</div>
     </div>
 
+    <!-- Script Auto Print -->
+    <script>
+        function doPrint() {
+            if (!window.hasPrinted) {
+                window.hasPrinted = true;
+                window.print();
+            }
+        }
+        if (document.readyState === 'complete') {
+            setTimeout(doPrint, 200);
+        } else {
+            window.addEventListener('load', function() {
+                setTimeout(doPrint, 200);
+            });
+        }
+    </script>
 </body>
 </html>

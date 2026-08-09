@@ -19,6 +19,8 @@ class OrderResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    protected static ?int $navigationSort = 1;
+
     public static function form(Form $form): Form
     {
         return $form
@@ -36,19 +38,15 @@ class OrderResource extends Resource
                                 $address = $record ? $record->shipping_address : '';
                                 $isPickup = ($courier === 'pickup') || str_contains(strtolower($address), 'ambil di toko');
 
-                                if ($isPickup) {
-                                    return [
-                                        'Awaiting Payment'      => 'Awaiting Payment (Menunggu Pembayaran)',
-                                        'Awaiting Verification' => 'Awaiting Verification (Menunggu Verifikasi)',
-                                        'Paid'                  => 'Paid (Lunas)',
-                                        'Packing'               => 'Sedang Dibuat (Pesanan Diproses Barista)',
-                                        'Shipped'               => 'Siap Diambil (Ready For Pickup)',
-                                        'Delivered'             => 'Selesai / Telah Diambil (Picked Up)',
-                                        'Cancelled'             => 'Cancelled (Dibatalkan)',
-                                    ];
-                                }
-
-                                return [
+                                $allLabels = $isPickup ? [
+                                    'Awaiting Payment'      => 'Awaiting Payment (Menunggu Pembayaran)',
+                                    'Awaiting Verification' => 'Awaiting Verification (Menunggu Verifikasi)',
+                                    'Paid'                  => 'Paid (Lunas)',
+                                    'Packing'               => 'Sedang Dibuat (Pesanan Diproses Barista)',
+                                    'Shipped'               => 'Siap Diambil (Ready For Pickup)',
+                                    'Delivered'             => 'Selesai / Telah Diambil (Picked Up)',
+                                    'Cancelled'             => 'Cancelled (Dibatalkan)',
+                                ] : [
                                     'Awaiting Payment'      => 'Awaiting Payment (Menunggu Pembayaran)',
                                     'Awaiting Verification' => 'Awaiting Verification (Menunggu Verifikasi)',
                                     'Paid'                  => 'Paid (Lunas)',
@@ -57,6 +55,21 @@ class OrderResource extends Resource
                                     'Delivered'             => 'Sampai (Pesanan Tiba / Selesai)',
                                     'Cancelled'             => 'Cancelled (Dibatalkan)',
                                 ];
+
+                                // Jika sedang mengedit record, filter opsi dropdown berdasarkan State Machine
+                                if ($record && $record->status instanceof \App\States\Order\OrderStatus) {
+                                    try {
+                                        $currentStatus = (string) $record->status;
+                                        $allowedNext = $record->status->transitionableStates();
+                                        $validKeys = array_unique(array_merge([$currentStatus], $allowedNext));
+
+                                        return array_intersect_key($allLabels, array_flip($validKeys));
+                                    } catch (\Throwable $e) {
+                                        // Fallback ke semua label jika terjadi kegagalan pembacaan state
+                                    }
+                                }
+
+                                return $allLabels;
                             })
                             ->required(),
                         Forms\Components\Select::make('payment_method')

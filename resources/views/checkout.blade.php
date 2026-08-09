@@ -64,7 +64,7 @@
         <div class="col-span-12 lg:col-span-8">
             <div class="mb-stack-lg border-b border-[#E5E7EB] pb-6">
                 <h1 class="font-display text-5xl md:text-7xl uppercase italic mb-2 text-[#121212]">Checkout</h1>
-                <p class="label-tiny text-neutral-500 font-semibold">{{ __trans('Lengkapi pengiriman dan pembayaran Anda', 'Complete your shipping and payment') }}</p>
+                <p class="label-tiny text-neutral-500 font-semibold">{{ __trans('Isi data pengiriman dan pilih metode pembayaran.', 'Fill in your shipping details and choose a payment method.') }}</p>
             </div>
             
             <!-- Tampilkan error umum jika ada -->
@@ -102,7 +102,7 @@
                             <div class="col-span-full bg-brand-cream border border-neutral-200 p-6 mb-2 flex flex-col md:flex-row md:items-center justify-between gap-4 font-sans text-[#121212]">
                                 <div>
                                     <h4 class="font-display text-sm uppercase italic font-bold">{{ __trans('Checkout sebagai Tamu', 'Checkout as Guest') }}</h4>
-                                    <p class="text-xs text-neutral-500 mt-1">{{ __trans('Silakan isi formulir di bawah untuk memesan langsung, atau masuk log untuk kemudahan otomatis.', 'Fill out the form below to order directly, or log in for automatic convenience.') }}</p>
+                                    <p class="text-xs text-neutral-500 mt-1">{{ __trans('Anda bisa order langsung tanpa akun, atau login untuk alamat terisi otomatis.', 'You can order without an account, or log in to have your address filled automatically.') }}</p>
                                 </div>
                                 <a href="{{ route('login') }}?redirect={{ urlencode(route('checkout')) }}" class="px-5 py-2.5 bg-[#121212] text-white font-semibold text-xs uppercase tracking-wider hover:bg-brand-accent hover:border-brand-accent hover:text-white border border-transparent transition-all text-center duration-300">
                                     {{ __trans('Masuk Log / Login', 'Log In / Sign In') }}
@@ -175,11 +175,10 @@
                                 <span class="material-symbols-outlined text-neutral-600 text-lg flex-shrink-0 mt-0.5">language</span>
                                 <div class="leading-relaxed text-[11px] text-neutral-600">
                                     <span class="font-bold uppercase tracking-wider text-[10px] text-neutral-500 block mb-0.5">{{ __trans('Pengiriman Luar Negeri / International Shipping', 'International Shipping') }}</span>
-                                    <span>{{ __trans('Pemesanan otomatis di website saat ini khusus wilayah Indonesia. Jika Anda berada di luar negeri dan ingin memesan, silakan ', 'Automated checkout currently supports destinations within Indonesia. If you are located overseas and wish to order, please ') }}</span>
+                                    <span>{{ __trans('Pengiriman website hanya untuk Indonesia. Pesan dari luar negeri? ', 'Website checkout is only for Indonesia. Ordering from overseas? ') }}</span>
                                     <a href="https://wa.me/628132869806?text=Halo%20Toko%20Kopi%20Sembilan%2C%20saya%20berada%20di%20luar%20negeri%20dan%20ingin%20berdiskusi%20mengenai%20pemesanan%20kopi..." target="_blank" rel="noopener noreferrer" class="text-[#121212] underline hover:text-brand-accent transition-colors">
-                                        {{ __trans('diskusi dengan Admin via WhatsApp', 'discuss with Admin via WhatsApp') }}
+                                        {{ __trans('Hubungi admin via WhatsApp.', 'Contact admin via WhatsApp.') }}
                                     </a>
-                                    <span> {{ __trans('terlebih dahulu.', 'first.') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -189,7 +188,7 @@
                             <div class="flex items-center gap-3">
                                 <span class="material-symbols-outlined text-[#0284C7] text-2xl flex-shrink-0">my_location</span>
                                 <span class="text-xs font-semibold tracking-wide text-[#0369A1]">
-                                    {{ __trans('Hemat waktu. Isi lokasi Anda saat ini secara otomatis.', 'Save time. Autofill your current location.') }}
+                                    {{ __trans('Isi alamat pengiriman dari lokasi Anda sekarang.', 'Fill your shipping address from your current location.') }}
                                 </span>
                             </div>
                             <button type="button" onclick="autofillCurrentLocation()" id="autofill-btn" class="flex-shrink-0 bg-white border border-[#0284C7] text-[#0284C7] hover:bg-[#0284C7] hover:text-white font-bold text-xs px-4 py-2 rounded-full transition-all duration-200 shadow-sm active:scale-95 flex items-center gap-1.5 cursor-pointer">
@@ -273,13 +272,13 @@
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-[#121212]">
                         <label class="cursor-pointer relative">
-                            <input class="sr-only peer" name="payment" type="radio" value="Transfer BCA" {{ old('payment', 'Transfer BCA') === 'Transfer BCA' ? 'checked' : '' }}>
+                            <input class="sr-only peer" name="payment" type="radio" value="QRIS" {{ old('payment', 'QRIS') === 'QRIS' ? 'checked' : '' }}>
                             <div class="border border-neutral-300 p-6 flex flex-col gap-2 h-full peer-checked:bg-[#121212] peer-checked:text-white peer-checked:border-transparent transition-colors">
                                 <div class="flex justify-between items-start">
-                                    <span class="label-tiny font-bold">BCA</span>
-                                    <span class="material-symbols-outlined text-[20px]">account_balance</span>
+                                    <span class="label-tiny font-bold">QRIS</span>
+                                    <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
                                 </div>
-                                <p class="text-[11px] opacity-70 mt-auto">{{ __trans('Transfer ke Rekening BCA Toko Kopi Sembilan', 'Transfer to BCA Account of Toko Kopi Sembilan') }}</p>
+                                <p class="text-[11px] opacity-70 mt-auto">{{ __trans('Pembayaran melalui QRIS Toko Kopi Sembilan', 'Payment via QRIS of Toko Kopi Sembilan') }}</p>
                             </div>
                         </label>
                         <label class="cursor-pointer relative">
@@ -293,13 +292,13 @@
                             </div>
                         </label>
                         <label class="cursor-pointer relative">
-                            <input class="sr-only peer" name="payment" type="radio" value="QRIS" {{ old('payment') === 'QRIS' ? 'checked' : '' }}>
+                            <input class="sr-only peer" name="payment" type="radio" value="Transfer BCA" {{ old('payment') === 'Transfer BCA' ? 'checked' : '' }}>
                             <div class="border border-neutral-300 p-6 flex flex-col gap-2 h-full peer-checked:bg-[#121212] peer-checked:text-white peer-checked:border-transparent transition-colors">
                                 <div class="flex justify-between items-start">
-                                    <span class="label-tiny font-bold">QRIS</span>
-                                    <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+                                    <span class="label-tiny font-bold">BCA</span>
+                                    <span class="material-symbols-outlined text-[20px]">account_balance</span>
                                 </div>
-                                <p class="text-[11px] opacity-70 mt-auto">{{ __trans('Pembayaran melalui QRIS Toko Kopi Sembilan', 'Payment via QRIS of Toko Kopi Sembilan') }}</p>
+                                <p class="text-[11px] opacity-70 mt-auto">{{ __trans('Transfer ke Rekening BCA Toko Kopi Sembilan', 'Transfer to BCA Account of Toko Kopi Sembilan') }}</p>
                             </div>
                         </label>
                     </div>

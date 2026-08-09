@@ -151,7 +151,7 @@
                         <div>
                             <p class="label-tiny text-brand-accent mb-1">Penting</p>
                             <p class="font-sans text-xs text-brand-accent leading-relaxed">
-                                Transfer dengan jumlah tepat sesuai nominal yang tertera, lalu cantumkan kode pesanan Anda di berita transfer.
+                                {{ __trans('Transfer tepat sesuai nominal dan cantumkan kode pesanan di kolom berita/keterangan.', 'Transfer the exact amount and include the order code in the payment reference field.') }}
                             </p>
                         </div>
                     </div>
@@ -260,7 +260,7 @@
                                 </button>
                             </div>
                             <p class="font-sans text-[10px] text-neutral-400 mt-2 leading-relaxed">
-                                {{ __trans('Cantumkan kode pesanan di atas sebagai berita/keterangan transfer agar pesanan Anda dapat diverifikasi secara otomatis.', 'Include the order code above as transfer reference for automatic verification.') }}
+                                {{ __trans('Cantumkan kode ini di kolom berita transfer untuk verifikasi pesanan.', 'Include this code in the transfer reference field for order verification.') }}
                             </p>
                         </div>
                     </div>
@@ -457,7 +457,7 @@
                 </div>
             @endif
 
-            @if (in_array($order->status, ['Awaiting Payment', 'Awaiting Verification']))
+            @if (in_array((string) $order->status, ['Awaiting Payment', 'Awaiting Verification']))
                 <section class="border border-[#E5E7EB] bg-white p-5 sm:p-7 space-y-5" aria-labelledby="payment-proof-title">
                     <div class="border-b border-[#E5E7EB] pb-3">
                         <h2 id="payment-proof-title" class="label-tiny text-neutral-500">
@@ -678,10 +678,10 @@
                     <span class="material-symbols-outlined text-[16px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">track_changes</span>
                     <span>Lihat Status Pesanan</span>
                 </a>
-                <a href="{{ route('order.invoice.download', $order->uuid) }}" target="_blank"
+                <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank"
                    class="group flex w-full items-center justify-center gap-2.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_25px_rgba(18,18,18,0.35)] hover:scale-[1.01] active:scale-95 cursor-pointer">
-                    <span class="material-symbols-outlined text-[16px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">receipt</span>
-                    <span>{{ __trans('Unduh Invoice PDF', 'Download PDF Invoice') }}</span>
+                    <span class="material-symbols-outlined text-[16px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">print</span>
+                    <span>{{ __trans('Cetak / Preview Invoice', 'Print / Preview Invoice') }}</span>
                 </a>
             </div>
         </div>

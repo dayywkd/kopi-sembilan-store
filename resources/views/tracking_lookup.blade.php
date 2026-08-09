@@ -37,7 +37,7 @@
             <p class="label-tiny text-neutral-400">{{ __trans('ORDER TRACKING', 'ORDER TRACKING') }}</p>
             <h1 class="font-display text-3xl font-bold italic text-brand-dark">{{ __trans('Lacak Pesanan', 'Track Order') }}</h1>
             <p class="font-sans text-xs text-neutral-400 max-w-xs mx-auto leading-relaxed">
-                {{ __trans('Masukkan Kode Pesanan Anda dan Email/Nomor Telepon untuk melihat status pengiriman pesanan Anda.', 'Enter your Order Code and Email/Phone Number to check your shipping status.') }}
+                {{ __trans('Masukkan kode pesanan dan email atau nomor telepon yang Anda gunakan saat order.', 'Enter your order code and the email or phone number used when placing the order.') }}
             </p>
         </div>
 

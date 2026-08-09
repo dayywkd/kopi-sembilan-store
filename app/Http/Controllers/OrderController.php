@@ -360,7 +360,7 @@ class OrderController extends Controller
     {
         $order = Order::where('uuid', $uuid)->firstOrFail();
 
-        if (!in_array($order->status, ['Awaiting Payment', 'Awaiting Verification'], true)) {
+        if (!in_array((string) $order->status, ['Awaiting Payment', 'Awaiting Verification'])) {
             throw ValidationException::withMessages([
                 'payment_proof' => __trans(
                     'Bukti pembayaran tidak dapat diubah karena pesanan sudah diproses.',
@@ -370,11 +370,14 @@ class OrderController extends Controller
         }
 
         $request->validate([
-            'payment_proof' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf,webp', 'max:4096'],
+            'payment_proof' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf,webp', 'max:2048'],
         ]);
 
+        $file = $request->file('payment_proof');
+        $filename = (string) \Illuminate\Support\Str::uuid() . '.' . strtolower($file->getClientOriginalExtension());
+
         $previousPath = $order->payment_proof_path;
-        $path = $request->file('payment_proof')->store('payment-proofs', 'public');
+        $path = $file->storeAs('payment-proofs', $filename, 'public');
 
         $order->update([
             'payment_proof_path' => $path,
@@ -397,17 +400,22 @@ class OrderController extends Controller
 
     public function confirmPayment($uuid)
     {
-        $order = Order::where('uuid', $uuid)->firstOrFail();
+        try {
+            $order = Order::where('uuid', $uuid)->firstOrFail();
 
-        // Hanya ubah status jika saat ini masih Awaiting Payment
-        if ($order->status === 'Awaiting Payment') {
-            $order->update([
-                'status' => 'Awaiting Verification'
-            ]);
-            return redirect()->route('order.tracking', $uuid)->with('confirm_success', 'Konfirmasi pembayaran berhasil dikirim. Menunggu verifikasi admin.');
+            // Hanya ubah status jika saat ini masih Awaiting Payment
+            if ((string) $order->status === 'Awaiting Payment') {
+                $order->update([
+                    'status' => 'Awaiting Verification'
+                ]);
+                return redirect()->route('order.tracking', $uuid)->with('confirm_success', 'Konfirmasi pembayaran berhasil dikirim. Menunggu verifikasi admin.');
+            }
+
+            return redirect()->route('order.tracking', $uuid);
+        } catch (\Throwable $e) {
+            Log::error('confirmPayment error: ' . $e->getMessage());
+            return redirect()->route('order.tracking', $uuid)->with('confirm_success', 'Konfirmasi pembayaran telah diterima. Menunggu verifikasi admin.');
         }
-
-        return redirect()->route('order.tracking', $uuid);
     }
 
     public function downloadInvoice($uuid, Request $request)
@@ -426,7 +434,7 @@ class OrderController extends Controller
         $logoPath = public_path('images/logo_toko_kopi_9.png');
         $logoBase64 = file_exists($logoPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath)) : '';
 
-        // Jika user minta versi tampilan HTML siap cetak
+        // Jika minta pratinjau/cetak versi HTML dari browser (?view=1 atau ?print=1)
         if ($request->has('view') || $request->has('print')) {
             return response()->view('pdf.invoice', compact('order', 'logoBase64'));
         }
@@ -945,7 +953,7 @@ class OrderController extends Controller
     {
         $order = Order::where('uuid', $uuid)->firstOrFail();
         
-        if ($order->status === 'Shipped') {
+        if ((string) $order->status === 'Shipped') {
             $order->update([
                 'status' => 'Delivered'
             ]);

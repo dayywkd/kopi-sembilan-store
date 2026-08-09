@@ -34,7 +34,7 @@
         <span class="label-tiny text-[#5B5B5B] block mb-3">{{ __trans('TESTIMONI', 'TESTIMONIALS') }}</span>
         <h1 class="font-display text-4xl md:text-6xl uppercase italic text-brand-dark leading-tight">{{ __trans('Ulasan Pelanggan', 'Customer Reviews') }}</h1>
         <p class="font-sans text-sm text-neutral-500 max-w-md mx-auto mt-4 leading-relaxed">
-            {{ __trans('Temukan pendapat tulus dari para pelanggan setia kami tentang cita rasa kopi terbaik dari Roastery Toko Kopi Sembilan.', 'Discover honest feedback from our loyal customers about the finest coffee flavors from Toko Kopi Sembilan Roastery.') }}
+            {{ __trans('Apa kata pelanggan kami tentang kopi yang sudah mereka coba dari Toko Kopi Sembilan.', 'What our customers say about the coffee they have tried from Toko Kopi Sembilan.') }}
         </p>
     </section>
 

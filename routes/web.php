@@ -36,7 +36,7 @@ Route::get('/order/payment/{uuid}', [OrderController::class, 'payment'])->name('
 Route::get('/order/tracking/{uuid}', [OrderController::class, 'tracking'])->name('order.tracking');
 Route::post('/order/confirm-delivery/{uuid}', [OrderController::class, 'confirmDelivery'])->name('order.confirm_delivery');
 Route::post('/order/payment/{uuid}/proof', [OrderController::class, 'uploadPaymentProof'])->name('order.payment.proof')->middleware('throttle:5,1');
-Route::post('/order/payment/{uuid}/confirm', [OrderController::class, 'confirmPayment'])->name('order.payment.confirm')->middleware('throttle:5,1');
+Route::match(['get', 'post'], '/order/payment/{uuid}/confirm', [OrderController::class, 'confirmPayment'])->name('order.payment.confirm')->middleware('throttle:10,1');
 Route::get('/order/invoice/{uuid}/download', [OrderController::class, 'downloadInvoice'])->name('order.invoice.download');
 
 // Halaman Kemitraan Wholesale B2B
@@ -47,12 +47,12 @@ Route::post('/wholesale', [HomeController::class, 'submitWholesale']);
 Route::get('/api/cities', [OrderController::class, 'getCities']);
 Route::post('/api/shipping-cost', [OrderController::class, 'calculateShipping']);
 Route::get('/api/biteship/search-areas', [OrderController::class, 'searchAreas']);
-Route::post('/api/validate-coupon', [OrderController::class, 'validateCoupon']);
+Route::post('/api/validate-coupon', [OrderController::class, 'validateCoupon'])->middleware('throttle:10,1');
 Route::match(['get', 'post'], '/api/webhooks/biteship', [\App\Http\Controllers\BiteshipWebhookController::class, 'handle'])->name('biteship.webhook');
 
 // Autentikasi Kustom
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -85,22 +85,10 @@ Route::view('/terms-and-conditions', 'legal.terms_of_service')->name('legal.term
 Route::view('/refund-policy', 'legal.refund_policy')->name('legal.refund');
 
 // Pratinjau Halaman Maintenance
-Route::get('/maintenance', function () {
-    return response()->view('errors.503', [], 503);
-})->name('maintenance');
+Route::get('/maintenance', [HomeController::class, 'maintenance'])->name('maintenance');
 
 // Route Pengujian Halaman Error (Temporer)
-Route::get('/test-error/{code}', function ($code) {
-    if (in_array($code, [403, 404, 419, 500])) {
-        abort($code);
-    }
-    return 'Gunakan kode error: 403, 404, 419, atau 500. Contoh: /test-error/404';
-});
+Route::get('/test-error/{code}', [HomeController::class, 'testError']);
 
 // Switch Language Route
-Route::get('/lang/{locale}', function ($locale) {
-    if (in_array($locale, ['id', 'en'])) {
-        session(['locale' => $locale]);
-    }
-    return redirect()->back();
-})->name('lang.switch');
+Route::get('/lang/{locale}', [HomeController::class, 'switchLanguage'])->name('lang.switch');

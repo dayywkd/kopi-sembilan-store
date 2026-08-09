@@ -4,12 +4,13 @@ namespace App\Mail;
 
 use App\Models\Order;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class OrderStatusChanged extends Mailable
+class OrderStatusChanged extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
@@ -30,7 +31,7 @@ class OrderStatusChanged extends Mailable
     {
         $subject = 'Update Pesanan #' . $this->order->transaction_id;
         
-        switch ($this->order->status) {
+        switch ((string) $this->order->status) {
             case 'Paid':
                 $subject = 'Pembayaran Diterima - Pesanan #' . $this->order->transaction_id;
                 break;
