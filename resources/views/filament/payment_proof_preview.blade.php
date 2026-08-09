@@ -10,8 +10,8 @@
         <div class="p-4 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl space-y-3">
             <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-gray-200 dark:border-gray-700">
                 <div>
-                    <span class="text-[11px] text-gray-600 dark:text-gray-400 font-semibold uppercase tracking-wider block">Bukti Pembayaran</span>
-                    <span class="text-xs font-bold text-gray-900 dark:text-white">{{ $record->payment_method }} &bull; Rp {{ number_format((int)$record->total_paid, 0, ',', '.') }}</span>
+                    <span class="text-[11px] text-gray-700 dark:text-gray-200 font-bold uppercase tracking-wider block">Bukti Pembayaran</span>
+                    <span class="text-xs font-extrabold text-gray-900 dark:text-white">{{ $record->payment_method }} &bull; Rp {{ number_format((int)$record->total_paid, 0, ',', '.') }}</span>
                 </div>
                 <a href="{{ $downloadUrl }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg shadow-sm transition-colors cursor-pointer">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -29,10 +29,10 @@
                             PDF
                         </div>
                         <div class="flex-1 min-w-0">
-                            <p class="text-xs font-semibold text-gray-900 dark:text-gray-100 truncate">{{ basename($record->payment_proof_path) }}</p>
-                            <p class="text-[11px] text-gray-500 dark:text-gray-400">Dokumen PDF Bukti Transfer</p>
+                            <p class="text-xs font-bold text-gray-900 dark:text-white truncate">{{ basename($record->payment_proof_path) }}</p>
+                            <p class="text-[11px] text-gray-600 dark:text-gray-200">Dokumen PDF Bukti Transfer</p>
                         </div>
-                        <a href="{{ $proofUrl }}" target="_blank" class="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 text-xs font-semibold rounded-md transition-colors">
+                        <a href="{{ $proofUrl }}" target="_blank" class="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white text-xs font-bold rounded-md transition-colors">
                             Buka PDF
                         </a>
                     </div>
@@ -41,17 +41,17 @@
                          @click="openModal = true">
                         <img src="{{ $proofUrl }}" alt="Bukti Pembayaran #{{ $record->transaction_id }}" 
                              class="h-24 w-20 object-cover group-hover:scale-105 transition-transform duration-300">
-                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[10px] font-medium gap-1">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[10px] font-bold gap-1">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
                             </svg>
                             <span>Perbesar</span>
                         </div>
                     </div>
-                    <div class="text-xs text-gray-600 dark:text-gray-300 space-y-1">
-                        <p class="font-bold text-gray-900 dark:text-gray-100">Klik gambar thumbnail untuk memperbesar</p>
-                        <p class="text-[11px] text-gray-500 dark:text-gray-400">Pratinjau cepat dalam layar penuh (Lightbox)</p>
-                        <button type="button" @click="openModal = true" class="text-xs text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-semibold flex items-center gap-1 mt-1 cursor-pointer">
+                    <div class="text-xs space-y-1">
+                        <p class="font-extrabold text-gray-900 dark:text-white">Klik gambar thumbnail untuk memperbesar</p>
+                        <p class="text-[11px] text-gray-700 dark:text-gray-200 font-medium">Pratinjau cepat dalam layar penuh (Lightbox)</p>
+                        <button type="button" @click="openModal = true" class="text-xs text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-bold flex items-center gap-1 mt-1 cursor-pointer">
                             <span>Lihat Tampilan Penuh</span> &rarr;
                         </button>
                     </div>
