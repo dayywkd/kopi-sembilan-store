@@ -1,8 +1,8 @@
 <div class="space-y-4 font-sans">
     @if($record && $record->items && $record->items->count() > 0)
         <div class="overflow-x-auto border border-gray-200 dark:border-gray-800 rounded-lg shadow-sm">
-            <table class="w-full text-left text-sm text-gray-700 dark:text-gray-300 divide-y divide-gray-200 dark:divide-gray-800">
-                <thead class="bg-gray-50 dark:bg-gray-800/80 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+            <table class="w-full text-left text-sm divide-y divide-gray-200 dark:divide-gray-800">
+                <thead class="bg-gray-100 dark:bg-gray-800/90 text-xs font-bold text-gray-700 dark:text-gray-200 uppercase tracking-wider">
                     <tr>
                         <th class="px-4 py-3">Produk</th>
                         <th class="px-4 py-3">Ukuran / Varian</th>
@@ -13,27 +13,27 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100 dark:divide-gray-800 bg-white dark:bg-gray-900">
                     @foreach($record->items as $item)
-                        <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-800/50 transition-colors">
+                        <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-800/60 transition-colors">
                             <td class="px-4 py-3 flex items-center gap-3">
                                 @if($item->product && $item->product->image_url)
-                                    <img src="{{ $item->product->image_url }}" alt="{{ $item->product_name }}" class="w-10 h-12 object-contain rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-0.5 flex-shrink-0">
+                                    <img src="{{ $item->product->image_url }}" alt="{{ $item->product_name }}" class="w-10 h-12 object-contain rounded border border-gray-200 dark:border-gray-700 bg-white p-0.5 flex-shrink-0">
                                 @else
                                     <div class="w-10 h-12 bg-gray-100 dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-400 text-xs flex-shrink-0">Kopi</div>
                                 @endif
-                                <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $item->product_name }}</span>
+                                <span class="font-bold text-gray-900 dark:text-white" style="color: currentColor;">{{ $item->product_name }}</span>
                             </td>
-                            <td class="px-4 py-3 text-gray-600 dark:text-gray-400">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200">
+                            <td class="px-4 py-3">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-bold bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700">
                                     {{ $item->grind_size ?? '100gr' }}
                                 </span>
                             </td>
-                            <td class="px-4 py-3 text-center font-semibold text-gray-900 dark:text-gray-100">
+                            <td class="px-4 py-3 text-center font-bold text-gray-900 dark:text-white">
                                 {{ $item->quantity }}x
                             </td>
-                            <td class="px-4 py-3 text-right text-gray-600 dark:text-gray-400">
+                            <td class="px-4 py-3 text-right font-medium text-gray-800 dark:text-gray-200">
                                 Rp {{ number_format((int)$item->price, 0, ',', '.') }}
                             </td>
-                            <td class="px-4 py-3 text-right font-semibold text-gray-900 dark:text-gray-100">
+                            <td class="px-4 py-3 text-right font-bold text-gray-900 dark:text-white">
                                 Rp {{ number_format((int)($item->price * $item->quantity), 0, ',', '.') }}
                             </td>
                         </tr>
@@ -43,37 +43,37 @@
         </div>
 
         <!-- Ringkasan Rincian Biaya -->
-        <div class="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg p-4 space-y-2 text-sm">
+        <div class="bg-gray-50 dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 rounded-lg p-4 space-y-2.5 text-sm">
             <div class="flex justify-between text-gray-600 dark:text-gray-300">
-                <span>Subtotal Produk:</span>
-                <span class="font-medium text-gray-800 dark:text-gray-200">Rp {{ number_format((int)$record->subtotal, 0, ',', '.') }}</span>
+                <span class="font-medium">Subtotal Produk:</span>
+                <span class="font-bold text-gray-900 dark:text-white">Rp {{ number_format((int)$record->subtotal, 0, ',', '.') }}</span>
             </div>
             @if((int)$record->discount_amount > 0)
-                <div class="flex justify-between text-emerald-600 dark:text-emerald-400 font-semibold">
+                <div class="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold">
                     <span>Diskon Kupon ({{ $record->coupon_code }}):</span>
                     <span>- Rp {{ number_format((int)$record->discount_amount, 0, ',', '.') }}</span>
                 </div>
             @endif
             <div class="flex justify-between text-gray-600 dark:text-gray-300">
-                <span>Ongkos Kirim:</span>
+                <span class="font-medium">Ongkos Kirim:</span>
                 <span>
                     @if($record->courier === 'pickup' || str_contains(strtolower($record->shipping_address ?? ''), 'ambil di toko'))
-                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Gratis (Ambil di Toko)</span>
+                        <span class="text-emerald-600 dark:text-emerald-400 font-bold">Gratis (Ambil di Toko)</span>
                     @elseif((int)$record->shipping_cost === 0)
-                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Gratis (Promo Bebas Ongkir)</span>
+                        <span class="text-emerald-600 dark:text-emerald-400 font-bold">Gratis (Promo Bebas Ongkir)</span>
                     @else
-                        <span class="font-medium text-gray-800 dark:text-gray-200">Rp {{ number_format((int)$record->shipping_cost, 0, ',', '.') }}</span>
+                        <span class="font-bold text-gray-900 dark:text-white">Rp {{ number_format((int)$record->shipping_cost, 0, ',', '.') }}</span>
                     @endif
                 </span>
             </div>
-            <div class="pt-2 border-t border-gray-200 dark:border-gray-700 flex justify-between font-bold text-base text-gray-900 dark:text-gray-100">
+            <div class="pt-2.5 border-t border-gray-200 dark:border-gray-700 flex justify-between font-extrabold text-base text-gray-900 dark:text-white">
                 <span>Total Pembayaran:</span>
                 <span class="text-emerald-600 dark:text-emerald-400">Rp {{ number_format((int)$record->total_paid, 0, ',', '.') }}</span>
             </div>
         </div>
 
         @if(!empty($record->order_notes))
-            <div class="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 rounded-lg text-amber-900 dark:text-amber-200 text-xs">
+            <div class="p-3 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900/60 rounded-lg text-amber-900 dark:text-amber-200 text-xs">
                 <span class="font-bold uppercase tracking-wider block mb-1">Catatan Pembeli:</span>
                 <p class="italic">"{{ $record->order_notes }}"</p>
             </div>
