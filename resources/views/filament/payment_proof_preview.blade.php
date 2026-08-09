@@ -7,11 +7,11 @@
             $isPdf = $ext === 'pdf';
         @endphp
 
-        <div class="p-3.5 bg-gray-50/80 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-800 rounded-xl space-y-3">
+        <div class="p-3.5 bg-gray-50/80 dark:bg-gray-900/90 border border-gray-200 dark:border-gray-800 rounded-xl space-y-3">
             <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-gray-200/70 dark:border-gray-800">
                 <div>
                     <span class="text-[11px] text-gray-500 dark:text-gray-400 font-semibold uppercase tracking-wider block">Bukti Pembayaran</span>
-                    <span class="text-xs font-bold text-gray-900 dark:text-gray-100">{{ $record->payment_method }} &bull; Rp {{ number_format((int)$record->total_paid, 0, ',', '.') }}</span>
+                    <span class="text-xs font-bold text-gray-900 dark:text-white">{{ $record->payment_method }} &bull; Rp {{ number_format((int)$record->total_paid, 0, ',', '.') }}</span>
                 </div>
                 <a href="{{ $downloadUrl }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg shadow-sm transition-colors cursor-pointer">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,10 +48,10 @@
                             <span>Perbesar</span>
                         </div>
                     </div>
-                    <div class="text-xs text-gray-600 dark:text-gray-400 space-y-1">
-                        <p class="font-medium text-gray-800 dark:text-gray-200">Klik gambar thumbnail untuk memperbesar</p>
+                    <div class="text-xs text-gray-600 dark:text-gray-300 space-y-1">
+                        <p class="font-bold text-gray-900 dark:text-gray-100">Klik gambar thumbnail untuk memperbesar</p>
                         <p class="text-[11px] text-gray-500 dark:text-gray-400">Pratinjau cepat dalam layar penuh (Lightbox)</p>
-                        <button type="button" @click="openModal = true" class="text-xs text-amber-600 dark:text-amber-400 hover:text-amber-700 font-semibold flex items-center gap-1 mt-1 cursor-pointer">
+                        <button type="button" @click="openModal = true" class="text-xs text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-semibold flex items-center gap-1 mt-1 cursor-pointer">
                             <span>Lihat Tampilan Penuh</span> &rarr;
                         </button>
                     </div>
