@@ -35,7 +35,7 @@
         <span class="label-tiny text-[#5B5B5B] block mb-3">{{ __trans('KUNJUNGI KAMI', 'VISIT US') }}</span>
         <h1 class="font-display text-4xl md:text-6xl uppercase italic text-brand-dark leading-tight">{{ __trans('Lokasi Roastery', 'Roastery Location') }}</h1>
         <p class="font-sans text-sm text-neutral-500 max-w-md mx-auto mt-4 leading-relaxed">
-            {{ __trans('Menyajikan kopi segar beraroma khas yang disangrai langsung di Kutorejo, Tuban. Datang dan rasakan aromanya.', 'Serving freshly roasted coffee with unique aromas roasted right in Kutorejo, Tuban. Visit and experience the aroma.') }}
+            {{ __trans('Roastery & kedai kami berlokasi di Kutorejo, Tuban. Melayani pembelian langsung, pengambilan pesanan, dan penyeduhan di tempat.', 'Our roastery & coffee bar is located in Kutorejo, Tuban. Open for walk-ins, order pickups, and manual brews.') }}
         </p>
     </section>
 
@@ -108,7 +108,7 @@
             <span class="label-tiny text-neutral-400">{{ __trans('GALERI FOTO', 'PHOTO GALLERY') }}</span>
             <h2 class="font-display text-3xl md:text-5xl uppercase italic text-brand-dark font-bold">{{ __trans('Suasana Roastery', 'Roastery Atmosphere') }}</h2>
             <p class="font-sans text-xs text-neutral-400 italic">
-                {{ __trans('*Foto-foto berikut adalah dokumentasi suasana pemanggangan dan penyajian kami di Tuban.', '*The following photos are snapshots of our roasting and serving environment in Tuban.') }}
+                {{ __trans('*Sekilas suasana roasting dan penyeduhan harian kami di Tuban.', '*A glimpse into our daily roasting and brewing in Tuban.') }}
             </p>
         </div>
         
@@ -122,7 +122,7 @@
                 </div>
                 <div class="p-5 bg-white text-center border-t border-[#E5E7EB]">
                     <span class="label-tiny text-[9px] text-neutral-400">{{ __trans('PROSES ROASTING', 'ROASTING PROCESS') }}</span>
-                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">{{ __trans('Mesin Roasting Kopi', 'Coffee Roasting Machine') }}</p>
+                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">{{ __trans('Mesin Sangrai Kopi', 'Coffee Roaster') }}</p>
                 </div>
             </div>
             
@@ -135,7 +135,7 @@
                 </div>
                 <div class="p-5 bg-white text-center border-t border-[#E5E7EB]">
                     <span class="label-tiny text-[9px] text-neutral-400">{{ __trans('INTERIOR KEDAI', 'STORE INTERIOR') }}</span>
-                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">{{ __trans('Suasana Bar Kopi', 'Coffee Bar Ambience') }}</p>
+                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">{{ __trans('Bar & Area Seduh', 'Coffee Bar & Brew Station') }}</p>
                 </div>
             </div>
             
@@ -148,7 +148,7 @@
                 </div>
                 <div class="p-5 bg-white text-center border-t border-[#E5E7EB]">
                     <span class="label-tiny text-[9px] text-neutral-400">{{ __trans('PENYEDUHAN MANUAL', 'MANUAL BREWING') }}</span>
-                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">{{ __trans('Sajian V60 Fresh Brew', 'V60 Fresh Brew Serving') }}</p>
+                    <p class="font-display text-sm font-semibold italic text-[#121212] mt-1">{{ __trans('Seduh Manual V60', 'V60 Pour Over') }}</p>
                 </div>
             </div>
         </div>

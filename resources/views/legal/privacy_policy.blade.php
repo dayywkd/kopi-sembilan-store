@@ -46,7 +46,7 @@
 
             <h2 class="label-tiny text-neutral-800 font-bold border-b border-neutral-200 pb-2">{{ __trans('05 / Hubungi Kami', '05 / Contact Us') }}</h2>
             <p>
-                {{ __trans('Jika Anda memiliki pertanyaan mengenai perlindungan data pribadi Anda, silakan hubungi kami melalui alamat email owner@kopisembilan.com atau melalui WhatsApp resmi kami.', 'If you have questions regarding data privacy, please reach us via email at owner@kopisembilan.com or our official WhatsApp.') }}
+                {{ __trans('Jika Anda memiliki pertanyaan mengenai perlindungan data pribadi Anda, silakan hubungi kami melalui WhatsApp resmi kami.', 'If you have questions regarding data privacy, please reach us via WhatsApp.') }}
             </p>
         </section>
     </div>

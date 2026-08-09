@@ -434,7 +434,7 @@ class OrderController extends Controller
         $logoPath = public_path('images/logo_toko_kopi_9.png');
         $logoBase64 = file_exists($logoPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath)) : '';
 
-        // Jika user minta versi tampilan HTML siap cetak
+        // Jika minta pratinjau/cetak versi HTML dari browser (?view=1 atau ?print=1)
         if ($request->has('view') || $request->has('print')) {
             return response()->view('pdf.invoice', compact('order', 'logoBase64'));
         }

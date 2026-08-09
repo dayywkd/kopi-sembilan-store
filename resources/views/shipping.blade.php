@@ -675,16 +675,11 @@
             </div>
             @endif
 
-            <div class="border-t border-[#E5E7EB] pt-8 flex flex-col sm:flex-row gap-3">
-                <a href="{{ route('order.invoice.download', $order->uuid) }}" target="_blank"
-                   class="group flex-1 flex items-center justify-center gap-2.5 bg-[#121212] text-white px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-neutral-800 hover:scale-[1.01] active:scale-95 cursor-pointer">
-                    <span class="material-symbols-outlined text-[18px]">download</span>
-                    <span>{{ __trans('Unduh Invoice PDF', 'Download PDF Invoice') }}</span>
-                </a>
+            <div class="border-t border-[#E5E7EB] pt-8 flex justify-center">
                 <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank"
-                   class="group flex-1 flex items-center justify-center gap-2.5 bg-white border border-neutral-300 text-[#121212] px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-neutral-100 hover:scale-[1.01] active:scale-95 cursor-pointer">
+                   class="group w-full sm:w-auto flex items-center justify-center gap-2.5 bg-[#121212] text-white px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-brand-accent hover:scale-[1.01] active:scale-95 cursor-pointer">
                     <span class="material-symbols-outlined text-[18px]">print</span>
-                    <span>{{ __trans('Lihat & Cetak Invoice', 'View & Print Invoice') }}</span>
+                    <span>{{ __trans('Cetak / Pratinjau Invoice', 'Print / Preview Invoice') }}</span>
                 </a>
             </div>
         </div>
