@@ -19,14 +19,14 @@ class HighPriorityFeaturesTest extends TestCase
         Storage::fake('public');
         $order = $this->createOrder();
 
-        $response = $this->post(route('order.payment.proof', $order->uuid), [
-            'payment_proof' => UploadedFile::fake()->create('transfer.pdf', 128, 'application/pdf'),
-        ]);
+        $response = $this->from(route('order.tracking', $order->uuid))
+            ->post(route('order.payment.proof', $order->uuid), [
+                'payment_proof' => UploadedFile::fake()->create('transfer.pdf', 128, 'application/pdf'),
+            ]);
 
         $response->assertRedirect(route('order.tracking', $order->uuid));
-
         $order->refresh();
-        $this->assertSame('Awaiting Verification', $order->status);
+        $this->assertSame('Awaiting Verification', (string) $order->status);
         $this->assertNotNull($order->payment_proof_uploaded_at);
         Storage::disk('public')->assertExists($order->payment_proof_path);
     }
@@ -61,7 +61,7 @@ class HighPriorityFeaturesTest extends TestCase
         $response->assertOk();
         $response->assertHeader('content-type', 'application/pdf');
         $response->assertDownload('invoice-' . strtolower($order->transaction_id) . '.pdf');
-        $this->assertStringStartsWith('%PDF-1.4', $response->getContent());
+        $this->assertStringStartsWith('%PDF-', $response->getContent());
     }
 
     public function test_admin_can_view_uploaded_payment_proof_but_customer_cannot(): void

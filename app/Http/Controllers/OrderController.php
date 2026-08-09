@@ -370,11 +370,14 @@ class OrderController extends Controller
         }
 
         $request->validate([
-            'payment_proof' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf,webp', 'max:4096'],
+            'payment_proof' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf,webp', 'max:2048'],
         ]);
 
+        $file = $request->file('payment_proof');
+        $filename = (string) \Illuminate\Support\Str::uuid() . '.' . strtolower($file->getClientOriginalExtension());
+
         $previousPath = $order->payment_proof_path;
-        $path = $request->file('payment_proof')->store('payment-proofs', 'public');
+        $path = $file->storeAs('payment-proofs', $filename, 'public');
 
         $order->update([
             'payment_proof_path' => $path,

@@ -74,4 +74,35 @@ class HomeController extends Controller
     {
         return view('faq');
     }
+
+    /**
+     * Menampilkan pratinjau halaman maintenance (503).
+     */
+    public function maintenance()
+    {
+        return response()->view('errors.503', [], 503);
+    }
+
+    /**
+     * Route pengujian halaman error (temporer).
+     */
+    public function testError($code)
+    {
+        $codeInt = (int) $code;
+        if (in_array($codeInt, [403, 404, 419, 500])) {
+            abort($codeInt);
+        }
+        return 'Gunakan kode error: 403, 404, 419, atau 500. Contoh: /test-error/404';
+    }
+
+    /**
+     * Mengubah bahasa aplikasi.
+     */
+    public function switchLanguage($locale)
+    {
+        if (in_array($locale, ['id', 'en'])) {
+            session(['locale' => $locale]);
+        }
+        return redirect()->back();
+    }
 }
