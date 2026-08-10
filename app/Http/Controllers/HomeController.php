@@ -105,4 +105,29 @@ class HomeController extends Controller
         }
         return redirect()->back();
     }
+
+    /**
+     * Pengujian Pengiriman Email Resend.com.
+     */
+    public function testResendEmail(\Illuminate\Http\Request $request)
+    {
+        $recipient = $request->query('to', 'udaywakid78@gmail.com');
+        try {
+            \Illuminate\Support\Facades\Mail::raw('Halo! Ini adalah email tes pengiriman dari Toko Kopi Sembilan menggunakan Resend.com. Email terkirim dan berhasil masuk ke inbox!', function ($message) use ($recipient) {
+                $message->to($recipient)
+                    ->subject('☕ Tes Pengiriman Email Toko Kopi Sembilan (Resend)');
+            });
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Email berhasil dikirim via Resend ke ' . $recipient,
+                'note' => 'Silakan cek folder Inbox / Spam.',
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal mengirim email: ' . $e->getMessage(),
+                'tip' => 'Pastikan RESEND_API_KEY valid di file .env Anda.',
+            ], 500);
+        }
+    }
 }

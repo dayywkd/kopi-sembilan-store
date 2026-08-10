@@ -9,6 +9,12 @@
     <meta name="keywords" content="toko kopi, biji kopi, specialty coffee, roastery, kopi tuban, kopi sembilan, kopi indonesia">
     <meta name="author" content="Toko Kopi Sembilan">
     
+    @if (request()->is('order/*') || request()->is('cart') || request()->is('checkout') || request()->routeIs('order.*'))
+        <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+        <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+    @else
+        <meta name="robots" content="index, follow">
+    @endif
     <!-- OpenGraph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="@yield('title', 'Toko Kopi Sembilan | Specialty Coffee | SCA Certified | Roastery')">
