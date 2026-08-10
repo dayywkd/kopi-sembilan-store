@@ -38,11 +38,19 @@
     <!-- Compiled CSS & JS via Vite (production-ready, replaces Tailwind Play CDN) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
-    <!-- Google Fonts: font-display=swap agar teks langsung tampil tanpa FOIT -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet"/>
-    <!-- Material Symbols: load async agar tidak blokir render -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"></noscript>
+    <!-- Preload font latin utama (Outfit) agar teks LCP tidak tertunda -->
+    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2"
+          as="font" type="font/woff2" crossorigin>
+
+    <!-- Google Fonts: non-blocking load, font-display=swap mencegah FOIT -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+          rel="stylesheet" media="print" onload="this.media='all'"/>
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+    </noscript>
+    <!-- Material Symbols: load async (display=swap, bukan display=block yang tidak valid) -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"></noscript>
     
     <!-- Lenis & GSAP: defer agar tidak blokir rendering awal halaman -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
