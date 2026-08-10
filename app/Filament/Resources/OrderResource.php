@@ -83,12 +83,44 @@ class OrderResource extends Resource
                             ->required(),
                         Forms\Components\TextInput::make('tracking_number')
                             ->maxLength(255)
-                            ->label('Nomor Resi / Tracking Number')
+                            ->label('Nomor Resi / Waybill ID')
+                            ->placeholder('Contoh: JNE-123456789 atau ID Resi Biteship')
+                            ->helperText('Diisi otomatis jika memakai Biteship, atau dapat diketik manual untuk pengiriman sendiri.')
                             ->hidden(fn ($get, $record) => ($get('courier') === 'pickup') || ($record && $record->courier === 'pickup')),
+                        Forms\Components\Placeholder::make('biteship_resi_guide')
+                            ->hiddenLabel()
+                            ->content(function () {
+                                return new \Illuminate\Support\HtmlString('
+                                    <style>
+                                        .dark .fi-biteship-guide { background-color: #111827 !important; border-color: #374151 !important; color: #ffffff !important; }
+                                        .dark .fi-biteship-guide strong, .dark .fi-biteship-guide span, .dark .fi-biteship-guide li { color: #ffffff !important; }
+                                        .dark .fi-biteship-guide a { color: #60a5fa !important; }
+                                    </style>
+                                    <div class="fi-biteship-guide p-4 bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl space-y-3 mt-2 text-xs sm:text-sm text-gray-900 dark:text-white">
+                                        <div class="flex items-center gap-2 font-bold text-sm text-gray-900 dark:text-white">
+                                            <svg class="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            </svg>
+                                            <span>Panduan Mode Resi & Pengiriman</span>
+                                        </div>
+                                        <ul class="list-disc pl-5 space-y-1.5 text-gray-800 dark:text-white leading-relaxed">
+                                            <li><strong class="text-gray-900 dark:text-white">Mode Otomatis (Biteship API):</strong> Gunakan tombol <em>"Order Kurir Biteship"</em> pada bagian kanan atas untuk memesan kurir secara otomatis. Nomor resi dan status lacak akan ter-update otomatis via webhook.</li>
+                                            <li><strong class="text-gray-900 dark:text-white">Mode Manual (Input Resi):</strong> Jika pengiriman menggunakan JNE/J&T konter manual, GoSend manual, atau kurir pribadi toko, masukkan nomor resi pada kolom <em>Nomor Resi / Waybill ID</em> di atas lalu klik Simpan Perubahan.</li>
+                                        </ul>
+                                        <div class="pt-2.5 border-t border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-2">
+                                            <span class="text-gray-700 dark:text-gray-200">Lacak paket, cek tarif, atau top up saldo Biteship:</span>
+                                            <a href="https://dashboard.biteship.com" target="_blank" rel="noopener noreferrer" class="font-bold text-blue-600 dark:text-blue-400 hover:underline">
+                                                Buka Dashboard Biteship &rarr;
+                                            </a>
+                                        </div>
+                                    </div>
+                                ');
+                            })
+                            ->columnSpanFull(),
                     ])->columns(2),
 
                 Forms\Components\Section::make('Detail Produk Yang Dibeli')
-                    ->description('Daftar item produk, varian gilingan, jumlah, dan rincian subtotal pembayaran.')
+                    ->description('Daftar item produk, varian ukuran, jumlah, dan rincian subtotal pembayaran.')
                     ->schema([
                         Forms\Components\Placeholder::make('items_detail')
                             ->hiddenLabel()

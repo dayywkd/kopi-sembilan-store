@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/about', 'about')->name('about');
 Route::view('/lab', 'lab')->name('lab');
-Route::view('/location', 'location')->name('location');
+Route::redirect('/location', '/about', 301)->name('location');
 Route::get('/reviews', [HomeController::class, 'reviews'])->name('reviews');
 Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
 Route::get('/shop', [ProductController::class, 'index'])->name('shop');

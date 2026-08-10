@@ -12,6 +12,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Support\RawJs;
 
 class ProductResource extends Resource
 {
@@ -42,8 +43,11 @@ class ProductResource extends Resource
                                     ->maxLength(255)
                                     ->unique(ignoreRecord: true),
                                 Forms\Components\TextInput::make('price')
-                                    ->numeric()
                                     ->prefix('Rp')
+                                    ->placeholder('150.000')
+                                    ->mask(RawJs::make('$money($input, \'.\', \',\', 0)'))
+                                    ->formatStateUsing(fn ($state) => filled($state) ? number_format((float)$state, 0, '', '.') : '')
+                                    ->dehydrateStateUsing(fn ($state) => is_numeric($state) ? (float)$state : (float) str_replace(['.', ','], '', (string)$state))
                                     ->required(),
                                 Forms\Components\TextInput::make('stock')
                                     ->numeric()
@@ -56,11 +60,31 @@ class ProductResource extends Resource
                                     ])
                                     ->default('AVAILABLE')
                                     ->required(),
-                                Forms\Components\TextInput::make('roast_level')
-                                    ->maxLength(100),
+                                Forms\Components\Select::make('roast_level')
+                                    ->label('Roast Level')
+                                    ->options([
+                                        'Light' => 'Light',
+                                        'Medium-Light' => 'Medium-Light',
+                                        'Medium' => 'Medium',
+                                        'Medium-Dark' => 'Medium-Dark',
+                                        'Dark' => 'Dark',
+                                        'Omni Roast' => 'Omni Roast',
+                                    ])
+                                    ->searchable()
+                                    ->createOptionForm([
+                                        Forms\Components\TextInput::make('custom_roast')
+                                            ->label('Roast Level Baru (Custom)')
+                                            ->required(),
+                                    ])
+                                    ->createOptionUsing(fn (array $data): string => $data['custom_roast'])
+                                    ->placeholder('Pilih / Cari Roast Level'),
                                 Forms\Components\TextInput::make('altitude')
                                     ->maxLength(100),
                             ]),
+                        Forms\Components\Textarea::make('description')
+                            ->label('Deskripsi Singkat (Intro)')
+                            ->rows(4)
+                            ->maxLength(1000),
                         Forms\Components\TextInput::make('sensory_notes')
                             ->maxLength(255),
                         Forms\Components\FileUpload::make('image_path')
@@ -104,8 +128,11 @@ class ProductResource extends Resource
                                     ->placeholder('e.g. 100gr, 500gr, 1kg')
                                     ->helperText('Contoh: 100gr, 250gr, 500gr, 1kg'),
                                 Forms\Components\TextInput::make('price')
-                                    ->numeric()
                                     ->prefix('Rp')
+                                    ->placeholder('150.000')
+                                    ->mask(RawJs::make('$money($input, \'.\', \',\', 0)'))
+                                    ->formatStateUsing(fn ($state) => filled($state) ? number_format((float)$state, 0, '', '.') : '')
+                                    ->dehydrateStateUsing(fn ($state) => is_numeric($state) ? (float)$state : (float) str_replace(['.', ','], '', (string)$state))
                                     ->required(),
                             ])
                             ->default([

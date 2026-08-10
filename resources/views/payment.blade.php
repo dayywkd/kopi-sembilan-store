@@ -451,7 +451,7 @@
                         </form>
 
                         <p class="font-sans text-[10px] text-center text-neutral-400 uppercase tracking-wider">
-                            Tim kami akan memverifikasi dan memulai proses roasting dalam 1×24 jam
+                            Tim kami akan memverifikasi pembayaran dan menyiapkan pesanan Anda.
                         </p>
                     </div>
                 </div>

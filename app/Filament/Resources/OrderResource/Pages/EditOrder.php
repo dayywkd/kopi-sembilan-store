@@ -36,7 +36,7 @@ class EditOrder extends EditRecord
 
                 if (!in_array($newStatus, $allowedTransitions)) {
                     Notification::make()
-                        ->title('Transisi Status Tidak Diizinkan ⛔')
+                        ->title('Transisi Status Tidak Diizinkan')
                         ->body(
                             "Status tidak bisa diubah dari **\"{$currentStatusString}\"** menjadi **\"{$newStatus}\"**.\n\n" .
                             "Status yang diizinkan dari sini: " .
@@ -62,6 +62,43 @@ class EditOrder extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            Actions\Action::make('createBiteshipOrder')
+                ->label('Order Kurir Biteship')
+                ->icon('heroicon-o-truck')
+                ->color('primary')
+                ->requiresConfirmation()
+                ->modalHeading('Order Kurir via Biteship')
+                ->modalDescription('Apakah Anda yakin ingin memproses order pengiriman kurir melalui API Biteship?')
+                ->action(function () {
+                    /** @var Order $record */
+                    $record = $this->getRecord();
+                    
+                    $res = \App\Services\BiteshipService::createOrder($record);
+
+                    if (!empty($res['success'])) {
+                        Notification::make()
+                            ->title('Order Biteship Berhasil Diproses')
+                            ->body($res['message'] ?? 'Order kurir berhasil dikirim ke Biteship.')
+                            ->success()
+                            ->send();
+
+                        $this->refreshFormData(['tracking_number', 'status']);
+                    } else {
+                        Notification::make()
+                            ->title('Gagal Order Biteship')
+                            ->body($res['message'] ?? 'Terjadi kesalahan saat menghubungi API Biteship.')
+                            ->danger()
+                            ->persistent()
+                            ->send();
+                    }
+                }),
+
+            Actions\Action::make('openBiteshipDashboard')
+                ->label('Buka Dashboard Biteship')
+                ->icon('heroicon-o-arrow-top-right-on-square')
+                ->color('gray')
+                ->url('https://dashboard.biteship.com', shouldOpenInNewTab: true),
+
             Actions\DeleteAction::make(),
         ];
     }

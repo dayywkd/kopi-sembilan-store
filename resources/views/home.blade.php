@@ -428,9 +428,13 @@
                             Jl. Pemuda Kutorejo Gg. II No.230,<br/>Kutorejo, Tuban, Jawa Timur 62311
                         </span>
                     </div>
-                    <div class="flex justify-between items-baseline gap-4 border-t border-neutral-100 pt-3">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-baseline gap-2 border-t border-neutral-100 pt-3">
                         <span class="label-tiny text-neutral-400">{{ __trans('JAM OPERASIONAL', 'OPERATING HOURS') }}</span>
-                        <span class="text-neutral-700 font-medium">{{ __trans('Senin - Minggu (08.00 - 22.00 WIB)', 'Monday - Sunday (08.00 - 22.00 WIB)') }}</span>
+                        <div class="text-neutral-700 font-medium text-right space-y-0.5">
+                            <p>{{ __trans('Sel - Kam: 10.00 - 23.00 WIB', 'Tue - Thu: 10.00 - 23.00 WIB') }}</p>
+                            <p>{{ __trans('Jum: 14.00 - 23.00 WIB | Sen: Tutup', 'Fri: 14.00 - 23.00 WIB | Mon: Closed') }}</p>
+                            <p>{{ __trans('Sab - Min: 07.00 - 23.00 WIB', 'Sat - Sun: 07.00 - 23.00 WIB') }}</p>
+                        </div>
                     </div>
                     
                     <div class="pt-4">

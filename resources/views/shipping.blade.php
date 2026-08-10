@@ -149,9 +149,9 @@
                     @elseif ($statusStr === 'Awaiting Verification')
                         Konfirmasi pembayaran Anda telah kami terima dan sedang diverifikasi oleh admin.
                     @elseif ($statusStr === 'Paid')
-                        Pembayaran terverifikasi. Kopi Anda sedang masuk jadwal roasting.
+                        Pembayaran terverifikasi. Pesanan Anda masuk antrian pengemasan.
                     @elseif ($statusStr === 'Packing')
-                        {{ $isPickupOrder ? 'Biji kopi sedang di-roast dan dipersiapkan untuk Anda ambil di roastery kami.' : 'Biji kopi sedang di-roast dan dikemas dengan presisi di Tuban Roastery.' }}
+                        {{ $isPickupOrder ? 'Pesanan Anda sedang dipersiapkan untuk Anda ambil di roastery kami.' : 'Pesanan Anda sedang dikemas dengan rapi oleh tim kami.' }}
                     @elseif ($statusStr === 'Shipped')
                         {{ $isPickupOrder ? 'Pesanan Anda telah siap di roastery Tuban. Silakan ambil langsung di toko kami.' : 'Paket Anda telah diserahkan ke kurir dan sedang dalam perjalanan.' }}
                     @else
@@ -288,18 +288,18 @@
                         'num'   => '02',
                         'label' => 'Pembayaran Terverifikasi',
                         'desc_done'    => 'Lunas via ' . $order->payment_method,
-                        'desc_active'  => 'Pembayaran baru saja dikonfirmasi. Kopi masuk antrian roasting.',
+                        'desc_active'  => 'Pembayaran baru saja dikonfirmasi. Pesanan masuk antrian penyiapan.',
                         'desc_pending' => $statusStr === 'Awaiting Verification' ? 'Menunggu verifikasi pembayaran oleh admin.' : 'Menunggu konfirmasi pembayaran.',
                         'icon'  => 'verified',
                     ],
                     [
                         'idx'   => 2,
                         'num'   => '03',
-                        'label' => $isPickupOrder ? 'Roasting & Persiapan' : 'Roasting & Pengemasan',
-                        'desc_done'    => $isPickupOrder ? 'Roasting dan persiapan selesai.' : 'Roasting dan pengemasan selesai.',
-                        'desc_active'  => 'Kopi sedang di-roast dengan profil khusus di Tuban Roastery. Est. 24 jam.',
-                        'desc_pending' => $isPickupOrder ? 'Menunggu proses roasting & persiapan.' : 'Menunggu proses roasting & pengemasan.',
-                        'icon'  => 'local_fire_department',
+                        'label' => $isPickupOrder ? 'Penyiapan & Persiapan' : 'Pengemasan & Penyiapan',
+                        'desc_done'    => $isPickupOrder ? 'Persiapan selesai.' : 'Pengemasan dan penyiapan selesai.',
+                        'desc_active'  => 'Pesanan sedang dikemas dan dipersiapkan oleh tim toko kami.',
+                        'desc_pending' => $isPickupOrder ? 'Menunggu proses penyiapan.' : 'Menunggu pengemasan & penyiapan.',
+                        'icon'  => 'inventory_2',
                     ],
                     [
                         'idx'   => 3,

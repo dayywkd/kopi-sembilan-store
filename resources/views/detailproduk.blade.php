@@ -142,7 +142,7 @@
 
                 <!-- Intro Description -->
                 <p class="font-sans font-light text-sm text-neutral-600 leading-relaxed">
-                    {{ __trans('Menghadirkan keunikan rasa dengan dominasi aroma ' . strtolower($product->sensory_notes) . '. Biji kopi pilihan ini disangrai dengan presisi tinggi di roastery kami untuk mengeluarkan keseimbangan rasa yang optimal.', 'Delivering a unique flavor profile with sensory notes of ' . strtolower($product->sensory_notes) . '. These selected coffee beans are precision roasted in our roastery to unlock their optimal flavor balance.') }}
+                    {{ $product->description ?: __trans('Menghadirkan keunikan rasa dengan dominasi aroma ' . strtolower($product->sensory_notes) . '. Biji kopi pilihan ini disangrai dengan presisi tinggi di roastery kami untuk mengeluarkan keseimbangan rasa yang optimal.', 'Delivering a unique flavor profile with sensory notes of ' . strtolower($product->sensory_notes) . '. These selected coffee beans are precision roasted in our roastery to unlock their optimal flavor balance.') }}
                 </p>
                 
                 <!-- Selection & Action -->
