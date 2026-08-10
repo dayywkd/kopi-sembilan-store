@@ -460,7 +460,7 @@
                 <span id="desktop-hover-total" class="font-display font-black text-lg text-[#121212]">Rp 0</span>
             </div>
             <span class="label-tiny bg-brand-cream border border-neutral-300 text-neutral-600 px-2 py-1 text-[10px] uppercase tracking-wider font-bold group-hover:bg-[#121212] group-hover:text-white transition-colors duration-300">
-                {{ __trans('Hover Rincian', 'Hover Details') }}
+                {{ __trans('Rincian', 'Details') }}
             </span>
         </div>
 
