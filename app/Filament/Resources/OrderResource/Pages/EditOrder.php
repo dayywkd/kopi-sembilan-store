@@ -25,6 +25,22 @@ class EditOrder extends EditRecord
 
         $newStatus = $data['status'] ?? null;
 
+        // Validasi Wajib Isi Resi untuk Status 'Shipped' (Ekspedisi Kurir)
+        $courier = $data['courier'] ?? $record->courier;
+        $trackingNumber = trim($data['tracking_number'] ?? '');
+        $isPickup = ($courier === 'pickup') || str_contains(strtolower($record->shipping_address ?? ''), 'ambil di toko');
+
+        if ($newStatus === 'Shipped' && !$isPickup && empty($trackingNumber)) {
+            Notification::make()
+                ->title('Nomor Resi Wajib Diisi')
+                ->body('Nomor resi pengiriman kurir wajib diisi terlebih dahulu sebelum Anda dapat mengubah status pesanan menjadi **Dikirim (Shipped)**.')
+                ->danger()
+                ->persistent()
+                ->send();
+
+            $this->halt();
+        }
+
         // Ambil status saat ini sebagai string
         $currentStatusString = (string) $record->status;
 

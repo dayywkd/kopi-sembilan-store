@@ -71,6 +71,8 @@ class OrderResource extends Resource
                         Forms\Components\TextInput::make('tracking_number')
                             ->maxLength(255)
                             ->label('Nomor Resi / Waybill ID')
+                            ->validationAttribute('Nomor Resi')
+                            ->required(fn ($get, $record) => $get('status') === 'Shipped' && ($get('courier') !== 'pickup' && ($record ? $record->courier !== 'pickup' : true)))
                             ->placeholder('Contoh: JNE-123456789 atau ID Resi Biteship')
                             ->helperText('Diisi otomatis jika memakai Biteship, atau dapat diketik manual untuk pengiriman sendiri.')
                             ->hidden(fn ($get, $record) => ($get('courier') === 'pickup') || ($record && $record->courier === 'pickup')),
