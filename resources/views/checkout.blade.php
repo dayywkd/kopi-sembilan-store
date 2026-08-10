@@ -59,7 +59,7 @@
 
 @section('content')
 <main class="mt-32 min-h-screen px-margin-mobile md:px-margin-desktop py-stack-xl max-w-container-max mx-auto">
-    <div class="grid grid-cols-12 gap-gutter">
+    <div class="grid grid-cols-12 gap-gutter items-start">
         <!-- Left Side: Shipping & Payment -->
         <div class="col-span-12 lg:col-span-8">
             <div class="mb-stack-lg border-b border-[#E5E7EB] pb-6">
@@ -310,9 +310,8 @@
         </div>
 
         <!-- Right Side: Order Summary (Dynamic Floating Sticky Box) -->
-        <div class="col-span-12 lg:col-span-4">
-            <div class="lg:sticky lg:top-24 self-start transition-all duration-300">
-                <div class="border border-neutral-200 p-8 bg-brand-cream shadow-md text-[#121212] rounded-none">
+        <div class="col-span-12 lg:col-span-4 lg:sticky lg:top-28 self-start">
+            <div class="border border-neutral-200 p-8 bg-brand-cream shadow-md text-[#121212] rounded-none">
                     <h3 class="label-tiny opacity-60 border-b border-neutral-200 pb-4 mb-6 font-bold tracking-widest">{{ __trans('Ringkasan Pesanan', 'Order Summary') }}</h3>
                     
                     <!-- Dynamic Items List -->
@@ -361,7 +360,6 @@
                     </p>
                 </div>
             </div>
-        </div>
 
     </div>
 

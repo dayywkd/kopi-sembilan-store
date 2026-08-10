@@ -274,7 +274,7 @@
     </style>
     @yield('styles')
 </head>
-<body class="overflow-x-hidden">
+<body class="overflow-x-clip">
 
     <!-- Cart Notification / Toast -->
     <div id="cart-toast" class="fixed bottom-8 right-8 bg-[#121212] text-[#FFFFFF] px-6 py-4 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-4 shadow-2xl border border-black/10">
