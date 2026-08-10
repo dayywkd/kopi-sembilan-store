@@ -105,7 +105,7 @@ class OrderResource extends Resource
                                         </div>
                                         <ul class="list-disc pl-5 space-y-1.5 text-gray-800 dark:text-white leading-relaxed">
                                             <li><strong class="text-gray-900 dark:text-white">Mode Otomatis (Biteship API):</strong> Gunakan tombol <em>"Order Kurir Biteship"</em> pada bagian kanan atas untuk memesan kurir secara otomatis. Nomor resi dan status lacak akan ter-update otomatis via webhook.</li>
-                                            <li><strong class="text-gray-900 dark:text-white">Mode Manual (Input Resi):</strong> Jika pengiriman menggunakan JNE/J&T konter manual, GoSend manual, atau kurir pribadi toko, masukkan nomor resi pada kolom <em>Nomor Resi / Waybill ID</em> di atas lalu klik Simpan Perubahan.</li>
+                                            <li><strong class="text-gray-900 dark:text-white">Mode Manual (Input Resi):</strong> Jika pengiriman JNE/J&T/Sicepat ke konter manual, GoSend Manual atau yang lain masukkan nomor resi pada kolom <em>Nomor Resi / Waybill ID</em> di atas lalu klik Simpan Perubahan.</li>
                                         </ul>
                                         <div class="pt-2.5 border-t border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-2">
                                             <span class="text-gray-700 dark:text-gray-200">Lacak paket, cek tarif, atau top up saldo Biteship:</span>

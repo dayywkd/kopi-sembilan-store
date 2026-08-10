@@ -22,7 +22,15 @@
             }
             @page {
                 size: A4 portrait;
-                margin: 12mm 15mm;
+                margin: 10mm 15mm;
+            }
+            @media print {
+                @page {
+                    margin: 0;
+                }
+                body {
+                    margin: 12mm 15mm;
+                }
             }
         }
         body {
@@ -325,13 +333,24 @@
                         } else {
                             $formattedCourier = $courierName . ($serviceName && $serviceName !== $courierName ? ' (' . $serviceName . ')' : '');
                         }
+
+                        $rawAddr = trim($order->shipping_address ?? '-');
+                        $cityVal = trim($order->city ?? '');
+                        $postalVal = trim($order->postal_code ?? '');
+                        
+                        $displayAddr = $rawAddr;
+                        if ($cityVal && !str_contains(strtolower($rawAddr), strtolower($cityVal))) {
+                            $displayAddr .= ', ' . $cityVal;
+                        }
+                        if ($postalVal && !str_contains($rawAddr, $postalVal)) {
+                            $displayAddr .= ' ' . $postalVal;
+                        }
                     @endphp
                     <div class="info-detail">Metode Pembayaran: <strong>{{ $order->payment_method ?? '-' }}</strong></div>
                     <div class="info-detail">Kurir / Pengiriman: <strong>{{ $formattedCourier }}</strong></div>
                     <div class="info-detail address-divider">
                         <strong>Alamat Tujuan:</strong><br>
-                        {{ $order->shipping_address ?? '-' }}<br>
-                        {{ $order->city ?? '' }}{{ !empty($order->postal_code) ? ', ' . $order->postal_code : '' }}
+                        {{ $displayAddr }}
                     </div>
                 </div>
             </td>

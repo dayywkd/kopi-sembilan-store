@@ -145,17 +145,17 @@
             <div class="col-span-12 md:col-span-4 md:text-right">
                 <p class="font-sans text-neutral-500 text-sm max-w-xs md:ml-auto leading-relaxed">
                     @if ($statusStr === 'Awaiting Payment')
-                        Segera selesaikan pembayaran agar pesanan Anda diproses.
+                        {{ __trans('Segera selesaikan pembayaran agar pesanan Anda diproses.', 'Please complete payment so your order can be processed.') }}
                     @elseif ($statusStr === 'Awaiting Verification')
-                        Konfirmasi pembayaran Anda telah kami terima dan sedang diverifikasi oleh admin.
+                        {{ __trans('Konfirmasi pembayaran Anda telah kami terima dan sedang diverifikasi oleh admin.', 'Your payment confirmation has been received and is being verified by admin.') }}
                     @elseif ($statusStr === 'Paid')
-                        Pembayaran terverifikasi. Pesanan Anda masuk antrian pengemasan.
+                        {{ __trans('Pembayaran terverifikasi. Pesanan Anda masuk antrian pengemasan.', 'Payment verified. Your order is queued for packing.') }}
                     @elseif ($statusStr === 'Packing')
-                        {{ $isPickupOrder ? 'Pesanan Anda sedang dipersiapkan untuk Anda ambil di roastery kami.' : 'Pesanan Anda sedang dikemas dengan rapi oleh tim kami.' }}
+                        {{ $isPickupOrder ? __trans('Pesanan Anda sedang dipersiapkan untuk Anda ambil di roastery kami.', 'Your order is being prepared for pickup at our roastery.') : __trans('Pesanan Anda sedang dikemas dengan rapi oleh tim kami.', 'Your order is being packed carefully by our team.') }}
                     @elseif ($statusStr === 'Shipped')
-                        {{ $isPickupOrder ? 'Pesanan Anda telah siap di roastery Tuban. Silakan ambil langsung di toko kami.' : 'Paket Anda telah diserahkan ke kurir dan sedang dalam perjalanan.' }}
+                        {{ $isPickupOrder ? __trans('Pesanan Anda telah siap di roastery Tuban. Silakan ambil langsung di toko kami.', 'Your order is ready at Tuban roastery. Please pick it up at our store.') : __trans('Paket Anda telah diserahkan ke kurir dan sedang dalam perjalanan.', 'Your package has been handed over to courier and is on its way.') }}
                     @else
-                        {{ $isPickupOrder ? 'Pesanan telah diambil langsung di toko. Terima kasih dan selamat menikmati!' : 'Paket telah tiba. Nikmati kopi terbaik Anda!' }}
+                        {{ $isPickupOrder ? __trans('Pesanan telah diambil langsung di toko. Terima kasih dan selamat menikmati!', 'Order picked up at store. Thank you and enjoy your coffee!') : __trans('Paket telah tiba. Nikmati kopi terbaik Anda!', 'Package delivered. Enjoy your finest coffee!') }}
                     @endif
                 </p>
             </div>
@@ -169,16 +169,16 @@
             <div class="flex items-start gap-4">
                 <span class="material-symbols-outlined text-brand-accent text-[28px] flex-shrink-0">pending_actions</span>
                 <div>
-                    <p class="label-tiny text-brand-accent mb-1">Pembayaran Diperlukan</p>
+                    <p class="label-tiny text-brand-accent mb-1">{{ __trans('Pesanan Menunggu Pembayaran', 'Order Awaiting Payment') }}</p>
                     <p class="font-sans text-sm text-brand-accent leading-relaxed">
-                        Pesanan belum dibayar. Lakukan pembayaran via <strong>{{ $order->payment_method }}</strong> agar pesanan segera diproses.
+                        {{ __trans('Selesaikan pembayaran dan upload bukti transfer agar pesanan Anda dapat segera disiapkan.', 'Please complete payment and upload receipt proof so your order can be prepared.') }}
                     </p>
                 </div>
             </div>
             <a href="{{ route('order.payment', $order->uuid) }}"
-               class="flex-shrink-0 flex items-center gap-2 bg-[#121212] text-white hover:bg-brand-accent hover:text-[#FFFFFF] font-bold text-xs uppercase tracking-widest px-6 py-4 transition-all duration-300 active:scale-[0.98] whitespace-nowrap">
-                <span class="material-symbols-outlined text-[18px]">payments</span>
-                Bayar Sekarang
+               class="inline-flex items-center gap-2 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest px-6 py-3.5 transition-all flex-shrink-0">
+                <span>{{ __trans('Halaman Pembayaran', 'Payment Page') }}</span>
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
             </a>
         </div>
     </section>
@@ -188,18 +188,19 @@
             <div class="flex items-start gap-4">
                 <span class="material-symbols-outlined text-amber-600 text-[28px] flex-shrink-0">hourglass_top</span>
                 <div>
-                    <p class="label-tiny text-amber-800 mb-1">Menunggu Verifikasi Pembayaran</p>
-                    <p class="font-sans text-sm text-amber-700 leading-relaxed">
-                        Konfirmasi pembayaran Anda telah kami terima. Tim kami sedang melakukan verifikasi transaksi Anda secara manual (maks. 1x24 jam).
+                    <p class="label-tiny text-amber-700 mb-1">{{ __trans('Menunggu Verifikasi Admin', 'Awaiting Admin Verification') }}</p>
+                    <p class="font-sans text-sm text-amber-800 leading-relaxed">
+                        {{ __trans('Konfirmasi pembayaran telah dikirim. Tim admin kami sedang mengonfirmasi transfer Anda.', 'Payment confirmation sent. Our admin team is confirming your transfer.') }}
                     </p>
                 </div>
             </div>
-            <a href="https://wa.me/628132869806?text={{ urlencode('Halo Toko Kopi Sembilan, mohon verifikasi pembayaran untuk pesanan ' . $order->transaction_id) }}" target="_blank"
-               class="flex-shrink-0 flex items-center gap-2 bg-[#25D366] text-white hover:bg-[#128C7E] font-bold text-xs uppercase tracking-widest px-6 py-4 transition-all duration-300 active:scale-[0.98] whitespace-nowrap">
-                <svg class="fill-current" style="width:16px;height:16px;" viewBox="0 0 24 24">
+            <a href="https://wa.me/628132869806?text={{ urlencode('Halo Admin Toko Kopi Sembilan, saya ingin mengecek verifikasi pembayaran untuk Order ID: #' . $order->transaction_id) }}" 
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-[#25D366] text-white hover:bg-[#128C7E] font-bold text-xs uppercase tracking-widest px-6 py-3.5 transition-all flex-shrink-0 shadow-sm">
+                <svg class="fill-current" style="width:14px;height:14px;" viewBox="0 0 24 24">
                     <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.498 1.452 5.43 1.453 5.414 0 9.82-4.402 9.823-9.817.002-2.624-1.02-5.09-2.88-6.953-1.862-1.863-4.33-2.887-6.954-2.889-5.422 0-9.827 4.404-9.831 9.82-.001 1.943.506 3.841 1.47 5.509l-.965 3.526 3.61-.947zm11.231-6.793c-.302-.152-1.791-.883-2.073-.985-.282-.102-.489-.152-.696.152-.207.304-.799.985-.979 1.187-.18.203-.361.228-.663.077-1.127-.565-1.928-1.01-2.697-2.327-.2-.343.2-.319.574-1.066.06-.122.03-.228-.015-.319-.045-.091-.489-1.18-.671-1.616-.177-.428-.356-.369-.489-.376-.127-.007-.272-.008-.418-.008-.145 0-.382.054-.582.273-.2.22-.763.746-.763 1.82 0 1.073.782 2.107.891 2.254.11.147 1.54 2.349 3.729 3.291.52.224.926.358 1.242.459.522.167 1.002.143 1.379.087.42-.063 1.291-.527 1.472-1.034.18-.506.18-.94.127-1.034-.053-.09-.203-.152-.505-.304z"/>
                 </svg>
-                Hubungi WhatsApp
+                <span>{{ __trans('Hubungi Admin WA', 'Contact Admin via WA') }}</span>
             </a>
         </div>
     </section>
@@ -211,24 +212,21 @@
                     {{ $isPickupOrder ? 'store' : 'local_shipping' }}
                 </span>
                 <div>
-                    <p class="label-tiny text-brand-accent mb-1">
-                        {{ $isPickupOrder ? 'Pesanan Siap Diambil' : 'Paket Dalam Perjalanan' }}
-                    </p>
+                    <p class="label-tiny text-brand-accent mb-1">{{ $isPickupOrder ? __trans('Pesanan Siap Diambil', 'Order Ready for Pickup') : __trans('Pesanan Dalam Pengiriman', 'Order In Transit') }}</p>
                     <p class="font-sans text-sm text-brand-accent leading-relaxed">
                         @if ($isPickupOrder)
-                            Pesanan Anda telah siap di roastery Tuban. Silakan ambil langsung di toko kami.
+                            {{ __trans('Biji kopi Anda telah siap di Toko Kopi Sembilan Kutorejo, Tuban. Silakan tunjukkan Order ID ini kepada kasir.', 'Your coffee is ready at Toko Kopi Sembilan Kutorejo, Tuban. Show this Order ID to cashier.') }}
                         @else
-                            Pesanan Anda sedang dikirim. Nomor Resi: <strong>{{ $order->tracking_number ?? '-' }}</strong>. Silakan konfirmasi jika barang sudah sampai.
+                            {{ __trans('Paket Anda sedang dibawa oleh kurir ekspedisi. Jika sudah menerima barang, silakan konfirmasi penerimaan di bawah.', 'Your package is with the courier. If received, please confirm completion below.') }}
                         @endif
                     </p>
                 </div>
             </div>
-            <form action="{{ route('order.confirm_delivery', $order->uuid) }}" method="POST" class="w-full md:w-auto flex-shrink-0">
+            <form action="{{ route('order.complete', $order->uuid) }}" method="POST">
                 @csrf
-                <button type="submit"
-                        class="group inline-flex items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-6 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer text-center md:whitespace-nowrap">
-                    <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">done_all</span>
-                    <span>{{ $isPickupOrder ? 'Konfirmasi Pesanan Telah Diambil' : 'Konfirmasi Pesanan Tiba' }}</span>
+                <button type="submit" class="group flex items-center justify-center gap-2.5 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest px-6 py-3.5 transition-all flex-shrink-0 cursor-pointer shadow-sm">
+                    <span class="material-symbols-outlined text-[18px] text-neutral-300 transition-colors duration-300 group-hover:text-white">done_all</span>
+                    <span>{{ $isPickupOrder ? __trans('Konfirmasi Pesanan Telah Diambil', 'Confirm Order Picked Up') : __trans('Konfirmasi Pesanan Tiba', 'Confirm Order Received') }}</span>
                 </button>
             </form>
         </div>
@@ -240,12 +238,12 @@
                 {{ $isPickupOrder ? 'storefront' : 'verified' }}
             </span>
             <div>
-                <p class="label-tiny text-brand-accent mb-1">Pesanan Selesai</p>
+                <p class="label-tiny text-brand-accent mb-1">{{ __trans('Pesanan Selesai', 'Order Completed') }}</p>
                 <p class="font-sans text-sm text-brand-accent leading-relaxed">
                     @if ($isPickupOrder)
-                        Pesanan telah diambil langsung di toko. Terima kasih telah mempercayai <strong>Toko Kopi Sembilan</strong>. Selamat menikmati!
+                        {{ __trans('Pesanan telah diambil langsung di toko. Terima kasih telah mempercayai Toko Kopi Sembilan. Selamat menikmati!', 'Order picked up at store. Thank you for trusting Toko Kopi Sembilan. Enjoy!') }}
                     @else
-                        Paket telah tiba di tangan Anda. Terima kasih telah mempercayai <strong>Toko Kopi Sembilan</strong>. Selamat menikmati!
+                        {{ __trans('Paket telah tiba di tangan Anda. Terima kasih telah mempercayai Toko Kopi Sembilan. Selamat menikmati!', 'Package has arrived. Thank you for trusting Toko Kopi Sembilan. Enjoy!') }}
                     @endif
                 </p>
             </div>
@@ -258,47 +256,47 @@
 
         {{-- LEFT: Timeline Status ──────────────────────────────── --}}
         <div class="col-span-12 lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#E5E7EB] pb-12 lg:pb-0 lg:pr-12">
-            <h2 class="label-tiny text-neutral-500 mb-10 font-bold">Status Pesanan</h2>
+            <h2 class="label-tiny text-neutral-500 mb-10 font-bold">{{ __trans('Status Pesanan', 'Order Status Timeline') }}</h2>
 
             @php
-                $phase4Label = $isPickupOrder ? 'Siap Diambil' : 'Dalam Pengiriman';
-                $phase4DescDone = $isPickupOrder ? 'Pesanan siap diambil di toko.' : 'Paket telah diserahkan ke kurir.';
-                $phase4DescActive = $isPickupOrder ? 'Pesanan siap diambil di toko. Silakan kunjungi Roastery kami.' : 'Paket sedang dalam perjalanan menuju alamat Anda.';
-                $phase4DescPending = $isPickupOrder ? 'Pesanan belum siap diambil.' : 'Paket belum dikirim.';
+                $phase4Label = $isPickupOrder ? __trans('Siap Diambil', 'Ready for Pickup') : __trans('Dalam Pengiriman', 'In Transit');
+                $phase4DescDone = $isPickupOrder ? __trans('Pesanan siap diambil di toko.', 'Order ready for store pickup.') : __trans('Paket telah diserahkan ke kurir.', 'Package handed over to courier.');
+                $phase4DescActive = $isPickupOrder ? __trans('Pesanan siap diambil di toko. Silakan kunjungi Roastery kami.', 'Order ready at store. Please visit our roastery.') : __trans('Paket sedang dalam perjalanan menuju alamat Anda.', 'Package is en route to your address.');
+                $phase4DescPending = $isPickupOrder ? __trans('Pesanan belum siap diambil.', 'Order not ready for pickup.') : __trans('Paket belum dikirim.', 'Package not shipped yet.');
                 $phase4Icon = $isPickupOrder ? 'store' : 'local_shipping';
 
-                $phase5Label = $isPickupOrder ? 'Pesanan Diambil' : 'Pesanan Tiba';
-                $phase5DescDone = $isPickupOrder ? 'Pesanan telah diambil oleh pelanggan. Terima kasih! ☕' : 'Paket telah diterima. Terima kasih! ☕';
-                $phase5DescActive = $isPickupOrder ? 'Pesanan telah diambil oleh pelanggan!' : 'Paket telah tiba di tangan Anda!';
-                $phase5DescPending = $isPickupOrder ? 'Belum diambil.' : 'Belum tiba.';
+                $phase5Label = $isPickupOrder ? __trans('Pesanan Diambil', 'Order Picked Up') : __trans('Pesanan Tiba', 'Order Delivered');
+                $phase5DescDone = $isPickupOrder ? __trans('Pesanan telah diambil oleh pelanggan. Terima kasih!', 'Order picked up by customer. Thank you!') : __trans('Paket telah diterima. Terima kasih!', 'Package delivered. Thank you!');
+                $phase5DescActive = $isPickupOrder ? __trans('Pesanan telah diambil oleh pelanggan!', 'Order picked up by customer!') : __trans('Paket telah tiba di tangan Anda!', 'Package has arrived at your address!');
+                $phase5DescPending = $isPickupOrder ? __trans('Belum diambil.', 'Not picked up yet.') : __trans('Belum tiba.', 'Not delivered yet.');
                 $phase5Icon = $isPickupOrder ? 'check_circle' : 'home';
 
                 $phases = [
                     [
                         'idx'   => 0,
                         'num'   => '01',
-                        'label' => 'Order Diterima',
+                        'label' => __trans('Order Diterima', 'Order Received'),
                         'desc_done'    => $order->created_at->timezone('Asia/Jakarta')->format('d M Y — H:i'),
-                        'desc_active'  => 'Pesanan baru saja dibuat. Menunggu pembayaran.',
-                        'desc_pending' => 'Order belum diterima.',
+                        'desc_active'  => __trans('Pesanan baru saja dibuat. Menunggu pembayaran.', 'Order placed. Awaiting payment.'),
+                        'desc_pending' => __trans('Order belum diterima.', 'Order not received yet.'),
                         'icon'  => 'receipt_long',
                     ],
                     [
                         'idx'   => 1,
                         'num'   => '02',
-                        'label' => 'Pembayaran Terverifikasi',
-                        'desc_done'    => 'Lunas via ' . $order->payment_method,
-                        'desc_active'  => 'Pembayaran baru saja dikonfirmasi. Pesanan masuk antrian penyiapan.',
-                        'desc_pending' => $statusStr === 'Awaiting Verification' ? 'Menunggu verifikasi pembayaran oleh admin.' : 'Menunggu konfirmasi pembayaran.',
+                        'label' => __trans('Pembayaran Terverifikasi', 'Payment Verified'),
+                        'desc_done'    => __trans('Lunas via ', 'Paid via ') . $order->payment_method,
+                        'desc_active'  => __trans('Pembayaran baru saja dikonfirmasi. Pesanan masuk antrian penyiapan.', 'Payment confirmed. Order queued for packing.'),
+                        'desc_pending' => $statusStr === 'Awaiting Verification' ? __trans('Menunggu verifikasi pembayaran oleh admin.', 'Awaiting admin payment verification.') : __trans('Menunggu konfirmasi pembayaran.', 'Awaiting payment confirmation.'),
                         'icon'  => 'verified',
                     ],
                     [
                         'idx'   => 2,
                         'num'   => '03',
-                        'label' => $isPickupOrder ? 'Penyiapan & Persiapan' : 'Pengemasan & Penyiapan',
-                        'desc_done'    => $isPickupOrder ? 'Persiapan selesai.' : 'Pengemasan dan penyiapan selesai.',
-                        'desc_active'  => 'Pesanan sedang dikemas dan dipersiapkan oleh tim toko kami.',
-                        'desc_pending' => $isPickupOrder ? 'Menunggu proses penyiapan.' : 'Menunggu pengemasan & penyiapan.',
+                        'label' => $isPickupOrder ? __trans('Penyiapan & Persiapan', 'Preparation & Pickup') : __trans('Pengemasan & Penyiapan', 'Packing & Preparation'),
+                        'desc_done'    => $isPickupOrder ? __trans('Persiapan selesai.', 'Preparation completed.') : __trans('Pengemasan dan penyiapan selesai.', 'Packing & preparation completed.'),
+                        'desc_active'  => __trans('Pesanan sedang dikemas dan dipersiapkan oleh tim toko kami.', 'Order is being packed and prepared by our store team.'),
+                        'desc_pending' => $isPickupOrder ? __trans('Menunggu proses penyiapan.', 'Awaiting preparation.') : __trans('Menunggu pengemasan & penyiapan.', 'Awaiting packing & preparation.'),
                         'icon'  => 'inventory_2',
                     ],
                     [

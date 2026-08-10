@@ -441,14 +441,25 @@
             <!-- Modal Actions -->
             <div class="p-5 bg-neutral-50 border-t border-neutral-200 flex flex-col sm:flex-row gap-3">
                 <button type="button" onclick="closeSummaryModal()" class="w-full sm:w-1/2 py-3.5 px-4 border border-neutral-300 text-neutral-700 hover:bg-neutral-200 hover:text-black font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer text-center">
-                    Periksa Kembali
+                    {{ __trans('Periksa Kembali', 'Review Order') }}
                 </button>
                 <button type="button" onclick="confirmSummaryAndSubmit()" class="w-full sm:w-1/2 py-3.5 px-4 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer text-center shadow-md">
-                    Lanjutkan ke Pembayaran &rarr;
+                    {{ __trans('Lanjutkan ke Pembayaran →', 'Proceed to Payment →') }}
                 </button>
             </div>
 
         </div>
+    </div>
+
+    <!-- Mobile Floating Bottom Summary Bar -->
+    <div id="mobile-floating-checkout-bar" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200 p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] flex items-center justify-between gap-3">
+        <div>
+            <span class="label-tiny text-neutral-400 block text-[9px] uppercase tracking-wider">{{ __trans('TOTAL TAGIHAN', 'TOTAL AMOUNT') }}</span>
+            <span id="mobile-summary-total" class="font-display font-bold text-base text-[#121212]">Rp 0</span>
+        </div>
+        <button type="button" onclick="triggerCheckoutFormSubmit()" class="py-3 px-5 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest transition-all shadow-md active:scale-95 cursor-pointer">
+            {{ __trans('Buat Pesanan & Bayar', 'Place Order & Pay') }} &rarr;
+        </button>
     </div>
 </main>
 @endsection
@@ -561,7 +572,7 @@
         let shipping = currentShippingCost !== null ? currentShippingCost : 0;
         const total = Math.max(0, globalSubtotal + shipping - globalDiscount);
         
-        document.getElementById('summary-shipping').textContent = currentShippingCost !== null ? (shipping === 0 ? "FREE" : formatRupiah(shipping)) : "Rp. 0";
+        document.getElementById('summary-shipping').textContent = currentShippingCost !== null ? (shipping === 0 ? "FREE" : formatRupiah(shipping)) : "Rp 0";
         
         // Render diskon kupon
         const couponNoteEl = document.getElementById('summary-coupon-note');
@@ -570,12 +581,16 @@
                 couponNoteEl.textContent = '- ' + formatRupiah(globalDiscount);
                 couponNoteEl.className = 'font-semibold text-green-600';
             } else {
-                couponNoteEl.textContent = 'Dihitung saat konfirmasi';
+                couponNoteEl.textContent = AppLocale === 'en' ? 'Calculated upon confirmation' : 'Dihitung saat konfirmasi';
                 couponNoteEl.className = '';
             }
         }
         
         document.getElementById('summary-total').textContent = formatRupiah(total);
+        const mobileTotalEl = document.getElementById('mobile-summary-total');
+        if (mobileTotalEl) {
+            mobileTotalEl.textContent = formatRupiah(total);
+        }
     }
 
     function updateWhatsappLink() {
@@ -1515,14 +1530,24 @@
             }
         };
 
-        window.confirmSummaryAndSubmit = function() {
-            window.isCheckoutSummaryConfirmed = true;
-            closeSummaryModal();
+        window.triggerCheckoutFormSubmit = function() {
             const form = document.getElementById('checkout-form');
             if (form) {
-                form.submit();
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                } else {
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    if (submitBtn) submitBtn.click();
+                    else form.submit();
+                }
             }
         };
+
+        // Reset Biteship area search input on refresh so customer must re-select location for 100% accurate rates
+        const areaSearchEl = document.getElementById('area-search');
+        const biteshipAreaIdEl = document.getElementById('biteship-area-id');
+        if (areaSearchEl) areaSearchEl.value = '';
+        if (biteshipAreaIdEl) biteshipAreaIdEl.value = '';
 
     });
 </script>

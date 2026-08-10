@@ -169,7 +169,7 @@
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                 </div>
                 <span class="font-bold text-[#121212]">4.9 / 5.0</span>
-                <span class="text-neutral-400">({{ __trans('1000+ Ulasan Pelanggan', '1,000+ Customer Reviews') }})</span>
+                <span class="text-neutral-400">({{ __trans('100+ Ulasan Pelanggan di Google Maps', '100+ Customer Reviews on Google Maps') }})</span>
             </div>
             <div class="label-tiny text-neutral-400">{{ __trans('DISANGRAI SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
         </div>

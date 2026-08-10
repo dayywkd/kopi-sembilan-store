@@ -431,7 +431,7 @@
             // Otomatis ekstrak/repair slug dari nama jika slug belum terisi
             const itemSlug = item.slug || (item.name ? item.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') : '');
             const productUrl = itemSlug ? `/product/${itemSlug}` : `{{ route('shop') }}`;
-            const viewProductLabel = AppLocale === 'en' ? 'View Product →' : 'Lihat Produk →';
+            const viewProductLabel = AppLocale === 'en' ? 'View Product' : 'Lihat Produk';
 
             html += `
                 <div id="cart-row-${item.id}-${sizeKey}" class="grid grid-cols-12 py-6 border-b border-[#E5E7EB] items-center hover:bg-brand-cream transition-colors duration-75">
@@ -445,7 +445,7 @@
                             </a>
                             <p class="label-tiny text-[10px] mt-1 text-neutral-400">${displaySize}</p>
                             <div class="flex flex-wrap items-center gap-4 mt-3">
-                                <a href="${productUrl}" class="label-tiny text-[10px] text-neutral-500 hover:text-[#121212] font-semibold underline underline-offset-2 transition-colors">
+                                <a href="${productUrl}" class="label-tiny text-[10px] text-neutral-500 hover:text-[#121212] font-semibold transition-colors">
                                     ${viewProductLabel}
                                 </a>
                                 <button onclick="saveForLater(${item.id}, '${rawSize}')" class="flex items-center gap-1 text-neutral-500 hover:text-[#121212] transition-colors duration-150 cursor-pointer" title="${saveLaterLabel}">
