@@ -349,17 +349,30 @@
                         <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">lock</span>
                         <span>{{ __trans('Buat Pesanan & Bayar', 'Confirm & Pay') }}</span>
                     </button>
-
-                    <a id="whatsapp-fallback-button" href="#" target="_blank" class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-emerald-500/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-[1.01] active:scale-95 cursor-pointer hidden">
-                        <svg class="fill-current text-[#25D366] transition-colors duration-300 group-hover:text-white group-hover:scale-110" style="width:20px; height:20px;" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.498 1.452 5.43 1.453 5.414 0 9.82-4.402 9.823-9.817.002-2.624-1.02-5.09-2.88-6.953-1.862-1.863-4.33-2.887-6.954-2.889-5.422 0-9.827 4.404-9.831 9.82-.001 1.943.506 3.841 1.47 5.509l-.965 3.526 3.61-.947zm11.231-6.793c-.302-.152-1.791-.883-2.073-.985-.282-.102-.489-.152-.696.152-.207.304-.799.985-.979 1.187-.18.203-.361.228-.663.077-1.127-.565-1.928-1.01-2.697-2.327-.2-.343.2-.319.574-1.066.06-.122.03-.228-.015-.319-.045-.091-.489-1.18-.671-1.616-.177-.428-.356-.369-.489-.376-.127-.007-.272-.008-.418-.008-.145 0-.382.054-.582.273-.2.22-.763.746-.763 1.82 0 1.073.782 2.107.891 2.254.11.147 1.54 2.349 3.729 3.291.52.224.926.358 1.242.459.522.167 1.002.143 1.379.087.42-.063 1.291-.527 1.472-1.034.18-.506.18-.94.127-1.034-.053-.09-.203-.152-.505-.304z"/></svg>
-                        <span>{{ __trans('Pesan via WhatsApp', 'Order via WhatsApp') }}</span>
-                    </a>
+                        <span class="opacity-60">{{ __trans('Pengiriman', 'Shipping') }}</span>
+                        <span id="summary-shipping" class="font-semibold text-[#121212]">{{ __trans('Dihitung di langkah 2', 'Calculated in step 2') }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="opacity-60">Promo</span>
+                        <span id="summary-coupon-note" class="font-semibold text-neutral-400">Dihitung saat konfirmasi</span>
+                    </div>
+                    <div class="flex justify-between items-center border-t-2 border-[#121212] pt-4 my-2 text-[#121212] font-black">
+                        <span class="font-display text-lg tracking-wider">TOTAL</span>
+                        <span id="summary-total" class="text-xl sm:text-2xl font-black text-brand-dark">Rp 0</span>
+                    </div>
                 </div>
-                <p class="text-[10px] text-center opacity-40 uppercase tracking-tighter px-4 mt-4 leading-normal">
-                    By confirming order, you agree to our roastery fulfillment timeline and shipping policy.
+
+                <!-- Submit Button inside Order Summary Box -->
+                <button type="submit" form="checkout-form" class="w-full mt-6 py-4 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest transition-all duration-300 shadow-lg hover:shadow-xl active:scale-95 flex items-center justify-center space-x-2 cursor-pointer">
+                    <span class="material-symbols-outlined text-sm">lock</span>
+                    <span>{{ __trans('Buat Pesanan & Bayar', 'Confirm & Pay') }}</span>
+                </button>
+                <p class="text-[10px] text-neutral-400 text-center mt-3 leading-tight uppercase tracking-wider">
+                    {{ __trans('Dengan membuat pesanan, Anda menyetujui syarat & ketentuan roastery kami.', 'By confirming order, you agree to our roastery fulfillment timeline and shipping policy.') }}
                 </p>
             </div>
         </div>
+
     </div>
 
     <!-- Order Summary Confirmation Modal -->
@@ -369,8 +382,8 @@
             <!-- Modal Header -->
             <div class="bg-[#121212] text-white p-6 flex justify-between items-center border-b border-neutral-800">
                 <div>
-                    <span class="label-tiny text-neutral-400 block text-[10px] tracking-widest uppercase">Konfirmasi Pemesanan</span>
-                    <h3 class="font-display text-xl font-bold italic tracking-wide">Ringkasan Pesanan Anda</h3>
+                    <span class="label-tiny text-neutral-400 block text-[10px] tracking-widest uppercase">{{ __trans('Konfirmasi Pemesanan', 'Order Confirmation') }}</span>
+                    <h3 class="font-display text-xl font-bold italic tracking-wide">{{ __trans('Ringkasan Pesanan Anda', 'Your Order Summary') }}</h3>
                 </div>
                 <button type="button" onclick="closeSummaryModal()" class="text-neutral-400 hover:text-white transition-colors cursor-pointer">
                     <span class="material-symbols-outlined text-xl">close</span>
@@ -381,36 +394,36 @@
             <div class="p-6 max-h-[60vh] overflow-y-auto space-y-5 text-xs text-[#121212]">
                 
                 <p class="text-neutral-500 font-medium leading-relaxed">
-                    Mohon periksa kembali rincian pemesanan Anda di bawah ini sebelum melanjutkan ke alur pembayaran.
+                    {{ __trans('Mohon periksa kembali rincian pemesanan Anda di bawah ini sebelum melanjutkan ke alur pembayaran.', 'Please review your order details below before proceeding to payment.') }}
                 </p>
 
                 <!-- Recipient & Shipping Info Box -->
                 <div class="bg-brand-cream border border-neutral-200 p-4 space-y-2 text-xs">
                     <div class="flex justify-between items-start">
-                        <span class="label-tiny text-neutral-400 text-[10px]">PENERIMA</span>
+                        <span class="label-tiny text-neutral-400 text-[10px]">{{ __trans('PENERIMA', 'RECIPIENT') }}</span>
                         <span id="modal-recipient" class="font-bold text-right text-neutral-800"></span>
                     </div>
                     <div class="flex justify-between items-start border-t border-neutral-200/60 pt-2">
-                        <span class="label-tiny text-neutral-400 text-[10px]">KONTAK</span>
+                        <span class="label-tiny text-neutral-400 text-[10px]">{{ __trans('KONTAK', 'CONTACT') }}</span>
                         <span id="modal-contact" class="font-medium text-right text-neutral-700"></span>
                     </div>
                     <div class="flex justify-between items-start border-t border-neutral-200/60 pt-2">
-                        <span class="label-tiny text-neutral-400 text-[10px]">PENGIRIMAN</span>
+                        <span class="label-tiny text-neutral-400 text-[10px]">{{ __trans('PENGIRIMAN', 'SHIPPING') }}</span>
                         <span id="modal-courier" class="font-bold text-right text-neutral-800"></span>
                     </div>
                     <div class="flex justify-between items-start border-t border-neutral-200/60 pt-2">
-                        <span class="label-tiny text-neutral-400 text-[10px]">ALAMAT TUJUAN</span>
+                        <span class="label-tiny text-neutral-400 text-[10px]">{{ __trans('ALAMAT TUJUAN', 'DELIVERY ADDRESS') }}</span>
                         <span id="modal-address" class="font-medium text-right text-neutral-700 max-w-[220px]"></span>
                     </div>
                     <div class="flex justify-between items-start border-t border-neutral-200/60 pt-2">
-                        <span class="label-tiny text-neutral-400 text-[10px]">METODE PEMBAYARAN</span>
+                        <span class="label-tiny text-neutral-400 text-[10px]">{{ __trans('METODE PEMBAYARAN', 'PAYMENT METHOD') }}</span>
                         <span id="modal-payment" class="font-bold text-right text-emerald-700"></span>
                     </div>
                 </div>
 
                 <!-- Items List -->
                 <div>
-                    <h4 class="label-tiny font-bold text-neutral-500 uppercase tracking-wider mb-2.5">Item Kopi Yang Dibeli</h4>
+                    <h4 class="label-tiny font-bold text-neutral-500 uppercase tracking-wider mb-2.5">{{ __trans('PRODUK YANG DIBELI', 'PURCHASED PRODUCTS') }}</h4>
                     <div id="modal-items-list" class="space-y-2.5 border-t border-b border-neutral-200 py-3 max-h-[160px] overflow-y-auto">
                         <!-- Injected via JS -->
                     </div>
@@ -419,19 +432,19 @@
                 <!-- Price Breakdown -->
                 <div class="space-y-2 pt-1 font-medium text-neutral-600">
                     <div class="flex justify-between">
-                        <span>Subtotal Produk:</span>
+                        <span>{{ __trans('Subtotal Produk:', 'Product Subtotal:') }}</span>
                         <span id="modal-subtotal" class="font-bold text-neutral-800">Rp 0</span>
                     </div>
                     <div id="modal-coupon-row" class="flex justify-between text-emerald-600 font-bold hidden">
-                        <span>Diskon Kupon:</span>
+                        <span>{{ __trans('Diskon Kupon:', 'Coupon Discount:') }}</span>
                         <span id="modal-coupon-discount">- Rp 0</span>
                     </div>
                     <div class="flex justify-between">
-                        <span>Ongkos Kirim:</span>
+                        <span>{{ __trans('Ongkos Kirim:', 'Shipping Fee:') }}</span>
                         <span id="modal-shipping-cost" class="font-bold text-neutral-800">Rp 0</span>
                     </div>
                     <div class="flex justify-between items-center border-t-2 border-[#121212] pt-3 my-2 text-sm sm:text-base text-[#121212] font-black">
-                        <span>TOTAL PEMBAYARAN:</span>
+                        <span>{{ __trans('TOTAL PEMBAYARAN:', 'TOTAL PAYMENT:') }}</span>
                         <span id="modal-total-paid" class="text-base sm:text-lg font-black text-brand-dark">Rp 0</span>
                     </div>
                 </div>
@@ -444,10 +457,9 @@
                     {{ __trans('Periksa Kembali', 'Review Order') }}
                 </button>
                 <button type="button" onclick="confirmSummaryAndSubmit()" class="w-full sm:w-1/2 py-3.5 px-4 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer text-center shadow-md">
-                    {{ __trans('Lanjutkan ke Pembayaran →', 'Proceed to Payment →') }}
+                    {{ __trans('Lanjutkan ke Pembayaran', 'Proceed to Payment') }}
                 </button>
             </div>
-
         </div>
     </div>
 
@@ -1485,7 +1497,7 @@
                         <span class="text-neutral-500 ml-1">(${item.variant || '100gr'})</span>
                         <span class="text-neutral-400 ml-1">x${item.quantity}</span>
                     </div>
-                    <span class="font-bold text-neutral-900">Rp ${formatRupiah(itemSubtotal).replace('Rp ', '')}</span>
+                    <span class="font-bold text-neutral-900">${formatRupiah(itemSubtotal)}</span>
                 `;
                 itemsListEl.appendChild(itemEl);
             });
@@ -1527,6 +1539,27 @@
             if (card) {
                 card.classList.remove('scale-100');
                 card.classList.add('scale-95');
+            }
+        };
+
+        window.confirmSummaryAndSubmit = function() {
+            window.isCheckoutSummaryConfirmed = true;
+            closeSummaryModal();
+            const form = document.getElementById('checkout-form');
+            if (form) {
+                const cart = getCart();
+                const cartInput = document.getElementById('cart-data-input');
+                if (cartInput) {
+                    cartInput.value = JSON.stringify(cart);
+                }
+                clearFormDraft();
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                } else {
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    if (submitBtn) submitBtn.click();
+                    else form.submit();
+                }
             }
         };
 
