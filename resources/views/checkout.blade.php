@@ -328,15 +328,15 @@
                             <span class="opacity-60">{{ __trans('Pengiriman / Ongkir', 'Shipping') }}</span>
                             <span id="summary-shipping" class="font-semibold text-[#121212]">Rp 0</span>
                         </div>
-                        <div class="flex justify-between text-neutral-400">
+                        <div class="flex justify-between items-center text-neutral-400 gap-2 text-xs">
                             <span>Promo</span>
-                            <span id="summary-coupon-note">{{ __trans('Dihitung saat konfirmasi', 'Calculated upon confirmation') }}</span>
+                            <span id="summary-coupon-note" class="text-right">{{ __trans('Dihitung saat konfirmasi', 'Calculated upon confirmation') }}</span>
                         </div>
 
                         <!-- Total Row -->
-                        <div class="flex justify-between items-center border-t-2 border-[#121212] pt-6 pb-4 my-6 uppercase text-[#121212]">
-                            <span class="font-display text-xl font-bold tracking-wider">Total</span>
-                            <span id="summary-total" class="font-sans text-2xl md:text-3xl font-extrabold text-[#121212]">Rp 0</span>
+                        <div class="flex justify-between items-baseline border-t-2 border-[#121212] pt-6 pb-4 my-6 uppercase text-[#121212] gap-2">
+                            <span class="font-display text-lg md:text-xl font-bold tracking-wider flex-shrink-0">Total</span>
+                            <span id="summary-total" class="font-sans text-xl md:text-2xl xl:text-3xl font-extrabold text-[#121212] whitespace-nowrap text-right">Rp 0</span>
                         </div>
                     </div>
 
