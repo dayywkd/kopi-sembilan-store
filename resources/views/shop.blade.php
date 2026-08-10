@@ -118,16 +118,24 @@
         <!-- Product Grid (La Solana Exhibition Layout) -->
         <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             @forelse ($products as $product)
-                <div class="product-card-lasolana flex flex-col justify-between p-6">
+                @php
+                    $isSoldOut = ($product->stock <= 0 || $product->status === 'SOLD OUT');
+                @endphp
+                <div class="product-card-lasolana flex flex-col justify-between p-6 {{ $isSoldOut ? 'opacity-85' : '' }}">
                     <div>
                         <!-- Image Container -->
-                        <a href="{{ route('product.show', $product->slug) }}" class="block aspect-square overflow-hidden bg-neutral-50 mb-6 border border-neutral-100 relative">
+                        <a href="{{ route('product.show', $product->slug) }}" class="block aspect-square overflow-hidden bg-neutral-50 mb-6 border border-neutral-100 relative group">
                             @if($product->image_path)
-                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover" loading="lazy" decoding="async">
+                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover transition-transform duration-300 {{ $isSoldOut ? 'blur-[2px] opacity-70' : 'group-hover:scale-105' }}" loading="lazy" decoding="async">
                             @else
-                                <div class="w-full h-full flex items-center justify-center text-neutral-300 text-xs tracking-widest font-mono">NO IMAGE</div>
+                                <div class="w-full h-full flex items-center justify-center text-neutral-300 text-xs tracking-widest font-mono {{ $isSoldOut ? 'blur-[2px] opacity-70' : '' }}">NO IMAGE</div>
                             @endif
-                            @if($product->is_best_seller)
+
+                            @if($isSoldOut)
+                                <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                                    <span class="bg-[#121212] text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md">SOLD OUT</span>
+                                </div>
+                            @elseif($product->is_best_seller)
                                 <span class="absolute top-3 left-3 bg-[#121212] text-white text-[9px] font-bold px-2.5 py-1 tracking-widest uppercase">BEST SELLER</span>
                             @endif
                         </a>
@@ -138,15 +146,21 @@
                             <a href="{{ route('product.show', $product->slug) }}">{{ $product->name }}</a>
                         </h2>
                         
-                        <!-- Price & Rating -->
-                        <div class="flex items-center justify-between mb-4">
-                            <p class="text-sm font-bold text-[#121212]">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
-                            <div class="flex items-center gap-1">
-                                <span class="material-symbols-outlined text-xs text-[#121212]" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="text-[10px] font-mono font-bold text-[#121212]">{{ number_format($product->average_rating, 1) }}</span>
-                                <span class="text-[10px] text-neutral-400 font-mono">({{ $product->reviews_count }})</span>
+                        <!-- Price & Rating / Sold Out -->
+                        @if($isSoldOut)
+                            <div class="flex items-center justify-between mb-4">
+                                <p class="text-sm font-bold text-neutral-400">Sold out</p>
                             </div>
-                        </div>
+                        @else
+                            <div class="flex items-center justify-between mb-4">
+                                <p class="text-sm font-bold text-[#121212]">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs text-[#121212]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="text-[10px] font-mono font-bold text-[#121212]">{{ number_format($product->average_rating, 1) }}</span>
+                                    <span class="text-[10px] text-neutral-400 font-mono">({{ $product->reviews_count }})</span>
+                                </div>
+                            </div>
+                        @endif
                         
                         <!-- Roastery Spec Line -->
                         <div class="mt-4 border-t border-neutral-100 pt-3 space-y-1 text-xs text-neutral-500">

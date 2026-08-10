@@ -33,12 +33,14 @@ class OrderResource extends Resource
                             ->dehydrated(false)
                             ->formatStateUsing(fn ($state) => $state === 'pickup' ? 'Ambil di Toko (Local Pickup)' : (empty($state) ? 'Kirim Kurir' : 'Kirim Kurir (' . strtoupper($state) . ')')),
                         Forms\Components\Select::make('status')
+                            ->formatStateUsing(fn ($state) => $state instanceof \App\States\Order\OrderStatus ? (string) $state : (string) $state)
+                            ->dehydrateStateUsing(fn ($state) => (string) $state)
                             ->options(function ($get, $record) {
                                 $courier = $get('courier') ?? ($record ? $record->courier : null);
                                 $address = $record ? $record->shipping_address : '';
-                                $isPickup = ($courier === 'pickup') || str_contains(strtolower($address), 'ambil di toko');
+                                $isPickup = ($courier === 'pickup') || str_contains(strtolower($address ?? ''), 'ambil di toko');
 
-                                $allLabels = $isPickup ? [
+                                return $isPickup ? [
                                     'Awaiting Payment'      => 'Awaiting Payment (Menunggu Pembayaran)',
                                     'Awaiting Verification' => 'Awaiting Verification (Menunggu Verifikasi)',
                                     'Paid'                  => 'Paid (Lunas)',
@@ -55,21 +57,6 @@ class OrderResource extends Resource
                                     'Delivered'             => 'Sampai (Pesanan Tiba / Selesai)',
                                     'Cancelled'             => 'Cancelled (Dibatalkan)',
                                 ];
-
-                                // Jika sedang mengedit record, filter opsi dropdown berdasarkan State Machine
-                                if ($record && $record->status instanceof \App\States\Order\OrderStatus) {
-                                    try {
-                                        $currentStatus = (string) $record->status;
-                                        $allowedNext = $record->status->transitionableStates();
-                                        $validKeys = array_unique(array_merge([$currentStatus], $allowedNext));
-
-                                        return array_intersect_key($allLabels, array_flip($validKeys));
-                                    } catch (\Throwable $e) {
-                                        // Fallback ke semua label jika terjadi kegagalan pembacaan state
-                                    }
-                                }
-
-                                return $allLabels;
                             })
                             ->required(),
                         Forms\Components\Select::make('payment_method')

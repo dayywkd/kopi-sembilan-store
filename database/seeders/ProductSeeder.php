@@ -383,48 +383,6 @@ class ProductSeeder extends Seeder
                 ]
             );
 
-            // 70:30 Comercial
-            Product::updateOrCreate(
-                ['slug' => '70-30-comercial'],
-                [
-                    'category_id'   => $espressoCategory->id,
-                    'name'          => '70:30 Comercial',
-                    'price'         => 181600.00,
-                    'stock'         => 100,
-                    'sizes'         => [['size' => '500gr', 'price' => 181600]],
-                    'image_path'    => '/images/products/coffe_beans_card.webp',
-                    'roast_level'   => 'Medium',
-                    'altitude'      => '800 - 1400 MSAL',
-                    'region'        => 'Nusantara Blend',
-                    'process'       => 'Natural & Washed',
-                    'varietal'      => 'Arabica 70% / Robusta 30%',
-                    'sensory_notes' => 'Strong Body, Dark Chocolate, Caramel, Low Acidity',
-                    'description'   => 'Menghadirkan keunikan rasa dengan dominasi aroma strong body, dark chocolate, caramel, low acidity. Biji kopi pilihan ini disangrai dengan presisi tinggi di roastery kami untuk mengeluarkan keseimbangan rasa yang optimal.',
-                    'status'        => 'AVAILABLE',
-                ]
-            );
-
-            // Houseblend 50/50
-            Product::updateOrCreate(
-                ['slug' => 'houseblend-50-50'],
-                [
-                    'category_id'   => $espressoCategory->id,
-                    'name'          => 'Houseblend 50/50',
-                    'price'         => 143500.00,
-                    'stock'         => 100,
-                    'sizes'         => [['size' => '500gr', 'price' => 143500]],
-                    'image_path'    => '/images/products/coffe_beans_card.webp',
-                    'roast_level'   => 'Medium',
-                    'altitude'      => '800 - 1200 MSAL',
-                    'region'        => 'Nusantara Blend',
-                    'process'       => 'Natural & Washed',
-                    'varietal'      => 'Arabica 50% / Robusta 50%',
-                    'sensory_notes' => 'Chocolate, Earthy, Balanced Body, Caramel Sweetness',
-                    'description'   => 'Houseblend 50/50 — half Arabica, half Robusta. Great for espresso, milk drinks, and commercial brewing.',
-                    'status'        => 'AVAILABLE',
-                ]
-            );
-
-        }
+}
     }
 }

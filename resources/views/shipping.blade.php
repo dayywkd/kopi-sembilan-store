@@ -276,7 +276,7 @@
                         'idx'   => 0,
                         'num'   => '01',
                         'label' => __trans('Order Diterima', 'Order Received'),
-                        'desc_done'    => $order->created_at->timezone('Asia/Jakarta')->format('d M Y — H:i'),
+                        'desc_done'    => \Illuminate\Support\Carbon::parse($order->created_at)->timezone('Asia/Jakarta')->format('d M Y — H:i'),
                         'desc_active'  => __trans('Pesanan baru saja dibuat. Menunggu pembayaran.', 'Order placed. Awaiting payment.'),
                         'desc_pending' => __trans('Order belum diterima.', 'Order not received yet.'),
                         'icon'  => 'receipt_long',
@@ -384,16 +384,19 @@
                 </p>
             </div>
 
-            @if (!$isPickupOrder && $order->tracking_events)
+            @php
+                $trackingEventsList = is_array($order->tracking_events) ? $order->tracking_events : (is_string($order->tracking_events) ? json_decode($order->tracking_events, true) : []);
+            @endphp
+            @if (!$isPickupOrder && !empty($trackingEventsList) && is_array($trackingEventsList))
                 <div class="mt-10 pt-8 border-t border-[#E5E7EB]">
                     <div class="flex items-center justify-between gap-4 mb-5">
                         <h2 class="label-tiny text-neutral-500 font-bold">{{ __trans('Tracking Resi Real-Time', 'Real-Time Tracking') }}</h2>
                         <span class="text-[9px] text-neutral-400 uppercase tracking-widest">
-                            Sync: {{ optional($order->tracking_synced_at)->timezone('Asia/Jakarta')->format('d M H:i') }} WIB
+                            Sync: {{ !empty($order->tracking_synced_at) ? \Illuminate\Support\Carbon::parse($order->tracking_synced_at)->timezone('Asia/Jakarta')->format('d M H:i') : now()->timezone('Asia/Jakarta')->format('d M H:i') }} WIB
                         </span>
                     </div>
                     <div class="space-y-4">
-                        @foreach (array_reverse($order->tracking_events) as $event)
+                        @foreach (array_reverse($trackingEventsList) as $event)
                             <div class="border border-[#E5E7EB] bg-brand-cream p-4">
                                 <p class="label-tiny text-[9px] text-neutral-400 mb-1">
                                     {{ !empty($event['datetime']) ? \Illuminate\Support\Carbon::parse($event['datetime'])->timezone('Asia/Jakarta')->format('d M Y H:i') . ' WIB' : 'Update Kurir' }}
@@ -592,12 +595,12 @@
                                     <p class="text-neutral-600 font-sans text-sm font-semibold">
                                         @php
                                             $courierCode = $order->courier;
-                                            if (!$courierCode && preg_match('/\[Kurir:\s*([^\]\-]+)/', $order->order_notes, $matches)) {
+                                            if (!$courierCode && preg_match('/\[Kurir:\s*([^\]\-]+)/', ($order->order_notes ?? ''), $matches)) {
                                                 $courierCode = trim($matches[1]);
                                             }
                                             
                                             $serviceName = $order->shipping_service;
-                                            if (!$serviceName && preg_match('/\[Kurir:\s*[^\]\-]+\-\s*([^\]]+)/', $order->order_notes, $matches)) {
+                                            if (!$serviceName && preg_match('/\[Kurir:\s*[^\]\-]+\-\s*([^\]]+)/', ($order->order_notes ?? ''), $matches)) {
                                                 $serviceName = trim($matches[1]);
                                             }
 
