@@ -193,7 +193,7 @@
     @endif
 
     <div class="button-container">
-        <a href="{{ $order->uuid ? route('order.tracking', $order->uuid) : route('order.tracking.form') }}" class="btn">Lacak Status Pesanan</a>
+        <a href="{{ $order->uuid ? url('/order/tracking/' . $order->uuid) : url('/order/tracking') }}" class="btn">Lacak Status Pesanan</a>
     </div>
 
     <div class="footer">
