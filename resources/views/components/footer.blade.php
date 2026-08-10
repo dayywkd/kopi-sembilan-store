@@ -86,7 +86,7 @@
 
         <!-- Bottom Section: Metadata -->
         <div class="border-t border-neutral-200 pt-8 text-[11px] font-bold tracking-widest text-brand-dark uppercase">
-            <span>&copy; Kopi Sembilan 2026</span>
+            <span>&copy; Toko Kopi Sembilan 2026</span>
         </div>
     </div>
 </footer>
