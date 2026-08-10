@@ -408,13 +408,13 @@ class OrderController extends Controller
                 $order->update([
                     'status' => 'Awaiting Verification'
                 ]);
-                return redirect()->route('order.tracking', $uuid)->with('confirm_success', 'Konfirmasi pembayaran berhasil dikirim. Menunggu verifikasi admin.');
+                return redirect()->route('order.tracking', $uuid)->with('confirm_success', __trans('Konfirmasi pembayaran berhasil dikirim. Menunggu verifikasi admin.', 'Payment confirmation sent successfully. Awaiting admin verification.'));
             }
 
             return redirect()->route('order.tracking', $uuid);
         } catch (\Throwable $e) {
             Log::error('confirmPayment error: ' . $e->getMessage());
-            return redirect()->route('order.tracking', $uuid)->with('confirm_success', 'Konfirmasi pembayaran telah diterima. Menunggu verifikasi admin.');
+            return redirect()->route('order.tracking', $uuid)->with('confirm_success', __trans('Konfirmasi pembayaran telah diterima. Menunggu verifikasi admin.', 'Payment confirmation received. Awaiting admin verification.'));
         }
     }
 

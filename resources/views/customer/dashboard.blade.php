@@ -30,10 +30,10 @@
     <!-- Header -->
     <header class="mb-stack-lg border-b border-neutral-200 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-            <span class="label-tiny text-neutral-500 text-xs block mb-2">Akun Saya</span>
+            <span class="label-tiny text-neutral-500 text-xs block mb-2">{{ __trans('Akun Saya', 'My Account') }}</span>
             <h1 class="font-display text-5xl md:text-7xl uppercase italic leading-none text-[#121212]">Your Dashboard</h1>
             <p class="font-sans text-neutral-500 text-sm mt-4">
-                Halo, <strong class="text-[#121212]">{{ Auth::user()->name }}</strong>. Pesanan dan profil pengiriman Anda ada di sini.
+                {{ __trans('Halo,', 'Hello,') }} <strong class="text-[#121212]">{{ Auth::user()->name }}</strong>. {{ __trans('Pesanan dan profil pengiriman Anda ada di sini.', 'Your orders and shipping profile are here.') }}
             </p>
         </div>
         <div>
@@ -62,34 +62,34 @@
     <div class="grid grid-cols-12 gap-gutter items-start mt-8">
         <!-- Left Column: Edit Profile & Address -->
         <div class="col-span-12 lg:col-span-4 space-y-6 mb-8 lg:mb-0">
-            <h2 class="label-tiny text-neutral-800 font-bold">Shipping Profile</h2>
+            <h2 class="label-tiny text-neutral-800 font-bold">{{ __trans('Profil Pengiriman', 'Shipping Profile') }}</h2>
             <div class="border border-neutral-200 p-6 bg-[#F9F9F9]">
                 <form action="{{ route('customer.profile.update') }}" method="POST" class="space-y-4 font-sans text-sm text-neutral-700">
                     @csrf
                     <div class="flex flex-col gap-1.5">
-                        <label class="label-tiny text-[10px] text-neutral-500">Full Name</label>
+                        <label class="label-tiny text-[10px] text-neutral-500">{{ __trans('Nama Lengkap', 'Full Name') }}</label>
                         <input type="text" name="name" value="{{ Auth::user()->name }}" class="w-full py-2.5 px-4 outline-none border border-neutral-300 text-[#121212] focus:ring-0 focus:border-[#121212] bg-white transition-all" required>
                         @error('name')
                             <span class="text-xs text-red-500 uppercase tracking-wider">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="flex flex-col gap-1.5">
-                        <label class="label-tiny text-[10px] text-neutral-500">Phone Number / Nomor HP</label>
+                        <label class="label-tiny text-[10px] text-neutral-500">{{ __trans('Nomor HP', 'Phone Number') }}</label>
                         <input type="text" name="phone" value="{{ Auth::user()->phone }}" class="w-full py-2.5 px-4 outline-none border border-neutral-300 text-[#121212] focus:ring-0 focus:border-[#121212] bg-white transition-all" placeholder="08XXXXXXXXXX" required>
                         @error('phone')
                             <span class="text-xs text-red-500 uppercase tracking-wider">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="flex flex-col gap-1.5">
-                        <label class="label-tiny text-[10px] text-neutral-500">Shipping Address</label>
+                        <label class="label-tiny text-[10px] text-neutral-500">{{ __trans('Alamat Pengiriman', 'Shipping Address') }}</label>
                         <textarea name="address" class="w-full py-2.5 px-4 outline-none border border-neutral-300 text-[#121212] focus:ring-0 focus:border-[#121212] bg-white transition-all resize-none min-h-[80px]">{{ Auth::user()->address }}</textarea>
                         @error('address')
                             <span class="text-xs text-red-500 uppercase tracking-wider">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="flex flex-col gap-1.5 relative">
-                        <label class="label-tiny text-[10px] text-neutral-500">Cari Wilayah (Kecamatan, Kota, atau Kode Pos)</label>
-                        <input id="area-search" type="text" class="w-full py-2.5 px-4 outline-none border border-neutral-300 text-[#121212] focus:ring-0 focus:border-[#121212] bg-white transition-all" placeholder="Ketik minimal 3 karakter untuk mencari..." autocomplete="off" value="{{ Auth::user()->biteship_area_name ?? '' }}" required>
+                        <label class="label-tiny text-[10px] text-neutral-500">{{ __trans('Cari Wilayah (Kecamatan, Kota, atau Kode Pos)', 'Search Region (District, City, or Postal Code)') }}</label>
+                        <input id="area-search" type="text" class="w-full py-2.5 px-4 outline-none border border-neutral-300 text-[#121212] focus:ring-0 focus:border-[#121212] bg-white transition-all" placeholder="{{ __trans('Ketik minimal 3 karakter untuk mencari...', 'Type at least 3 characters to search...') }}" autocomplete="off" value="{{ Auth::user()->biteship_area_name ?? '' }}" required>
                         <div id="area-suggestions" class="absolute left-0 right-0 top-[100%] z-50 bg-[#FFFFFF] border border-neutral-300 max-h-48 overflow-y-auto hidden shadow-lg">
                             <!-- suggestions populated dynamically -->
                         </div>
@@ -100,21 +100,21 @@
                         @enderror
                     </div>
                     <div class="flex flex-col gap-1.5">
-                        <label class="label-tiny text-[10px] text-neutral-500">City / Kabupaten</label>
-                        <input id="city" type="text" name="city" value="{{ Auth::user()->city }}" class="w-full py-2.5 px-4 outline-none border border-neutral-200 text-[#121212] focus:ring-0 bg-neutral-100 transition-all cursor-not-allowed opacity-80" placeholder="Kota / Kabupaten" required readonly>
+                        <label class="label-tiny text-[10px] text-neutral-500">{{ __trans('Kota / Kabupaten', 'City / District') }}</label>
+                        <input id="city" type="text" name="city" value="{{ Auth::user()->city }}" class="w-full py-2.5 px-4 outline-none border border-neutral-200 text-[#121212] focus:ring-0 bg-neutral-100 transition-all cursor-not-allowed opacity-80" placeholder="{{ __trans('Kota / Kabupaten', 'City / District') }}" required readonly>
                         @error('city')
                             <span class="text-xs text-red-500 uppercase tracking-wider">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="flex flex-col gap-1.5">
-                        <label class="label-tiny text-[10px] text-neutral-500">Postal Code</label>
-                        <input id="postal-code" type="text" name="postal_code" value="{{ Auth::user()->postal_code }}" class="w-full py-2.5 px-4 outline-none border border-neutral-200 text-[#121212] focus:ring-0 bg-neutral-100 transition-all cursor-not-allowed opacity-80" placeholder="Kode Pos" required readonly>
+                        <label class="label-tiny text-[10px] text-neutral-500">{{ __trans('Kode Pos', 'Postal Code') }}</label>
+                        <input id="postal-code" type="text" name="postal_code" value="{{ Auth::user()->postal_code }}" class="w-full py-2.5 px-4 outline-none border border-neutral-200 text-[#121212] focus:ring-0 bg-neutral-100 transition-all cursor-not-allowed opacity-80" placeholder="{{ __trans('Kode Pos', 'Postal Code') }}" required readonly>
                         @error('postal_code')
                             <span class="text-xs text-red-500 uppercase tracking-wider">{{ $message }}</span>
                         @enderror
                     </div>
                     <button type="submit" class="w-full mt-4 bg-[#121212] hover:bg-neutral-800 text-white font-bold text-center py-3.5 uppercase tracking-widest transition-all text-xs label-tiny rounded-full cursor-pointer">
-                        Save Changes
+                        {{ __trans('Simpan Perubahan', 'Save Changes') }}
                     </button>
                 </form>
             </div>
@@ -124,7 +124,7 @@
 
         <!-- Right Column: Order History List -->
         <div class="col-span-12 lg:col-span-8">
-            <h2 class="label-tiny text-neutral-800 mb-6 font-bold">Order History &amp; Tracking</h2>
+            <h2 class="label-tiny text-neutral-800 mb-6 font-bold">{{ __trans('Riwayat Pesanan & Tracking', 'Order History & Tracking') }}</h2>
             
             <div class="border border-neutral-200 bg-white shadow-sm">
                 <!-- Table Header (Hanya Desktop) -->
@@ -155,11 +155,11 @@
                             }
 
                             $statusLabel = match($statusStr) {
-                                'Awaiting Payment' => 'Belum Bayar',
-                                'Paid'             => 'Dibayar',
-                                'Packing'          => 'Dikemas',
-                                'Shipped'          => 'Dikirim',
-                                'Delivered'        => 'Sampai ✓',
+                                'Awaiting Payment' => __trans('Belum Bayar', 'Unpaid'),
+                                'Paid'             => __trans('Dibayar', 'Paid'),
+                                'Packing'          => __trans('Dikemas', 'Packing'),
+                                'Shipped'          => __trans('Dikirim', 'Shipped'),
+                                'Delivered'        => __trans('Sampai ✓', 'Delivered ✓'),
                                 default            => $statusStr,
                             };
                         @endphp
@@ -193,7 +193,7 @@
                                 @if ($statusStr === 'Awaiting Payment')
                                     @if ($order->uuid)
                                         <a href="{{ route('order.payment', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
-                                            <span>BAYAR</span>
+                                            <span>{{ __trans('BAYAR', 'PAY') }}</span>
                                         </a>
                                         <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-neutral-600 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Cetak / Preview Invoice (Ctrl+P)">
                                             <span>INVOICE</span>
@@ -206,7 +206,7 @@
                                 @else
                                     @if ($order->uuid)
                                         <a href="{{ route('order.tracking', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
-                                            <span>LACAK</span>
+                                            <span>{{ __trans('LACAK', 'TRACK') }}</span>
                                         </a>
                                         <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-neutral-600 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Cetak / Preview Invoice (Ctrl+P)">
                                             <span>INVOICE</span>
@@ -244,27 +244,27 @@
                                 @if ($statusStr === 'Awaiting Payment')
                                     @if ($order->uuid)
                                         <a href="{{ route('order.payment', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
-                                            Bayar
+                                            {{ __trans('Bayar', 'PAY') }}
                                         </a>
                                         <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-neutral-600 px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Cetak / Preview Invoice">
                                             Invoice
                                         </a>
                                     @else
                                         <span class="inline-block bg-neutral-200 text-neutral-400 text-center px-4 py-1.5 rounded-full font-bold text-[9px] uppercase tracking-wider cursor-not-allowed">
-                                            Bayar
+                                            {{ __trans('Bayar', 'PAY') }}
                                         </span>
                                     @endif
                                 @else
                                     @if ($order->uuid)
                                         <a href="{{ route('order.tracking', $order->uuid) }}" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
-                                            Lacak
+                                            {{ __trans('Lacak', 'TRACK') }}
                                         </a>
                                         <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-neutral-600 px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Cetak / Preview Invoice">
                                             Invoice
                                         </a>
                                     @else
                                         <span class="inline-block border border-neutral-200 text-neutral-400 text-center px-4 py-1.5 rounded-full font-semibold text-[9px] uppercase tracking-wider cursor-not-allowed">
-                                            Lacak
+                                            {{ __trans('Lacak', 'TRACK') }}
                                         </span>
                                     @endif
                                 @endif

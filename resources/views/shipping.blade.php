@@ -91,14 +91,14 @@
         <div class="mb-6">
             <a href="{{ route('customer.dashboard') }}" class="inline-flex items-center gap-1.5 text-[10px] font-bold text-neutral-400 hover:text-black transition-colors uppercase tracking-widest">
                 <span class="material-symbols-outlined text-[14px]">arrow_back</span>
-                Kembali ke Dashboard
+                {{ __trans('Kembali ke Dashboard', 'Back to Dashboard') }}
             </a>
         </div>
     @endauth
 
     @if (session('confirm_success'))
         <div class="mb-8 bg-green-50 border border-green-200 text-green-800 p-6 text-xs uppercase tracking-widest font-bold">
-            {{ session('confirm_success') }}
+            {{ __trans(session('confirm_success'), (strpos(session('confirm_success'), 'berhasil') !== false ? 'Payment confirmation sent successfully. Awaiting admin verification.' : 'Payment confirmation received. Awaiting admin verification.')) }}
         </div>
     @endif
 
@@ -108,13 +108,13 @@
             <div class="col-span-12 md:col-span-8">
                 @php
                     $headerLabel = match($statusStr) {
-                        'Awaiting Payment'      => 'Menunggu Pembayaran',
-                        'Awaiting Verification' => 'Menunggu Verifikasi',
-                        'Paid'                  => 'Pembayaran Diterima',
-                        'Packing'               => $isPickupOrder ? 'Sedang Dipersiapkan' : 'Sedang Dikemas',
-                        'Shipped'               => $isPickupOrder ? 'Siap Diambil' : 'Dalam Pengiriman',
-                        'Delivered'             => $isPickupOrder ? 'Pesanan Telah Diambil' : 'Pesanan Tiba',
-                        default                 => 'Order Confirmed',
+                        'Awaiting Payment'      => __trans('Menunggu Pembayaran', 'Awaiting Payment'),
+                        'Awaiting Verification' => __trans('Menunggu Verifikasi', 'Awaiting Verification'),
+                        'Paid'                  => __trans('Pembayaran Diterima', 'Payment Received'),
+                        'Packing'               => $isPickupOrder ? __trans('Sedang Dipersiapkan', 'Preparing') : __trans('Sedang Dikemas', 'Packing & Prep'),
+                        'Shipped'               => $isPickupOrder ? __trans('Siap Diambil', 'Ready for Pickup') : __trans('Dalam Pengiriman', 'In Transit'),
+                        'Delivered'             => $isPickupOrder ? __trans('Pesanan Telah Diambil', 'Picked Up') : __trans('Pesanan Tiba', 'Delivered'),
+                        default                 => __trans('Pesanan Dikonfirmasi', 'Order Confirmed'),
                     };
                     $headerTitle = match($statusStr) {
                         'Awaiting Payment'      => 'Awaiting Payment',
@@ -349,7 +349,7 @@
                             @if ($state === 'active')
                                 <span class="current-badge inline-flex items-center gap-1 bg-brand-cream text-brand-accent border border-brand-accent/20 px-2 py-0.5 mb-2 label-tiny text-[9px] font-bold">
                                     <span class="w-1.5 h-1.5 rounded-full bg-brand-accent inline-block animate-pulse"></span>
-                                    FASE SAAT INI
+                                    {{ __trans('FASE SAAT INI', 'CURRENT PHASE') }}
                                 </span>
                             @endif
 
@@ -372,7 +372,7 @@
             {{-- Progress bar --}}
             <div class="mt-8 pt-8 border-t border-[#E5E7EB]">
                 <div class="flex justify-between label-tiny text-[9px] text-neutral-400 mb-2">
-                    <span>Progress</span>
+                    <span>{{ __trans('Progress', 'Progress') }}</span>
                     <span>{{ round(($currentIdx / 4) * 100) }}%</span>
                 </div>
                 <div class="w-full bg-neutral-100 h-0.5">
@@ -380,14 +380,14 @@
                          style="width: {{ round(($currentIdx / 4) * 100) }}%"></div>
                 </div>
                 <p class="label-tiny text-[9px] text-neutral-400 mt-2">
-                    Fase {{ $currentIdx + 1 }} dari 5
+                    {{ __trans('Fase ' . ($currentIdx + 1) . ' dari 5', 'Phase ' . ($currentIdx + 1) . ' of 5') }}
                 </p>
             </div>
 
             @if (!$isPickupOrder && $order->tracking_events)
                 <div class="mt-10 pt-8 border-t border-[#E5E7EB]">
                     <div class="flex items-center justify-between gap-4 mb-5">
-                        <h2 class="label-tiny text-neutral-500 font-bold">Tracking Resi Real-Time</h2>
+                        <h2 class="label-tiny text-neutral-500 font-bold">{{ __trans('Tracking Resi Real-Time', 'Real-Time Tracking') }}</h2>
                         <span class="text-[9px] text-neutral-400 uppercase tracking-widest">
                             Sync: {{ optional($order->tracking_synced_at)->timezone('Asia/Jakarta')->format('d M H:i') }} WIB
                         </span>
@@ -414,7 +414,7 @@
 
             {{-- Items --}}
             <div class="space-y-6">
-                <h2 class="label-tiny text-neutral-500 font-bold border-b border-[#E5E7EB] pb-3">Produk Dipesan</h2>
+                <h2 class="label-tiny text-neutral-500 font-bold border-b border-[#E5E7EB] pb-3">{{ __trans('Produk Dipesan', 'Purchased Products') }}</h2>
                 
                 @if (session('review_success'))
                     <div class="mb-4 bg-green-50 border border-green-200 text-green-800 p-4 text-xs font-bold uppercase tracking-wider">
@@ -465,7 +465,7 @@
                                 <div class="flex items-center justify-between mb-2">
                                     <span class="label-tiny text-[9px] text-emerald-600 font-bold flex items-center gap-1">
                                         <span class="material-symbols-outlined text-[14px]">check_circle</span>
-                                        Ulasan Terkirim
+                                        {{ __trans('Ulasan Terkirim', 'Review Submitted') }}
                                     </span>
                                     <div class="flex gap-0.5 text-brand-accent">
                                         @for ($i = 1; $i <= 5; $i++)
@@ -476,12 +476,12 @@
                                 @if ($existingReview->comment)
                                     <p class="font-sans text-neutral-600 italic">"{{ $existingReview->comment }}"</p>
                                 @else
-                                    <p class="font-sans text-neutral-400 italic">Tanpa komentar.</p>
+                                    <p class="font-sans text-neutral-400 italic">{{ __trans('Tanpa komentar.', 'No comment.') }}</p>
                                 @endif
                             </div>
                         @else
                             <div class="mt-4 md:ml-20 bg-brand-cream p-4 border border-[#E5E7EB]">
-                                <span class="label-tiny text-[9px] text-brand-accent font-bold block mb-2">Tulis Ulasan untuk {{ $item->product_name }}</span>
+                                <span class="label-tiny text-[9px] text-brand-accent font-bold block mb-2">{{ __trans('Tulis Ulasan untuk', 'Write Review for') }} {{ $item->product_name }}</span>
                                 <form action="{{ route('product.review.store', $item->product_id) }}" method="POST" class="space-y-3">
                                     @csrf
                                     <input type="hidden" name="customer_name" value="{{ $order->first_name }} {{ $order->last_name }}">
@@ -500,7 +500,7 @@
                                     </div>
 
                                     <div class="flex gap-2">
-                                        <input type="text" name="comment" class="flex-grow py-2 px-3 outline-none text-xs bg-white border border-[#E5E7EB] text-[#121212] focus:border-brand-accent" placeholder="Tulis pendapat Anda tentang kopi ini...">
+                                        <input type="text" name="comment" class="flex-grow py-2 px-3 outline-none text-xs bg-white border border-[#E5E7EB] text-[#121212] focus:border-brand-accent" placeholder="{{ __trans('Tulis pendapat Anda tentang kopi ini...', 'Write your review about this coffee...') }}">
                                         <button type="submit" class="bg-brand-dark text-white px-4 py-2 text-[10px] font-bold uppercase tracking-wider hover:bg-brand-accent hover:border-brand-accent hover:text-white border border-brand-dark transition-all">
                                             Kirim
                                         </button>
@@ -517,17 +517,17 @@
             <div class="border-t border-[#E5E7EB] pt-8">
                 <div class="grid grid-cols-3 gap-4 font-sans text-sm mb-8">
                     <div>
-                        <span class="label-tiny text-neutral-400 block mb-2 font-bold">Subtotal</span>
+                        <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Subtotal', 'Subtotal') }}</span>
                         <span class="font-semibold text-neutral-800">Rp. {{ number_format($order->subtotal, 0, ',', '.') }}</span>
                     </div>
                     <div>
-                        <span class="label-tiny text-neutral-400 block mb-2 font-bold">Ongkir</span>
+                        <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Ongkir', 'Shipping') }}</span>
                         <span class="font-semibold text-neutral-800">
                             @if ($order->shipping_cost == 0)
                                 @if ($isPickupOrder)
-                                    GRATIS (Ambil di Toko)
+                                    {{ __trans('GRATIS (Ambil di Toko)', 'FREE (Store Pickup)') }}
                                 @else
-                                    <span class="text-emerald-700 font-bold">GRATIS (Promo Bebas Ongkir)</span>
+                                    <span class="text-emerald-700 font-bold">{{ __trans('GRATIS (Promo Bebas Ongkir)', 'FREE (Free Shipping Promo)') }}</span>
                                 @endif
                             @else
                                 Rp. {{ number_format($order->shipping_cost, 0, ',', '.') }}
@@ -535,7 +535,7 @@
                         </span>
                     </div>
                     <div>
-                        <span class="label-tiny text-neutral-400 block mb-2 font-bold">Total Dibayar</span>
+                        <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Total Dibayar', 'Total Paid') }}</span>
                         <span class="font-display text-base font-bold text-[#121212]">
                             Rp. {{ number_format($order->total_paid, 0, ',', '.') }}
                         </span>
@@ -546,18 +546,18 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-[#E5E7EB] pt-8 text-sm">
                     <div>
                         @if ($isPickupOrder)
-                            <span class="label-tiny text-neutral-400 block mb-3 font-bold">Informasi Pengambilan</span>
+                            <span class="label-tiny text-neutral-400 block mb-3 font-bold">{{ __trans('Informasi Pengambilan', 'Pickup Information') }}</span>
                             <address class="not-italic text-neutral-600 leading-relaxed font-sans text-sm">
                                 <strong class="text-[#121212]">{{ $order->first_name }} {{ $order->last_name }}</strong><br>
                                 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-[#121212] bg-[#121212] text-white label-tiny text-[9px] font-bold mb-2">
-                                    Ambil di Toko (Local Pickup)
+                                    {{ __trans('Ambil di Toko (Local Pickup)', 'Store Pickup (Local Pickup)') }}
                                 </span><br>
-                                Silakan ambil pesanan Anda langsung di:<br>
+                                {{ __trans('Silakan ambil pesanan Anda langsung di:', 'Please pick up your order directly at:') }}<br>
                                 <strong>Roastery Toko Kopi Sembilan</strong><br>
                                 Tuban, Jawa Timur
                             </address>
                         @else
-                            <span class="label-tiny text-neutral-400 block mb-3 font-bold">Alamat Pengiriman</span>
+                            <span class="label-tiny text-neutral-400 block mb-3 font-bold">{{ __trans('Alamat Pengiriman', 'Delivery Address') }}</span>
                             <address class="not-italic text-neutral-600 leading-relaxed font-sans text-sm">
                                 <strong class="text-[#121212]">{{ $order->first_name }} {{ $order->last_name }}</strong><br>
                                 {{ $order->shipping_address }}<br>
@@ -572,7 +572,7 @@
                         @endphp
                         @if ($displayedNotes)
                         <div class="mt-4 p-4 bg-brand-cream border border-[#E5E7EB]">
-                            <span class="label-tiny text-neutral-400 block mb-1 text-[9px] font-bold">Catatan</span>
+                            <span class="label-tiny text-neutral-400 block mb-1 text-[9px] font-bold">{{ __trans('Catatan', 'Notes') }}</span>
                             <p class="font-sans text-neutral-500 text-xs italic">{{ $displayedNotes }}</p>
                         </div>
                         @endif
@@ -580,13 +580,13 @@
                     <div class="space-y-5">
                         <div>
                             @if ($isPickupOrder)
-                                <span class="label-tiny text-neutral-400 block mb-2 font-bold">Metode Penerimaan</span>
+                                <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Metode Penerimaan', 'Pickup Method') }}</span>
                                 <div class="flex items-center gap-2">
                                     <span class="material-symbols-outlined text-[16px] text-neutral-400">store</span>
-                                    <p class="text-neutral-600 font-sans text-sm font-semibold">Ambil di Toko (Local Pickup)</p>
+                                    <p class="text-neutral-600 font-sans text-sm font-semibold">{{ __trans('Ambil di Toko (Local Pickup)', 'Store Pickup (Local Pickup)') }}</p>
                                 </div>
                             @else
-                                <span class="label-tiny text-neutral-400 block mb-2 font-bold">Metode Pengiriman</span>
+                                <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Metode Pengiriman', 'Shipping Method') }}</span>
                                 <div class="flex items-center gap-2">
                                     <span class="material-symbols-outlined text-[16px] text-neutral-400">local_shipping</span>
                                     <p class="text-neutral-600 font-sans text-sm font-semibold">
@@ -601,7 +601,7 @@
                                                 $serviceName = trim($matches[1]);
                                             }
 
-                                            $courierDisplay = 'Kurir Pengiriman';
+                                            $courierDisplay = __trans('Kurir Pengiriman', 'Shipping Courier');
                                             if ($courierCode) {
                                                 $cClean = strtolower($courierCode);
                                                 if ($cClean === 'jne') {
@@ -623,7 +623,7 @@
                         </div>
                         @if ($order->tracking_number)
                         <div>
-                            <span class="label-tiny text-neutral-400 block mb-2 font-bold">Nomor Resi / Tracking Number</span>
+                            <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Nomor Resi / Tracking Number', 'Tracking Number') }}</span>
                             <div class="flex items-center gap-2">
                                 <span class="material-symbols-outlined text-[16px] text-neutral-400">local_shipping</span>
                                 <p class="text-neutral-600 font-sans text-sm font-semibold tracking-wider">{{ $order->tracking_number }}</p>
@@ -631,7 +631,7 @@
                         </div>
                         @endif
                         <div>
-                            <span class="label-tiny text-neutral-400 block mb-2 font-bold">Metode Pembayaran</span>
+                            <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Metode Pembayaran', 'Payment Method') }}</span>
                             <div class="flex items-center gap-2">
                                 <span class="material-symbols-outlined text-[16px] text-neutral-400">
                                     {{ $order->payment_method === 'QRIS' ? 'qr_code_2' : 'account_balance' }}
@@ -640,21 +640,21 @@
                             </div>
                         </div>
                         <div>
-                            <span class="label-tiny text-neutral-400 block mb-2 font-bold">Status Pembayaran</span>
+                            <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Status Pembayaran', 'Payment Status') }}</span>
                             @if ($statusStr === 'Awaiting Payment')
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 border border-brand-accent/20 bg-brand-cream text-brand-accent label-tiny text-[9px] font-bold">
                                     <span class="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse"></span>
-                                    Belum Dibayar
+                                    {{ __trans('Belum Dibayar', 'Unpaid') }}
                                 </span>
                             @elseif ($statusStr === 'Awaiting Verification')
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 border border-amber-300 bg-amber-50 text-amber-700 label-tiny text-[9px] font-bold">
                                     <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-                                    Menunggu Verifikasi
+                                    {{ __trans('Menunggu Verifikasi', 'Awaiting Verification') }}
                                 </span>
                             @else
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 border border-[#A7F3D0] bg-[#E2F9EB] text-[#121212] label-tiny text-[9px] font-bold">
                                     <span class="material-symbols-outlined text-[12px] text-green-700">check</span>
-                                    Lunas
+                                    {{ __trans('Lunas', 'Paid') }}
                                 </span>
                             @endif
                         </div>
@@ -668,7 +668,7 @@
                 <a href="{{ route('order.payment', $order->uuid) }}"
                    class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
                     <span class="material-symbols-outlined text-[20px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">payments</span>
-                    <span>Selesaikan Pembayaran</span>
+                    <span>{{ __trans('Selesaikan Pembayaran', 'Complete Payment') }}</span>
                 </a>
             </div>
             @endif

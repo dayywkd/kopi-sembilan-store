@@ -475,6 +475,10 @@
                     <span>Subtotal</span>
                     <span id="desktop-hover-subtotal" class="font-semibold text-[#121212]">Rp 0</span>
                 </div>
+                <div id="desktop-hover-promo-row" class="hidden justify-between text-green-600 font-medium">
+                    <span>{{ __trans('Diskon Promo', 'Promo Discount') }}</span>
+                    <span id="desktop-hover-promo-discount">-Rp 0</span>
+                </div>
                 <div class="flex justify-between">
                     <span>{{ __trans('Pengiriman', 'Shipping') }}</span>
                     <span id="desktop-hover-shipping" class="font-semibold text-[#121212]">Rp 0</span>
@@ -503,6 +507,10 @@
                     <div class="flex justify-between">
                         <span>Subtotal</span>
                         <span id="mobile-drawer-subtotal" class="font-semibold text-[#121212]">Rp 0</span>
+                    </div>
+                    <div id="mobile-drawer-promo-row" class="hidden justify-between text-green-600 font-medium">
+                        <span>{{ __trans('Diskon Promo', 'Promo Discount') }}</span>
+                        <span id="mobile-drawer-promo-discount">-Rp 0</span>
                     </div>
                     <div class="flex justify-between">
                         <span>{{ __trans('Pengiriman / Ongkir', 'Shipping') }}</span>
@@ -743,6 +751,35 @@
         const mobileDrawerShipping = document.getElementById('mobile-drawer-shipping');
         if (mobileDrawerSubtotal) mobileDrawerSubtotal.textContent = formattedSubtotal;
         if (mobileDrawerShipping) mobileDrawerShipping.textContent = shippingStr;
+
+        const desktopHoverPromoRow = document.getElementById('desktop-hover-promo-row');
+        const desktopHoverPromoDiscount = document.getElementById('desktop-hover-promo-discount');
+        const mobileDrawerPromoRow = document.getElementById('mobile-drawer-promo-row');
+        const mobileDrawerPromoDiscount = document.getElementById('mobile-drawer-promo-discount');
+
+        if (globalDiscount > 0) {
+            const formattedDiscount = '- ' + formatRupiah(globalDiscount);
+            if (desktopHoverPromoRow) {
+                desktopHoverPromoRow.classList.remove('hidden');
+                desktopHoverPromoRow.classList.add('flex');
+            }
+            if (desktopHoverPromoDiscount) desktopHoverPromoDiscount.textContent = formattedDiscount;
+
+            if (mobileDrawerPromoRow) {
+                mobileDrawerPromoRow.classList.remove('hidden');
+                mobileDrawerPromoRow.classList.add('flex');
+            }
+            if (mobileDrawerPromoDiscount) mobileDrawerPromoDiscount.textContent = formattedDiscount;
+        } else {
+            if (desktopHoverPromoRow) {
+                desktopHoverPromoRow.classList.add('hidden');
+                desktopHoverPromoRow.classList.remove('flex');
+            }
+            if (mobileDrawerPromoRow) {
+                mobileDrawerPromoRow.classList.add('hidden');
+                mobileDrawerPromoRow.classList.remove('flex');
+            }
+        }
     }
 
     function updateWhatsappLink() {
