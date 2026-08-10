@@ -180,12 +180,15 @@
         <img
             src="{{ asset('images/hero_default.webp') }}"
             alt="Toko Kopi Sembilan Specialty Espresso Extraction"
+            fetchpriority="high"
+            loading="eager"
             class="hero-fallback-img hidden absolute inset-0 w-full h-full object-cover object-center"
         />
         <!-- HTML5 Video Loop (Active when GPU Hardware Acceleration is ON) -->
         <video
             id="hero-img-target"
             autoplay loop muted playsinline preload="metadata"
+            fetchpriority="high"
             poster="{{ asset('images/hero_default.webp') }}"
             class="hero-video-el absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-transform duration-700"
         >

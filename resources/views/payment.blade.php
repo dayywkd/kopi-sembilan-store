@@ -378,7 +378,7 @@
 
                             {{-- Container Static QR Code (Fallback Mode) --}}
                             <div id="static-qris-card" class="hidden w-64 h-64 md:w-72 md:h-72 mx-auto bg-white p-3 border border-[#E5E7EB] shadow-lg">
-                                <img src="{{ asset('images/qris-toko.jpg') }}" alt="QRIS Toko Kopi Sembilan Manual" class="w-full h-full object-contain">
+                                <img src="{{ asset('images/qris-toko.jpg') }}" alt="QRIS Toko Kopi Sembilan Manual" fetchpriority="high" loading="eager" class="w-full h-full object-contain">
                             </div>
                         </div>
 

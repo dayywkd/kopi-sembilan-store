@@ -29,82 +29,34 @@
     <meta name="twitter:description" content="@yield('meta_description', 'Toko Kopi Sembilan menyediakan biji kopi pilihan (specialty coffee) berkualitas tinggi.')">
     <meta name="twitter:image" content="@yield('meta_image', asset('images/hero_default.jpg'))">
     
-    <!-- DNS Preconnect (percepat koneksi ke CDN eksternal) -->
+    <!-- DNS Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
-    <!-- Tailwind CSS & Plugins (CDN) -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Compiled CSS & JS via Vite (production-ready, replaces Tailwind Play CDN) -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     
-    <!-- Google Fonts: font-display=swap agar teks langsung tampil tanpa FOIT -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet"/>
-    <!-- Material Symbols: load async agar tidak blokir render -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"></noscript>
+    <!-- Preload font latin utama (Outfit) agar teks LCP tidak tertunda -->
+    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2"
+          as="font" type="font/woff2" crossorigin>
+
+    <!-- Google Fonts: non-blocking load, font-display=swap mencegah FOIT -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+          rel="stylesheet" media="print" onload="this.media='all'"/>
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+    </noscript>
+    <!-- Material Symbols: load async (display=swap, bukan display=block yang tidak valid) -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"></noscript>
     
     <!-- Lenis & GSAP: defer agar tidak blokir rendering awal halaman -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     
-    <!-- Tailwind Configuration -->
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "secondary-container": "#F9F9F9",
-                        "on-background": "#121212",
-                        "inverse-surface": "#121212",
-                        "surface-tint": "#121212",
-                        "background": "#FFFFFF",
-                        "surface": "#FFFFFF",
-                        "primary": "#121212",
-                        "on-primary": "#FFFFFF",
-                        "outline": "#E5E7EB",
-                        "brand-dark": "#121212",
-                        "brand-accent": "#121212",
-                        "brand-cream": "#F9F9F9",
-                        "brand-light": "#FFFFFF",
-                        "brand-gray": "#F9F9F9",
-                        "brand-outline": "#E5E7EB"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0px",
-                        "lg": "0px",
-                        "xl": "0px",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-mobile": "24px",
-                        "container-max": "1440px",
-                        "stack-xl": "120px",
-                        "gutter": "32px",
-                        "stack-sm": "8px",
-                        "margin-desktop": "80px",
-                        "stack-md": "24px",
-                        "unit": "4px",
-                        "stack-lg": "64px"
-                    },
-                    "fontFamily": {
-                        "display": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "sans": ["Outfit", "sans-serif"],
-                        "headline-lg": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "button": ["Outfit", "sans-serif"],
-                        "display-lg-mobile": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "display-lg": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "headline-md": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "body-lg": ["Outfit", "sans-serif"],
-                        "body-md": ["Outfit", "sans-serif"],
-                    }
-                }
-            }
-        };
-    </script>
 
     <!-- Early WebGL GPU Detector (Runs BEFORE render to prevent CPU 60 FPS video paint loop) -->
     <script>
