@@ -23,6 +23,30 @@ class Product extends Model
             } else {
                 $product->status = 'AVAILABLE';
             }
+
+            // Proteksi harga utama jika terpotong (< 1000)
+            if ($product->price > 0 && $product->price < 1000) {
+                $product->price = (float) $product->price * 1000;
+            }
+
+            // Proteksi array harga varian ukuran (sizes)
+            if (is_array($product->sizes)) {
+                $sizes = $product->sizes;
+                $changed = false;
+                foreach ($sizes as &$size) {
+                    if (isset($size['price'])) {
+                        $p = (float) str_replace(['.', ','], '', (string) $size['price']);
+                        if ($p > 0 && $p < 1000) {
+                            $p = $p * 1000;
+                            $changed = true;
+                        }
+                        $size['price'] = $p;
+                    }
+                }
+                if ($changed) {
+                    $product->sizes = $sizes;
+                }
+            }
         });
     }
 
