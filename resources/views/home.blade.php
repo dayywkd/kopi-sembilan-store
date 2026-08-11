@@ -140,7 +140,7 @@
             
             <!-- Headline -->
             <h1 class="hero-title-lasolana font-display font-bold text-[#121212] mb-8 reveal-item delay-2">
-                {!! __trans('Dedikasi Rasa<br/><span class="italic font-normal">Kopi Specialty.</span>', 'Dedicated to the Art of<br/><span class="italic font-normal">Specialty Coffee.</span>') !!}
+                {!! __trans('Dedikasi pada<br/>Seni Mengolah<br/><span class="italic font-normal">Kopi Specialty.</span>', 'Dedicated to<br/>the Art of<br/><span class="italic font-normal">Specialty Coffee.</span>') !!}
             </h1>
             
             <p class="font-sans text-neutral-600 text-base md:text-lg leading-relaxed mb-10 max-w-xl font-light reveal-item delay-3">
@@ -150,7 +150,7 @@
             <!-- CTAs -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12 reveal-item delay-4">
                 <a href="{{ route('shop') }}" class="btn-lasolana-dark text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
-                    {{ __trans('JELAJAHI KOLEKSI →', 'EXPLORE COLLECTION →') }}
+                    {{ __trans('JELAJAHI KOLEKSI', 'EXPLORE COLLECTION') }}
                 </a>
                 <a href="{{ route('about') }}" class="btn-lasolana-outline text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
                     {{ __trans('Kisah Roastery', 'Roastery Story') }}
@@ -160,18 +160,18 @@
         
         <!-- Bottom Review & Accreditation Indicator -->
         <div class="pt-8 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-sans text-neutral-500">
-            <div class="flex items-center gap-3">
-                <div class="flex text-[#121212]">
+            <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap sm:flex-nowrap">
+                <div class="flex text-[#121212] flex-shrink-0">
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                 </div>
-                <span class="font-bold text-[#121212]">4.9 / 5.0</span>
-                <span class="text-neutral-400">({{ __trans('100+ Ulasan Pelanggan di Google Maps', '100+ Customer Reviews on Google Maps') }})</span>
+                <span class="font-bold text-[#121212] whitespace-nowrap">4.9 / 5.0</span>
+                <span class="text-neutral-400 whitespace-nowrap">({{ __trans('100+ Ulasan Pelanggan di Google Maps', '100+ Customer Reviews on Google Maps') }})</span>
             </div>
-            <div class="label-tiny text-neutral-400">{{ __trans('DISANGRAI SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
+            <div class="label-tiny text-neutral-400 whitespace-nowrap">{{ __trans('DISANGRAI SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
         </div>
     </div>
     
