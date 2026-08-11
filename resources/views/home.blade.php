@@ -127,9 +127,9 @@
 
 @section('content')
 <!-- Hero Section (La Solana Dual-Split Architectural Layout) -->
-<section class="min-h-screen bg-white pt-24 border-b border-neutral-200 flex flex-col md:grid md:grid-cols-12 reveal-item">
+<section class="min-h-screen bg-white pt-24 border-b border-neutral-200 flex flex-col lg:grid lg:grid-cols-12 reveal-item">
     <!-- Left Column: Editorial Typography & Brand Narrative -->
-    <div class="md:col-span-7 flex flex-col justify-between px-6 sm:px-8 md:px-10 lg:px-16 xl:px-20 py-10 md:py-16 lg:py-24 bg-white">
+    <div class="lg:col-span-7 flex flex-col justify-between px-6 sm:px-12 lg:px-20 py-12 lg:py-24 bg-white">
         <div>
             <!-- Top Tagline & Badges -->
             <div class="flex flex-wrap items-center gap-3 mb-8 reveal-item delay-1">
@@ -140,7 +140,7 @@
             
             <!-- Headline -->
             <h1 class="hero-title-lasolana font-display font-bold text-[#121212] mb-8 reveal-item delay-2">
-                {!! __trans('Dedikasi pada<br/>Seni Mengolah<br/><span class="italic font-normal">Kopi Specialty.</span>', 'Dedicated to<br/>the Art of<br/><span class="italic font-normal">Specialty Coffee.</span>') !!}
+                {!! __trans('Dedikasi Rasa<br/><span class="italic font-normal">Kopi Specialty.</span>', 'Dedicated to<br/>the Art of<br/><span class="italic font-normal">Specialty<br/>Coffee.</span>') !!}
             </h1>
             
             <p class="font-sans text-neutral-600 text-base md:text-lg leading-relaxed mb-10 max-w-xl font-light reveal-item delay-3">
@@ -150,7 +150,7 @@
             <!-- CTAs -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12 reveal-item delay-4">
                 <a href="{{ route('shop') }}" class="btn-lasolana-dark text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
-                    {{ __trans('JELAJAHI KOLEKSI', 'EXPLORE COLLECTION') }}
+                    {{ __trans('JELAJAHI KOLEKSI →', 'EXPLORE COLLECTION →') }}
                 </a>
                 <a href="{{ route('about') }}" class="btn-lasolana-outline text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
                     {{ __trans('Kisah Roastery', 'Roastery Story') }}
@@ -160,22 +160,22 @@
         
         <!-- Bottom Review & Accreditation Indicator -->
         <div class="pt-8 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-sans text-neutral-500">
-            <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap sm:flex-nowrap">
-                <div class="flex text-[#121212] flex-shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="flex text-[#121212]">
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                 </div>
-                <span class="font-bold text-[#121212] whitespace-nowrap">4.9 / 5.0</span>
-                <span class="text-neutral-400 whitespace-nowrap">({{ __trans('100+ Ulasan Pelanggan di Google Maps', '100+ Customer Reviews on Google Maps') }})</span>
+                <span class="font-bold text-[#121212]">4.9 / 5.0</span>
+                <span class="text-neutral-400">({{ __trans('100+ Ulasan Pelanggan di Google Maps', '100+ Customer Reviews on Google Maps') }})</span>
             </div>
-            <div class="label-tiny text-neutral-400 whitespace-nowrap">{{ __trans('DISANGRAI SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
+            <div class="label-tiny text-neutral-400">{{ __trans('DISANGRAI SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
         </div>
     </div>
     
-    <div class="md:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] md:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
+    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
         <!-- Static High-Res Image Fallback for Non-GPU mode (Prevents 60 FPS CPU paint invalidations) -->
         <img
             src="{{ asset('images/hero_default.webp') }}"
@@ -415,8 +415,8 @@
                     </div>
                 </div>
                 
-                <div class="pt-4 text-center sm:text-left">
-                    <a href="{{ route('about') }}" class="btn-lasolana-dark inline-block w-full sm:w-auto text-center py-4 px-10 text-xs label-tiny font-bold max-w-sm mx-auto sm:mx-0">
+                <div class="pt-4">
+                    <a href="{{ route('about') }}" class="btn-lasolana-dark inline-block py-4 px-10 text-xs label-tiny font-bold">
                         {{ __trans('BACA KISAH SELENGKAPNYA →', 'READ OUR FULL STORY →') }}
                     </a>
                 </div>
