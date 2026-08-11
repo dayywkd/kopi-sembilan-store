@@ -2,7 +2,7 @@
      id="main-nav" 
      @if(Route::is('about')) data-theme-default="dark" @endif>
     <!-- Kontainer Navbar Menggunakan Flexbox Responsif untuk Alignment yang Sempurna -->
-    <div class="flex lg:grid lg:grid-cols-3 justify-between items-center w-full px-6 md:px-8 lg:px-10 h-full" id="main-nav-container">
+    <div class="flex md:grid md:grid-cols-3 justify-between items-center w-full px-6 md:px-8 lg:px-10 h-full" id="main-nav-container">
         
         <!-- Kolom 1 (Kiri): Logo Brand Toko Kopi 9 -->
         <div class="flex items-center justify-start">
@@ -12,15 +12,15 @@
         </div>
 
         <!-- Kolom 2 (Tengah Presisi): Menu Navigasi Utama (SHOP, ABOUT, WHOLESALE) -->
-        <div id="nav-menu-center" class="hidden lg:flex items-center justify-center gap-16 h-full text-[#111111] transition-colors duration-300" style="font-family: 'Inter', 'Hanken Grotesk', sans-serif;">
-            <a class="text-[15px] font-medium tracking-[0.08em] uppercase pb-1 border-b-2 {{ Route::is('shop') ? 'border-current font-semibold' : 'border-transparent hover:border-current transition-all duration-200 ease-in-out opacity-90 hover:opacity-100' }}" href="{{ route('shop') }}">{{ __trans('Belanja', 'Shop') }}</a>
-            <a class="text-[15px] font-medium tracking-[0.08em] uppercase pb-1 border-b-2 {{ Route::is('about') ? 'border-current font-semibold' : 'border-transparent hover:border-current transition-all duration-200 ease-in-out opacity-90 hover:opacity-100' }}" href="{{ route('about') }}">{{ __trans('Tentang', 'About') }}</a>
-            <a class="text-[15px] font-medium tracking-[0.08em] uppercase pb-1 border-b-2 {{ Route::is('wholesale') ? 'border-current font-semibold' : 'border-transparent hover:border-current transition-all duration-200 ease-in-out opacity-90 hover:opacity-100' }}" href="{{ route('wholesale') }}">{{ __trans('Kemitraan', 'Wholesale') }}</a>
+        <div id="nav-menu-center" class="hidden md:flex items-center justify-center gap-8 lg:gap-16 h-full text-[#111111] transition-colors duration-300" style="font-family: 'Inter', 'Hanken Grotesk', sans-serif;">
+            <a class="text-[14px] lg:text-[15px] font-medium tracking-[0.08em] uppercase pb-1 border-b-2 {{ Route::is('shop') ? 'border-current font-semibold' : 'border-transparent hover:border-current transition-all duration-200 ease-in-out opacity-90 hover:opacity-100' }}" href="{{ route('shop') }}">{{ __trans('Belanja', 'Shop') }}</a>
+            <a class="text-[14px] lg:text-[15px] font-medium tracking-[0.08em] uppercase pb-1 border-b-2 {{ Route::is('about') ? 'border-current font-semibold' : 'border-transparent hover:border-current transition-all duration-200 ease-in-out opacity-90 hover:opacity-100' }}" href="{{ route('about') }}">{{ __trans('Tentang', 'About') }}</a>
+            <a class="text-[14px] lg:text-[15px] font-medium tracking-[0.08em] uppercase pb-1 border-b-2 {{ Route::is('wholesale') ? 'border-current font-semibold' : 'border-transparent hover:border-current transition-all duration-200 ease-in-out opacity-90 hover:opacity-100' }}" href="{{ route('wholesale') }}">{{ __trans('Kemitraan', 'Wholesale') }}</a>
         </div>
 
         <!-- Kolom 3 (Kanan): Ikon Utility (Search, Account, Cart) -->
-        <div id="nav-menu-right" class="flex items-center justify-end gap-6 text-[#111111] transition-colors duration-300">
-            <!-- Language Switcher (Desktop) -->
+        <div id="nav-menu-right" class="flex items-center justify-end gap-5 md:gap-6 text-[#111111] transition-colors duration-300">
+            <!-- Language Switcher (Desktop & Tablet) -->
             <div class="hidden md:flex items-center gap-1 text-[10px] font-bold tracking-[0.1em]" style="font-family: 'Inter', sans-serif;">
                 <a href="{{ route('lang.switch', 'id') }}" class="{{ App::getLocale() === 'id' ? 'text-black underline underline-offset-4' : 'text-neutral-400 hover:text-black transition-colors' }}">ID</a>
                 <span class="text-neutral-300">/</span>
@@ -48,8 +48,8 @@
                 <span id="cart-count" class="absolute -top-2.5 -right-2.5 bg-[#111111] text-white text-[10px] font-bold border border-[#FFFFFF] leading-none flex-shrink-0 aspect-square" style="box-sizing: border-box; width: 20px; height: 20px; min-width: 20px; min-height: 20px; border-radius: 50%; display: none; align-items: center; justify-content: center; padding: 0; line-height: 1;">0</span>
             </a>
 
-            <!-- Hamburger Menu Mobile (Hanya tampil di layar < lg) -->
-            <button onclick="toggleMobileMenu()" class="lg:hidden material-symbols-outlined text-[22px] font-light leading-none hover:opacity-70 transition-opacity duration-200 z-50" style="font-variation-settings: 'wght' 300, 'opsz' 24; font-size: 22px;">menu</button>
+            <!-- Hamburger Menu Mobile (Hanya tampil di layar < md) -->
+            <button onclick="toggleMobileMenu()" class="md:hidden material-symbols-outlined text-[22px] font-light leading-none hover:opacity-70 transition-opacity duration-200 z-50" style="font-variation-settings: 'wght' 300, 'opsz' 24; font-size: 22px;">menu</button>
         </div>
 
     </div>

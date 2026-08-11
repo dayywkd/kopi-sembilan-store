@@ -127,9 +127,9 @@
 
 @section('content')
 <!-- Hero Section (La Solana Dual-Split Architectural Layout) -->
-<section class="min-h-screen bg-white pt-24 border-b border-neutral-200 flex flex-col lg:grid lg:grid-cols-12 reveal-item">
+<section class="min-h-screen bg-white pt-24 border-b border-neutral-200 flex flex-col md:grid md:grid-cols-12 reveal-item">
     <!-- Left Column: Editorial Typography & Brand Narrative -->
-    <div class="lg:col-span-7 flex flex-col justify-between px-6 sm:px-12 lg:px-20 py-12 lg:py-24 bg-white">
+    <div class="md:col-span-7 flex flex-col justify-between px-6 sm:px-8 md:px-10 lg:px-16 xl:px-20 py-10 md:py-16 lg:py-24 bg-white">
         <div>
             <!-- Top Tagline & Badges -->
             <div class="flex flex-wrap items-center gap-3 mb-8 reveal-item delay-1">
@@ -148,11 +148,11 @@
             </p>
             
             <!-- CTAs -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12 reveal-item delay-4">
-                <a href="{{ route('shop') }}" class="btn-lasolana-dark text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-12 reveal-item delay-4">
+                <a href="{{ route('shop') }}" class="btn-lasolana-dark text-center py-3.5 sm:py-4 px-6 sm:px-8 lg:px-10 rounded-full text-xs label-tiny font-bold block">
                     {{ __trans('JELAJAHI KOLEKSI', 'EXPLORE COLLECTION') }}
                 </a>
-                <a href="{{ route('about') }}" class="btn-lasolana-outline text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
+                <a href="{{ route('about') }}" class="btn-lasolana-outline text-center py-3.5 sm:py-4 px-6 sm:px-8 lg:px-10 rounded-full text-xs label-tiny font-bold block">
                     {{ __trans('Kisah Roastery', 'Roastery Story') }}
                 </a>
             </div>
@@ -175,7 +175,7 @@
         </div>
     </div>
     
-    <div class="lg:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] lg:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
+    <div class="md:col-span-5 relative bg-neutral-900 overflow-hidden min-h-[480px] md:min-h-full flex items-end img-zoom-parallax border-l border-neutral-200">
         <!-- Static High-Res Image Fallback for Non-GPU mode (Prevents 60 FPS CPU paint invalidations) -->
         <img
             src="{{ asset('images/hero_default.webp') }}"
