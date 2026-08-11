@@ -15,19 +15,30 @@
     @else
         <meta name="robots" content="index, follow">
     @endif
-    <!-- OpenGraph / Facebook -->
+    <!-- OpenGraph / Facebook / WhatsApp -->
+    @php
+        $defaultMetaImage = secure_asset('images/hero_default.jpg');
+        $rawMetaImage = trim($__env->yieldContent('meta_image', $defaultMetaImage));
+        $metaImage = preg_replace('/^http:/i', 'https:', $rawMetaImage);
+        $metaUrl = preg_replace('/^http:/i', 'https:', request()->url());
+    @endphp
     <meta property="og:type" content="website">
     <meta property="og:title" content="@yield('title', 'Toko Kopi Sembilan | Specialty Coffee | SCA Certified | Roastery')">
     <meta property="og:description" content="@yield('meta_description', 'Toko Kopi Sembilan menyediakan biji kopi pilihan (specialty coffee) berkualitas tinggi yang disangrai dengan standar SCA Certified Roastery.')">
-    <meta property="og:image" content="@yield('meta_image', asset('images/hero_default.jpg'))">
-    <meta property="og:url" content="{{ request()->url() }}">
+    <meta property="og:image" content="{{ $metaImage }}">
+    <meta property="og:image:secure_url" content="{{ $metaImage }}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="{{ $metaUrl }}">
     <meta property="og:site_name" content="Toko Kopi Sembilan">
+    <link rel="image_src" href="{{ $metaImage }}">
     
-    <!-- Twitter -->
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title', 'Toko Kopi Sembilan | Specialty Coffee | SCA Certified | Roastery')">
     <meta name="twitter:description" content="@yield('meta_description', 'Toko Kopi Sembilan menyediakan biji kopi pilihan (specialty coffee) berkualitas tinggi.')">
-    <meta name="twitter:image" content="@yield('meta_image', asset('images/hero_default.jpg'))">
+    <meta name="twitter:image" content="{{ $metaImage }}">
     
     <!-- DNS Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
