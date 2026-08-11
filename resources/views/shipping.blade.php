@@ -205,8 +205,11 @@
         </div>
     </section>
     @elseif ($statusStr === 'Shipped')
+    @php
+        $isShippedCooldown = !$isPickupOrder && $order->updated_at && $order->updated_at->gt(now()->subHours(6));
+    @endphp
     <section class="mb-10">
-        <div class="bg-brand-cream border border-brand-accent/20 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="bg-brand-cream border border-brand-accent/20 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 rounded-2xl">
             <div class="flex items-start gap-4">
                 <span class="material-symbols-outlined text-brand-accent text-[28px] flex-shrink-0">
                     {{ $isPickupOrder ? 'store' : 'local_shipping' }}
@@ -222,13 +225,21 @@
                     </p>
                 </div>
             </div>
-            <form action="{{ route('order.complete', $order->uuid) }}" method="POST">
-                @csrf
-                <button type="submit" class="group flex items-center justify-center gap-2.5 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest px-6 py-3.5 transition-all flex-shrink-0 cursor-pointer shadow-sm">
-                    <span class="material-symbols-outlined text-[18px] text-neutral-300 transition-colors duration-300 group-hover:text-white">done_all</span>
-                    <span>{{ $isPickupOrder ? __trans('Konfirmasi Pesanan Telah Diambil', 'Confirm Order Picked Up') : __trans('Konfirmasi Pesanan Tiba', 'Confirm Order Received') }}</span>
+
+            @if ($isShippedCooldown)
+                <button type="button" onclick="showCustomAlert('{{ __trans('Informasi Pengiriman', 'Delivery Info') }}', '{{ __trans('Paket Anda sedang dalam perjalanan kurir. Konfirmasi penerimaan dapat dilakukan setelah paket berjalan minimal 6 jam.', 'Your package is currently in transit. Receipt confirmation can be done after the package has been in transit for at least 6 hours.') }}', 'info')" class="group flex items-center justify-center gap-2.5 bg-neutral-300/80 text-neutral-600 font-bold text-xs uppercase tracking-widest px-6 py-3.5 transition-all flex-shrink-0 cursor-pointer shadow-none hover:bg-neutral-400/80 hover:text-neutral-900 rounded-xl">
+                    <span class="material-symbols-outlined text-[18px] text-neutral-600">lock</span>
+                    <span>{{ __trans('Konfirmasi Pesanan Tiba', 'Confirm Order Received') }}</span>
                 </button>
-            </form>
+            @else
+                <form action="{{ route('order.complete', $order->uuid) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="group flex items-center justify-center gap-2.5 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest px-6 py-3.5 transition-all flex-shrink-0 cursor-pointer shadow-sm rounded-xl">
+                        <span class="material-symbols-outlined text-[18px] text-neutral-300 transition-colors duration-300 group-hover:text-white">done_all</span>
+                        <span>{{ $isPickupOrder ? __trans('Konfirmasi Pesanan Telah Diambil', 'Confirm Order Picked Up') : __trans('Konfirmasi Pesanan Tiba', 'Confirm Order Received') }}</span>
+                    </button>
+                </form>
+            @endif
         </div>
     </section>
     @elseif ($statusStr === 'Delivered')
@@ -527,50 +538,55 @@
             </div>
 
             {{-- Totals --}}
-            <div class="border-t border-[#E5E7EB] pt-8">
+            <div class="border-t border-[#E5E7EB] pt-6">
                 @php
                     $hasDiscount = ($order->discount_amount > 0) || !empty($order->coupon_code);
                 @endphp
-                <div class="grid grid-cols-2 {{ $hasDiscount ? 'md:grid-cols-4' : 'md:grid-cols-3' }} gap-4 font-sans text-sm mb-8">
-                    <div>
-                        <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Subtotal', 'Subtotal') }}</span>
-                        <span class="font-semibold text-neutral-800">Rp. {{ number_format($order->subtotal, 0, ',', '.') }}</span>
-                    </div>
+                <div class="bg-neutral-50/80 border border-neutral-200/80 rounded-2xl p-5 mb-8 shadow-sm">
+                    <div class="grid grid-cols-2 {{ $hasDiscount ? 'md:grid-cols-4' : 'md:grid-cols-3' }} gap-y-4 gap-x-6 font-sans text-sm">
+                        <div class="flex flex-col justify-between">
+                            <span class="label-tiny text-neutral-400 block mb-1 font-bold text-[10px] uppercase tracking-wider">{{ __trans('Subtotal', 'Subtotal') }}</span>
+                            <span class="font-bold text-neutral-900 text-sm sm:text-base">Rp. {{ number_format($order->subtotal, 0, ',', '.') }}</span>
+                        </div>
 
-                    @if ($hasDiscount)
-                    <div>
-                        <span class="label-tiny text-emerald-600 block mb-2 font-bold flex items-center gap-1">
-                            <span class="material-symbols-outlined text-[13px]">local_offer</span>
-                            {{ __trans('Diskon Promo', 'Promo Discount') }}
-                        </span>
-                        <span class="font-bold text-emerald-600">
-                            - Rp. {{ number_format($order->discount_amount ?? 0, 0, ',', '.') }}
-                        </span>
-                        @if ($order->coupon_code)
-                            <span class="block text-[10px] text-emerald-700/80 font-mono mt-0.5">({{ $order->coupon_code }})</span>
-                        @endif
-                    </div>
-                    @endif
-
-                    <div>
-                        <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Ongkir', 'Shipping') }}</span>
-                        <span class="font-semibold text-neutral-800">
-                            @if ($order->shipping_cost == 0)
-                                @if ($isPickupOrder)
-                                    {{ __trans('GRATIS (Ambil di Toko)', 'FREE (Store Pickup)') }}
-                                @else
-                                    <span class="text-emerald-700 font-bold">{{ __trans('GRATIS (Promo Bebas Ongkir)', 'FREE (Free Shipping Promo)') }}</span>
+                        @if ($hasDiscount)
+                        <div class="flex flex-col justify-between border-l border-neutral-200/70 pl-4 sm:pl-6">
+                            <span class="label-tiny text-emerald-600 block mb-1 font-bold text-[10px] uppercase tracking-wider flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[13px]">local_offer</span>
+                                {{ __trans('Diskon Promo', 'Promo Discount') }}
+                            </span>
+                            <div>
+                                <span class="font-bold text-emerald-600 text-sm sm:text-base">
+                                    - Rp. {{ number_format($order->discount_amount ?? 0, 0, ',', '.') }}
+                                </span>
+                                @if ($order->coupon_code)
+                                    <span class="block text-[10px] text-emerald-700/80 font-mono mt-0.5">({{ $order->coupon_code }})</span>
                                 @endif
-                            @else
-                                Rp. {{ number_format($order->shipping_cost, 0, ',', '.') }}
-                            @endif
-                        </span>
-                    </div>
-                    <div>
-                        <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Total Dibayar', 'Total Paid') }}</span>
-                        <span class="font-display text-base font-bold text-[#121212]">
-                            Rp. {{ number_format($order->total_paid, 0, ',', '.') }}
-                        </span>
+                            </div>
+                        </div>
+                        @endif
+
+                        <div class="flex flex-col justify-between {{ $hasDiscount ? 'border-t md:border-t-0 border-neutral-200/70 pt-3 md:pt-0 border-l-0 md:border-l md:pl-6' : 'border-l border-neutral-200/70 pl-4 sm:pl-6' }}">
+                            <span class="label-tiny text-neutral-400 block mb-1 font-bold text-[10px] uppercase tracking-wider">{{ __trans('Ongkir', 'Shipping') }}</span>
+                            <span class="font-semibold text-neutral-800 text-sm sm:text-base">
+                                @if ($order->shipping_cost == 0)
+                                    @if ($isPickupOrder)
+                                        {{ __trans('GRATIS (Ambil di Toko)', 'FREE (Store Pickup)') }}
+                                    @else
+                                        <span class="text-emerald-700 font-bold">{{ __trans('GRATIS (Promo)', 'FREE (Promo)') }}</span>
+                                    @endif
+                                @else
+                                    Rp. {{ number_format($order->shipping_cost, 0, ',', '.') }}
+                                @endif
+                            </span>
+                        </div>
+
+                        <div class="flex flex-col justify-between border-l border-neutral-200/70 pl-4 sm:pl-6 {{ $hasDiscount ? 'border-t md:border-t-0 pt-3 md:pt-0' : '' }}">
+                            <span class="label-tiny text-neutral-400 block mb-1 font-bold text-[10px] uppercase tracking-wider">{{ __trans('Total Dibayar', 'Total Paid') }}</span>
+                            <span class="font-display text-base sm:text-lg font-black text-[#121212]">
+                                Rp. {{ number_format($order->total_paid, 0, ',', '.') }}
+                            </span>
+                        </div>
                     </div>
                 </div>
 
