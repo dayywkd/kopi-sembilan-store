@@ -945,29 +945,56 @@ class OrderController extends Controller
             return;
         }
 
+        $rawCourier = strtolower(trim($order->courier));
+        $cleanCourier = 'jne';
+        if (str_contains($rawCourier, 'j&t') || str_contains($rawCourier, 'jnt')) {
+            $cleanCourier = 'jnt';
+        } elseif (str_contains($rawCourier, 'sicepat')) {
+            $cleanCourier = 'sicepat';
+        } elseif (str_contains($rawCourier, 'anteraja')) {
+            $cleanCourier = 'anteraja';
+        } elseif (str_contains($rawCourier, 'ninja')) {
+            $cleanCourier = 'ninja';
+        } elseif (str_contains($rawCourier, 'tiki')) {
+            $cleanCourier = 'tiki';
+        } elseif (str_contains($rawCourier, 'pos')) {
+            $cleanCourier = 'pos';
+        } elseif (str_contains($rawCourier, 'lion')) {
+            $cleanCourier = 'lion';
+        } elseif (str_contains($rawCourier, 'idexpress')) {
+            $cleanCourier = 'idexpress';
+        } else {
+            $cleanCourier = preg_replace('/[^a-z0-9]/', '', strtolower(explode(' ', $rawCourier)[0]));
+            if (empty($cleanCourier)) {
+                $cleanCourier = 'jne';
+            }
+        }
+
         try {
             $baseUrl = rtrim(config('services.biteship.base_url', 'https://api.biteship.com/v1'), '/');
             $response = Http::withHeaders(['authorization' => $apiKey])
-                ->get($baseUrl . '/trackings/' . urlencode($order->tracking_number) . '/couriers/' . urlencode($order->courier));
+                ->get($baseUrl . '/trackings/' . urlencode(trim($order->tracking_number)) . '/couriers/' . urlencode($cleanCourier));
 
             if (!$response->successful()) {
-                Log::warning('Biteship tracking failed: ' . $response->body());
+                Log::warning('Biteship tracking failed for ' . $order->tracking_number . ': ' . $response->body());
                 return;
             }
 
             $data = $response->json();
             $history = $data['history'] ?? $data['data']['history'] ?? [];
-            $events = collect($history)->map(fn ($event) => [
-                'datetime' => $event['updated_at'] ?? $event['created_at'] ?? $event['datetime'] ?? null,
-                'status' => $event['status'] ?? $event['message'] ?? 'Update pengiriman',
-                'note' => $event['note'] ?? $event['location'] ?? '',
-            ])->values()->all();
+            if (!empty($history) && is_array($history)) {
+                $events = collect($history)->map(fn ($event) => [
+                    'datetime' => $event['updated_at'] ?? $event['created_at'] ?? $event['datetime'] ?? null,
+                    'status' => $event['status'] ?? $event['message'] ?? 'Update pengiriman',
+                    'note' => $event['note'] ?? $event['location'] ?? '',
+                ])->values()->all();
 
-            $order->update([
-                'tracking_events' => $events,
-                'tracking_synced_at' => now(),
-            ]);
-        } catch (\Exception $e) {
+                $order->update([
+                    'tracking_events' => $events,
+                    'tracking_synced_at' => now(),
+                ]);
+            }
+        } catch (\Throwable $e) {
             Log::warning('Biteship tracking exception: ' . $e->getMessage());
         }
     }

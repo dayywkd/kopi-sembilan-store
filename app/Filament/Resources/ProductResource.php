@@ -47,7 +47,11 @@ class ProductResource extends Resource
                                     ->placeholder('150.000')
                                     ->mask(RawJs::make('$money($input, \'.\', \',\', 0)'))
                                     ->formatStateUsing(fn ($state) => filled($state) ? number_format((float)$state, 0, '', '.') : '')
-                                    ->dehydrateStateUsing(fn ($state) => is_numeric($state) ? (float)$state : (float) str_replace(['.', ','], '', (string)$state))
+                                    ->dehydrateStateUsing(function ($state) {
+                                        if (blank($state)) return 0;
+                                        $clean = str_replace(['.', ','], '', (string) $state);
+                                        return (float) $clean;
+                                    })
                                     ->required(),
                                 Forms\Components\TextInput::make('stock')
                                     ->numeric()
