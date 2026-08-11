@@ -34,6 +34,12 @@
     <meta property="og:site_name" content="Toko Kopi Sembilan">
     <link rel="image_src" href="{{ $metaImage }}">
     
+    <!-- Microdata / Fallbacks for Messaging Apps (WhatsApp, Telegram, iMessage) -->
+    <meta itemprop="name" content="@yield('title', 'Toko Kopi Sembilan | Specialty Coffee | SCA Certified | Roastery')">
+    <meta itemprop="description" content="@yield('meta_description', 'Toko Kopi Sembilan menyediakan biji kopi pilihan (specialty coffee) berkualitas tinggi.')">
+    <meta itemprop="image" content="{{ $metaImage }}">
+    <meta name="thumbnail" content="{{ $metaImage }}">
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title', 'Toko Kopi Sembilan | Specialty Coffee | SCA Certified | Roastery')">
