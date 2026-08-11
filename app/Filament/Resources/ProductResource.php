@@ -45,14 +45,17 @@ class ProductResource extends Resource
                                 Forms\Components\TextInput::make('price')
                                     ->prefix('Rp')
                                     ->placeholder('150.000')
-                                    ->mask(RawJs::make('$money($input, \'.\', \',\', 0)'))
+                                    ->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))
                                     ->formatStateUsing(function ($state) {
                                         if (blank($state)) return '';
+                                        // Bersihkan semua separator lalu konversi ke float
                                         $val = (float) str_replace(['.', ','], '', (string) $state);
+                                        // Auto-koreksi harga legacy yang terpotong (< 1000)
                                         if ($val > 0 && $val < 1000) {
                                             $val *= 1000;
                                         }
-                                        return number_format($val, 0, '', '.');
+                                        // Kembalikan integer mentah — biarkan mask $money yang memformat
+                                        return (int) $val;
                                     })
                                     ->dehydrateStateUsing(function ($state) {
                                         if (blank($state)) return 0;
@@ -151,14 +154,17 @@ class ProductResource extends Resource
                                 Forms\Components\TextInput::make('price')
                                     ->prefix('Rp')
                                     ->placeholder('150.000')
-                                    ->mask(RawJs::make('$money($input, \'.\', \',\', 0)'))
+                                    ->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))
                                     ->formatStateUsing(function ($state) {
                                         if (blank($state)) return '';
+                                        // Bersihkan semua separator lalu konversi ke float
                                         $val = (float) str_replace(['.', ','], '', (string) $state);
+                                        // Auto-koreksi harga legacy yang terpotong (< 1000)
                                         if ($val > 0 && $val < 1000) {
                                             $val *= 1000;
                                         }
-                                        return number_format($val, 0, '', '.');
+                                        // Kembalikan integer mentah — biarkan mask $money yang memformat
+                                        return (int) $val;
                                     })
                                     ->dehydrateStateUsing(function ($state) {
                                         if (blank($state)) return 0;
