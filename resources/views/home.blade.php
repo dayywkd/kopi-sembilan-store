@@ -160,18 +160,18 @@
         
         <!-- Bottom Review & Accreditation Indicator -->
         <div class="pt-8 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-sans text-neutral-500">
-            <div class="flex items-center gap-3">
-                <div class="flex text-[#121212]">
+            <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap sm:flex-nowrap">
+                <div class="flex text-[#121212] flex-shrink-0">
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                 </div>
-                <span class="font-bold text-[#121212]">4.9 / 5.0</span>
+                <span class="font-bold text-[#121212] whitespace-nowrap">4.9 / 5.0</span>
                 <span class="text-neutral-400">({{ __trans('100+ Ulasan Pelanggan di Google Maps', '100+ Customer Reviews on Google Maps') }})</span>
             </div>
-            <div class="label-tiny text-neutral-400">{{ __trans('DISANGRAI SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
+            <div class="label-tiny text-neutral-400 whitespace-nowrap">{{ __trans('DISANGRAI SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
         </div>
     </div>
     
@@ -415,8 +415,8 @@
                     </div>
                 </div>
                 
-                <div class="pt-4">
-                    <a href="{{ route('about') }}" class="btn-lasolana-dark inline-block py-4 px-10 text-xs label-tiny font-bold">
+                <div class="pt-4 text-center sm:text-left">
+                    <a href="{{ route('about') }}" class="btn-lasolana-dark inline-block w-full sm:w-auto text-center py-4 px-10 text-xs label-tiny font-bold max-w-sm mx-auto sm:mx-0">
                         {{ __trans('BACA KISAH SELENGKAPNYA →', 'READ OUR FULL STORY →') }}
                     </a>
                 </div>
