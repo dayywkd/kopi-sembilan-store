@@ -148,11 +148,11 @@
             </p>
             
             <!-- CTAs -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-12 reveal-item delay-4">
-                <a href="{{ route('shop') }}" class="btn-lasolana-dark text-center py-3.5 sm:py-4 px-6 sm:px-8 lg:px-10 rounded-full text-xs label-tiny font-bold block">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12 reveal-item delay-4">
+                <a href="{{ route('shop') }}" class="btn-lasolana-dark text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
                     {{ __trans('JELAJAHI KOLEKSI', 'EXPLORE COLLECTION') }}
                 </a>
-                <a href="{{ route('about') }}" class="btn-lasolana-outline text-center py-3.5 sm:py-4 px-6 sm:px-8 lg:px-10 rounded-full text-xs label-tiny font-bold block">
+                <a href="{{ route('about') }}" class="btn-lasolana-outline text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
                     {{ __trans('Kisah Roastery', 'Roastery Story') }}
                 </a>
             </div>
