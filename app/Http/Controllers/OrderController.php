@@ -29,6 +29,27 @@ class OrderController extends Controller
     {
         $serverCart = $this->cartPayload();
 
+        // Guard: Periksa apakah ada produk di keranjang yang stoknya habis / SOLD OUT / quantity > stock
+        $invalidItems = [];
+        $syncStockMap = [];
+
+        foreach ($serverCart as $item) {
+            $product = Product::find($item['id']);
+            if (!$product || $product->status === 'SOLD OUT' || $product->stock <= 0) {
+                $invalidItems[] = "Produk '" . ($item['name'] ?? 'Kopi') . "' saat ini sedang habis (SOLD OUT).";
+                $syncStockMap[$item['id']] = ['stock' => 0, 'status' => 'SOLD OUT'];
+            } elseif ($product->stock < $item['quantity']) {
+                $invalidItems[] = "Stok '" . ($item['name'] ?? 'Kopi') . "' tersisa {$product->stock}, namun dipesan {$item['quantity']}.";
+                $syncStockMap[$item['id']] = ['stock' => $product->stock, 'status' => $product->status];
+            }
+        }
+
+        if (!empty($invalidItems)) {
+            return redirect()->route('cart')
+                ->with('sync_products_stock', $syncStockMap)
+                ->withErrors(['cart_error' => implode(' ', $invalidItems)]);
+        }
+
         return view('checkout', compact('serverCart'));
     }
 
@@ -885,6 +906,8 @@ class OrderController extends Controller
                     'grind_size' => $item->grind_size,
                     'quantity' => $item->quantity,
                     'image' => $product->image_url,
+                    'stock' => (int) $product->stock,
+                    'status' => $product->status,
                 ];
             })->values()->all();
     }

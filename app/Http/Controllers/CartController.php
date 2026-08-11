@@ -186,6 +186,8 @@ class CartController extends Controller
                     'grind_size' => $item->grind_size,
                     'quantity' => $item->quantity,
                     'image' => $product->image_url,
+                    'stock' => (int) $product->stock,
+                    'status' => $product->status,
                 ];
             })->values()->all();
     }
