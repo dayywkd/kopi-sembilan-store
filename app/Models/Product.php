@@ -24,28 +24,38 @@ class Product extends Model
                 $product->status = 'AVAILABLE';
             }
 
-            // Proteksi harga utama jika terpotong (< 1000)
-            if ($product->price > 0 && $product->price < 1000) {
-                $product->price = (float) $product->price * 1000;
-            }
-
-            // Proteksi array harga varian ukuran (sizes)
-            if (is_array($product->sizes)) {
+            // Proteksi & Normalisasi array harga varian ukuran (sizes)
+            if (is_array($product->sizes) && count($product->sizes) > 0) {
                 $sizes = $product->sizes;
-                $changed = false;
                 foreach ($sizes as &$size) {
                     if (isset($size['price'])) {
                         $p = (float) str_replace(['.', ','], '', (string) $size['price']);
                         if ($p > 0 && $p < 1000) {
                             $p = $p * 1000;
-                            $changed = true;
                         }
-                        $size['price'] = $p;
+                        while ($p > 1000000) {
+                            $p = $p / 100;
+                        }
+                        $size['price'] = (float) $p;
                     }
                 }
-                if ($changed) {
-                    $product->sizes = $sizes;
+                $product->sizes = $sizes;
+
+                // Auto-sync harga utama dari varian pertama
+                $firstPrice = (float) ($sizes[0]['price'] ?? 0);
+                if ($firstPrice > 0) {
+                    $product->price = $firstPrice;
                 }
+            } else {
+                // Sanitisasi harga utama jika tanpa varian
+                $p = (float) str_replace(['.', ','], '', (string) $product->price);
+                if ($p > 0 && $p < 1000) {
+                    $p = $p * 1000;
+                }
+                while ($p > 1000000) {
+                    $p = $p / 100;
+                }
+                $product->price = (float) $p;
             }
         });
     }
