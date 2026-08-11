@@ -17,7 +17,7 @@ class SetLocale
         if (Session::has('locale')) {
             App::setLocale(Session::get('locale'));
         } else {
-            App::setLocale('id'); // Default Bahasa Indonesia
+            App::setLocale('en'); // Default English
         }
 
         return $next($request);
