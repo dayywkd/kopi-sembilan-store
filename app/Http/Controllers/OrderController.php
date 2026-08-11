@@ -1008,13 +1008,6 @@ class OrderController extends Controller
         $order = Order::where('uuid', $uuid)->firstOrFail();
         
         if ((string) $order->status === 'Shipped') {
-            $isPickupOrder = ($order->courier === 'pickup') || (strpos(strtolower($order->shipping_address ?? ''), 'ambil di toko') !== false);
-
-            // Jeda 6 jam hanya berlaku untuk pengiriman kurir
-            if (!$isPickupOrder && $order->updated_at && $order->updated_at->gt(now()->subHours(6))) {
-                return redirect()->back()->with('delivery_cooldown_error', 'Paket Anda sedang dalam perjalanan kurir. Konfirmasi penerimaan dapat dilakukan setelah paket berjalan minimal 6 jam.');
-            }
-
             $order->update([
                 'status' => 'Delivered'
             ]);
