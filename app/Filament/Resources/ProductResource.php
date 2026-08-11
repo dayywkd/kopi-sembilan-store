@@ -46,7 +46,14 @@ class ProductResource extends Resource
                                     ->prefix('Rp')
                                     ->placeholder('150.000')
                                     ->mask(RawJs::make('$money($input, \'.\', \',\', 0)'))
-                                    ->formatStateUsing(fn ($state) => filled($state) ? number_format((float)$state, 0, '', '.') : '')
+                                    ->formatStateUsing(function ($state) {
+                                        if (blank($state)) return '';
+                                        $val = (float) str_replace(['.', ','], '', (string) $state);
+                                        if ($val > 0 && $val < 1000) {
+                                            $val *= 1000;
+                                        }
+                                        return number_format($val, 0, '', '.');
+                                    })
                                     ->dehydrateStateUsing(function ($state) {
                                         if (blank($state)) return 0;
                                         $clean = str_replace(['.', ','], '', (string) $state);
@@ -145,7 +152,14 @@ class ProductResource extends Resource
                                     ->prefix('Rp')
                                     ->placeholder('150.000')
                                     ->mask(RawJs::make('$money($input, \'.\', \',\', 0)'))
-                                    ->formatStateUsing(fn ($state) => filled($state) ? number_format((float)$state, 0, '', '.') : '')
+                                    ->formatStateUsing(function ($state) {
+                                        if (blank($state)) return '';
+                                        $val = (float) str_replace(['.', ','], '', (string) $state);
+                                        if ($val > 0 && $val < 1000) {
+                                            $val *= 1000;
+                                        }
+                                        return number_format($val, 0, '', '.');
+                                    })
                                     ->dehydrateStateUsing(function ($state) {
                                         if (blank($state)) return 0;
                                         $clean = str_replace(['.', ','], '', (string) $state);
