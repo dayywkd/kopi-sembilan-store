@@ -296,7 +296,7 @@
                             <div class="flex items-center justify-between mb-4">
                                 <p class="text-sm font-bold text-[#121212]">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
                                 <div class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-xs text-[#121212]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined text-[#121212]" style="font-variation-settings: 'FILL' 1; font-size: 11px;">star</span>
                                     <span class="text-[10px] font-mono font-bold text-[#121212]">{{ number_format($product->average_rating, 1) }}</span>
                                 </div>
                             </div>
