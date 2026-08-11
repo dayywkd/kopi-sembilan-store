@@ -39,6 +39,7 @@ Route::middleware([\App\Http\Middleware\PreventOrderIndexing::class])->group(fun
     Route::get('/order/tracking/{uuid}', [OrderController::class, 'tracking'])->name('order.tracking');
     Route::get('/order/{uuid}/status-json', [OrderController::class, 'statusJson'])->name('order.status.json');
     Route::post('/order/confirm-delivery/{uuid}', [OrderController::class, 'confirmDelivery'])->name('order.confirm_delivery');
+    Route::post('/order/complete/{uuid}', [OrderController::class, 'confirmDelivery'])->name('order.complete');
     Route::post('/order/payment/{uuid}/proof', [OrderController::class, 'uploadPaymentProof'])->name('order.payment.proof')->middleware('throttle:5,1');
     Route::match(['get', 'post'], '/order/payment/{uuid}/confirm', [OrderController::class, 'confirmPayment'])->name('order.payment.confirm')->middleware('throttle:10,1');
     Route::get('/order/invoice/{uuid}/download', [OrderController::class, 'downloadInvoice'])->name('order.invoice.download');

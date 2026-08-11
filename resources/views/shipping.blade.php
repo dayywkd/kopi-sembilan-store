@@ -528,11 +528,30 @@
 
             {{-- Totals --}}
             <div class="border-t border-[#E5E7EB] pt-8">
-                <div class="grid grid-cols-3 gap-4 font-sans text-sm mb-8">
+                @php
+                    $hasDiscount = ($order->discount_amount > 0) || !empty($order->coupon_code);
+                @endphp
+                <div class="grid grid-cols-2 {{ $hasDiscount ? 'md:grid-cols-4' : 'md:grid-cols-3' }} gap-4 font-sans text-sm mb-8">
                     <div>
                         <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Subtotal', 'Subtotal') }}</span>
                         <span class="font-semibold text-neutral-800">Rp. {{ number_format($order->subtotal, 0, ',', '.') }}</span>
                     </div>
+
+                    @if ($hasDiscount)
+                    <div>
+                        <span class="label-tiny text-emerald-600 block mb-2 font-bold flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[13px]">local_offer</span>
+                            {{ __trans('Diskon Promo', 'Promo Discount') }}
+                        </span>
+                        <span class="font-bold text-emerald-600">
+                            - Rp. {{ number_format($order->discount_amount ?? 0, 0, ',', '.') }}
+                        </span>
+                        @if ($order->coupon_code)
+                            <span class="block text-[10px] text-emerald-700/80 font-mono mt-0.5">({{ $order->coupon_code }})</span>
+                        @endif
+                    </div>
+                    @endif
+
                     <div>
                         <span class="label-tiny text-neutral-400 block mb-2 font-bold">{{ __trans('Ongkir', 'Shipping') }}</span>
                         <span class="font-semibold text-neutral-800">
