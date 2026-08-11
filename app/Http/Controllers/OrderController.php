@@ -1045,4 +1045,54 @@ class OrderController extends Controller
             'discount' => $discount,
         ]);
     }
+
+    public function statusJson($uuid)
+    {
+        $order = Order::where('uuid', $uuid)->select(['id', 'uuid', 'status', 'courier', 'shipping_address', 'transaction_id'])->first();
+        if (!$order) {
+            return response()->json(['error' => 'Order not found'], 404);
+        }
+
+        $statusStr = (string) $order->status;
+        $isPickupOrder = ($order->courier === 'pickup') || (strpos(strtolower($order->shipping_address ?? ''), 'ambil di toko') !== false);
+
+        $headerLabel = match($statusStr) {
+            'Awaiting Payment'      => __trans('Menunggu Pembayaran', 'Awaiting Payment'),
+            'Awaiting Verification' => __trans('Menunggu Verifikasi', 'Awaiting Verification'),
+            'Paid'                  => __trans('Pembayaran Diterima', 'Payment Received'),
+            'Packing'               => $isPickupOrder ? __trans('Sedang Dipersiapkan', 'Preparing') : __trans('Sedang Dikemas', 'Packing & Prep'),
+            'Shipped'               => $isPickupOrder ? __trans('Siap Diambil', 'Ready for Pickup') : __trans('Dalam Pengiriman', 'In Transit'),
+            'Delivered'             => $isPickupOrder ? __trans('Pesanan Telah Diambil', 'Picked Up') : __trans('Pesanan Tiba', 'Delivered'),
+            default                 => __trans('Pesanan Dikonfirmasi', 'Order Confirmed'),
+        };
+
+        $headerTitle = match($statusStr) {
+            'Awaiting Payment'      => 'Awaiting Payment',
+            'Awaiting Verification' => 'Awaiting Verification',
+            'Paid'                  => 'Paid — In Roast',
+            'Packing'               => 'Packing & Prep',
+            'Shipped'               => $isPickupOrder ? 'Ready For Pickup' : 'On The Way',
+            'Delivered'             => $isPickupOrder ? 'Picked Up' : 'Delivered',
+            default                 => 'Order Confirmed',
+        };
+
+        $statusOrder = [
+            'Awaiting Payment'      => 0,
+            'Awaiting Verification' => 0,
+            'Paid'                  => 1,
+            'Packing'               => 2,
+            'Shipped'               => 3,
+            'Delivered'             => 4,
+        ];
+        $currentIdx = $statusOrder[$statusStr] ?? 0;
+
+        return response()->json([
+            'uuid' => $order->uuid,
+            'status' => $statusStr,
+            'current_idx' => $currentIdx,
+            'header_label' => $headerLabel,
+            'header_title' => $headerTitle,
+            'is_completed' => $statusStr === 'Delivered',
+        ]);
+    }
 }

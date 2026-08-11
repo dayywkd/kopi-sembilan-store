@@ -51,8 +51,18 @@ class ProductResource extends Resource
                                     ->required(),
                                 Forms\Components\TextInput::make('stock')
                                     ->numeric()
+                                    ->minValue(0)
                                     ->default(0)
-                                    ->required(),
+                                    ->required()
+                                    ->live(onBlur: true)
+                                    ->afterStateUpdated(function ($set, $state) {
+                                        $val = (int) $state;
+                                        if ($val <= 0) {
+                                            $set('status', 'SOLD OUT');
+                                        } else {
+                                            $set('status', 'AVAILABLE');
+                                        }
+                                    }),
                                 Forms\Components\Select::make('status')
                                     ->options([
                                         'AVAILABLE' => 'AVAILABLE',

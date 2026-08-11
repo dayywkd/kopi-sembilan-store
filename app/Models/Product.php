@@ -17,6 +17,7 @@ class Product extends Model
         parent::boot();
 
         static::saving(function ($product) {
+            $product->stock = max(0, (int) $product->stock);
             if ($product->stock <= 0) {
                 $product->status = 'SOLD OUT';
             } else {

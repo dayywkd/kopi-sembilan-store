@@ -730,5 +730,53 @@
             setRating(itemId, 5); // Default to 5 stars
         });
     });
+
+    // ── Smart Auto-Polling (10s + Page Visibility API) ──
+    let lastKnownStatus = "{{ $statusStr }}";
+    const orderUuid = "{{ $order->uuid }}";
+    let pollInterval = null;
+
+    function checkOrderStatus() {
+        if (document.hidden) return;
+
+        fetch(`/order/${orderUuid}/status-json`, {
+            headers: { 'Accept': 'application/json' }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data && data.status && data.status !== lastKnownStatus) {
+                lastKnownStatus = data.status;
+                window.location.reload();
+            }
+            if (data && data.is_completed) {
+                stopPolling();
+            }
+        })
+        .catch(() => {});
+    }
+
+    function startPolling() {
+        if (!pollInterval && lastKnownStatus !== 'Delivered') {
+            pollInterval = setInterval(checkOrderStatus, 10000);
+        }
+    }
+
+    function stopPolling() {
+        if (pollInterval) {
+            clearInterval(pollInterval);
+            pollInterval = null;
+        }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopPolling();
+        } else {
+            checkOrderStatus();
+            startPolling();
+        }
+    });
+
+    startPolling();
 </script>
 @endsection

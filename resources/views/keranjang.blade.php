@@ -638,5 +638,59 @@
         renderCart();
         renderYourItems();
     });
+
+    // ── Smart Cart Stock Polling (10s + Page Visibility API) ──
+    let cartPollInterval = null;
+
+    function pollCartStock() {
+        if (document.hidden) return;
+
+        const cart = getCart();
+        if (!cart || cart.length === 0) return;
+
+        const productIds = cart.map(i => i.id).filter((v, i, a) => a.indexOf(v) === i);
+
+        fetch('{{ route('cart.check_stock') }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({ product_ids: productIds })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data && Array.isArray(data.stocks)) {
+                window.serverCart = data.stocks;
+                renderCart();
+            }
+        })
+        .catch(() => {});
+    }
+
+    function startCartStockPolling() {
+        if (!cartPollInterval) {
+            cartPollInterval = setInterval(pollCartStock, 10000);
+        }
+    }
+
+    function stopCartStockPolling() {
+        if (cartPollInterval) {
+            clearInterval(cartPollInterval);
+            cartPollInterval = null;
+        }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopCartStockPolling();
+        } else {
+            pollCartStock();
+            startCartStockPolling();
+        }
+    });
+
+    startCartStockPolling();
 </script>
 @endsection
