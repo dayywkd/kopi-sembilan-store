@@ -364,8 +364,8 @@
     </div>
 
     <!-- Order Summary Confirmation Modal -->
-    <div id="checkout-summary-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 p-4">
-        <div class="bg-white border border-neutral-300 w-full max-w-lg rounded-none shadow-2xl overflow-hidden transform scale-95 transition-all duration-300">
+    <div id="checkout-summary-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 p-4">
+        <div class="bg-white border-0 w-full max-w-lg rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-all duration-300">
             
             <!-- Modal Header -->
             <div class="bg-[#121212] text-white p-6 flex justify-between items-center border-b border-neutral-800">
@@ -386,7 +386,7 @@
                 </p>
 
                 <!-- Recipient & Shipping Info Box -->
-                <div class="bg-brand-cream border border-neutral-200 p-4 space-y-2 text-xs">
+                <div class="bg-brand-cream/60 border border-neutral-200/80 rounded-xl sm:rounded-2xl p-4.5 space-y-2.5 text-xs">
                     <div class="flex justify-between items-start">
                         <span class="label-tiny text-neutral-400 text-[10px]">{{ __trans('PENERIMA', 'RECIPIENT') }}</span>
                         <span id="modal-recipient" class="font-bold text-right text-neutral-800"></span>
@@ -440,11 +440,11 @@
             </div>
 
             <!-- Modal Actions -->
-            <div class="p-5 bg-neutral-50 border-t border-neutral-200 flex flex-col sm:flex-row gap-3">
-                <button type="button" onclick="closeSummaryModal()" class="w-full sm:w-1/2 py-3.5 px-4 border border-neutral-300 text-neutral-700 hover:bg-neutral-200 hover:text-black font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer text-center">
+            <div class="p-5 bg-neutral-50 border-t border-neutral-200/80 flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="closeSummaryModal()" class="w-full sm:w-1/2 py-3.5 px-4 border border-neutral-300 text-neutral-700 hover:bg-neutral-200 hover:text-black font-bold text-xs uppercase tracking-widest transition-all cursor-pointer text-center rounded-xl sm:rounded-2xl">
                     {{ __trans('Periksa Kembali', 'Review Order') }}
                 </button>
-                <button type="button" onclick="confirmSummaryAndSubmit()" class="w-full sm:w-1/2 py-3.5 px-4 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest transition-colors cursor-pointer text-center shadow-md">
+                <button type="button" onclick="confirmSummaryAndSubmit()" class="w-full sm:w-1/2 py-3.5 px-4 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest transition-all cursor-pointer text-center shadow-md rounded-xl sm:rounded-2xl hover:scale-[1.01] active:scale-95">
                     {{ __trans('Lanjutkan ke Pembayaran', 'Proceed to Payment') }}
                 </button>
             </div>
@@ -452,7 +452,7 @@
     </div>
 
     <!-- Desktop Floating Hover Card Order Summary (Appears when scrolling past main summary) -->
-    <div id="desktop-floating-hover-card" class="hidden lg:flex fixed bottom-8 right-8 z-40 flex-col bg-white/95 backdrop-blur-md border border-neutral-300 shadow-2xl p-5 w-80 transition-all duration-400 ease-out opacity-0 translate-y-6 pointer-events-none group rounded-none hover:shadow-[0_16px_40px_rgba(0,0,0,0.25)]">
+    <div id="desktop-floating-hover-card" class="hidden lg:flex fixed bottom-8 right-8 z-40 flex-col bg-white/95 backdrop-blur-md border border-neutral-200/80 shadow-2xl p-5 w-80 transition-all duration-400 ease-out opacity-0 translate-y-6 pointer-events-none group rounded-2xl hover:shadow-[0_16px_40px_rgba(0,0,0,0.25)]">
         <!-- Compact Header View (Default when visible) -->
         <div class="flex items-center justify-between border-b border-neutral-200 pb-3 mb-3">
             <div>

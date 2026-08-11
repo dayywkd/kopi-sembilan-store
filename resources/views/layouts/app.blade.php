@@ -507,7 +507,7 @@
             }
 
             modal.innerHTML = `
-                <div class="bg-white border border-[#E5E7EB] p-8 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col gap-6 text-[#121212] rounded-none">
+                <div class="bg-white border-0 p-8 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col gap-6 text-[#121212] rounded-2xl sm:rounded-3xl overflow-hidden">
                     <div class="flex items-start gap-4">
                         <span class="material-symbols-outlined ${iconColor} text-[32px] mt-0.5" style="font-variation-settings: 'wght' 300; font-size: 32px;">${icon}</span>
                         <div class="flex-1">
@@ -515,7 +515,7 @@
                             <p class="font-sans text-xs text-neutral-500 leading-relaxed uppercase tracking-wider">${message}</p>
                         </div>
                     </div>
-                    <button onclick="closeGlobalCustomAlert()" class="w-full bg-[#121212] text-white py-4 font-bold uppercase tracking-widest hover:bg-neutral-800 active:scale-[0.98] transition-all text-[10px] label-tiny text-center rounded-none border border-[#121212]">
+                    <button onclick="closeGlobalCustomAlert()" class="w-full bg-[#121212] text-white py-3.5 font-bold uppercase tracking-widest hover:bg-neutral-800 active:scale-[0.98] transition-all text-[10px] label-tiny text-center rounded-xl border-0 shadow-md">
                         Kembali
                     </button>
                 </div>
