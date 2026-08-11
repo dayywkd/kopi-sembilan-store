@@ -63,20 +63,6 @@ class Order extends Model
 
         static::updated(function ($order) {
             if ($order->isDirty('status')) {
-                // Ambil nilai status sebagai string (state object atau string mentah)
-                $statusValue = $order->status instanceof OrderStatus
-                    ? (string) $order->status
-                    : (string) $order->status;
-
-                // Otomatis buat pengiriman Biteship & dapatkan resi HANYA saat status berubah menjadi Shipped
-                if ($statusValue === 'Shipped' && empty($order->biteship_order_id) && $order->courier !== 'pickup') {
-                    try {
-                        \App\Services\BiteshipService::createOrder($order);
-                    } catch (\Throwable $e) {
-                        \Illuminate\Support\Facades\Log::error('Gagal membuat pengiriman otomatis Biteship #' . $order->transaction_id . ': ' . $e->getMessage());
-                    }
-                }
-
                 if (!empty($order->email)) {
                     try {
                         \Illuminate\Support\Facades\Mail::to($order->email)

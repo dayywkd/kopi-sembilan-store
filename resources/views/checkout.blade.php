@@ -379,61 +379,65 @@
             </div>
 
             <!-- Modal Body (Scrollable) -->
-            <div class="p-6 max-h-[60vh] overflow-y-auto space-y-5 text-xs text-[#121212]">
+            <div class="p-6 max-h-[60vh] overflow-y-auto space-y-6 text-xs text-[#121212]">
                 
-                <p class="text-neutral-500 font-medium leading-relaxed">
+                <p class="text-neutral-500 font-medium leading-relaxed text-[11px]">
                     {{ __trans('Mohon periksa kembali rincian pemesanan Anda di bawah ini sebelum melanjutkan ke alur pembayaran.', 'Please review your order details below before proceeding to payment.') }}
                 </p>
 
-                <!-- Recipient & Shipping Info Box -->
-                <div class="bg-brand-cream/60 border border-neutral-200/80 rounded-xl sm:rounded-2xl p-4.5 space-y-2.5 text-xs">
-                    <div class="flex justify-between items-start">
-                        <span class="label-tiny text-neutral-400 text-[10px]">{{ __trans('PENERIMA', 'RECIPIENT') }}</span>
-                        <span id="modal-recipient" class="font-bold text-right text-neutral-800"></span>
+                <!-- Recipient & Shipping Info Box (Luxurious Card Style with Clean Dividers) -->
+                <div class="bg-white border border-neutral-200/80 rounded-xl sm:rounded-2xl p-5 shadow-sm space-y-0 text-xs">
+                    <div class="flex justify-between items-center py-2.5 border-b border-neutral-100">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider">{{ __trans('PENERIMA', 'RECIPIENT') }}</span>
+                        <span id="modal-recipient" class="font-bold text-right text-neutral-900"></span>
                     </div>
-                    <div class="flex justify-between items-start border-t border-neutral-200/60 pt-2">
-                        <span class="label-tiny text-neutral-400 text-[10px]">{{ __trans('KONTAK', 'CONTACT') }}</span>
-                        <span id="modal-contact" class="font-medium text-right text-neutral-700"></span>
+                    <div class="flex justify-between items-center py-2.5 border-b border-neutral-100">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider">{{ __trans('EMAIL', 'EMAIL') }}</span>
+                        <span id="modal-email" class="font-medium text-right text-neutral-700"></span>
                     </div>
-                    <div class="flex justify-between items-start border-t border-neutral-200/60 pt-2">
-                        <span class="label-tiny text-neutral-400 text-[10px]">{{ __trans('PENGIRIMAN', 'SHIPPING') }}</span>
-                        <span id="modal-courier" class="font-bold text-right text-neutral-800"></span>
+                    <div class="flex justify-between items-center py-2.5 border-b border-neutral-100">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider">{{ __trans('NO. HP', 'PHONE NUMBER') }}</span>
+                        <span id="modal-phone" class="font-medium text-right text-neutral-700"></span>
                     </div>
-                    <div class="flex justify-between items-start border-t border-neutral-200/60 pt-2">
-                        <span class="label-tiny text-neutral-400 text-[10px]">{{ __trans('ALAMAT TUJUAN', 'DELIVERY ADDRESS') }}</span>
+                    <div class="flex justify-between items-center py-2.5 border-b border-neutral-100">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider">{{ __trans('PENGIRIMAN', 'SHIPPING') }}</span>
+                        <span id="modal-courier" class="font-bold text-right text-neutral-900"></span>
+                    </div>
+                    <div class="flex justify-between items-start py-2.5 border-b border-neutral-100">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider pt-0.5">{{ __trans('ALAMAT TUJUAN', 'DELIVERY ADDRESS') }}</span>
                         <span id="modal-address" class="font-medium text-right text-neutral-700 max-w-[220px]"></span>
                     </div>
-                    <div class="flex justify-between items-start border-t border-neutral-200/60 pt-2">
-                        <span class="label-tiny text-neutral-400 text-[10px]">{{ __trans('METODE PEMBAYARAN', 'PAYMENT METHOD') }}</span>
+                    <div class="flex justify-between items-center py-2.5">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider">{{ __trans('METODE PEMBAYARAN', 'PAYMENT METHOD') }}</span>
                         <span id="modal-payment" class="font-bold text-right text-emerald-700"></span>
                     </div>
                 </div>
 
                 <!-- Items List -->
-                <div>
-                    <h4 class="label-tiny font-bold text-neutral-500 uppercase tracking-wider mb-2.5">{{ __trans('PRODUK YANG DIBELI', 'PURCHASED PRODUCTS') }}</h4>
-                    <div id="modal-items-list" class="space-y-2.5 border-t border-b border-neutral-200 py-3 max-h-[160px] overflow-y-auto">
+                <div class="bg-white border border-neutral-200/80 rounded-xl sm:rounded-2xl p-5 shadow-sm">
+                    <h4 class="label-tiny font-bold text-neutral-400 uppercase tracking-wider mb-3 text-[10px] border-b border-neutral-100 pb-2">{{ __trans('PRODUK YANG DIBELI', 'PURCHASED PRODUCTS') }}</h4>
+                    <div id="modal-items-list" class="space-y-2.5 max-h-[160px] overflow-y-auto pr-1">
                         <!-- Injected via JS -->
                     </div>
                 </div>
 
                 <!-- Price Breakdown -->
-                <div class="space-y-2 pt-1 font-medium text-neutral-600">
-                    <div class="flex justify-between">
-                        <span>{{ __trans('Subtotal Produk:', 'Product Subtotal:') }}</span>
-                        <span id="modal-subtotal" class="font-bold text-neutral-800">Rp 0</span>
+                <div class="bg-neutral-50/80 border border-neutral-200/80 rounded-xl sm:rounded-2xl p-5 space-y-2.5 font-medium text-neutral-600">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-neutral-500">{{ __trans('Subtotal Produk:', 'Product Subtotal:') }}</span>
+                        <span id="modal-subtotal" class="font-bold text-neutral-900">Rp 0</span>
                     </div>
-                    <div id="modal-coupon-row" class="flex justify-between text-emerald-600 font-bold hidden">
+                    <div id="modal-coupon-row" class="flex justify-between text-emerald-600 font-bold hidden text-xs">
                         <span>{{ __trans('Diskon Kupon:', 'Coupon Discount:') }}</span>
                         <span id="modal-coupon-discount">- Rp 0</span>
                     </div>
-                    <div class="flex justify-between">
-                        <span>{{ __trans('Ongkos Kirim:', 'Shipping Fee:') }}</span>
-                        <span id="modal-shipping-cost" class="font-bold text-neutral-800">Rp 0</span>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-neutral-500">{{ __trans('Ongkos Kirim:', 'Shipping Fee:') }}</span>
+                        <span id="modal-shipping-cost" class="font-bold text-neutral-900">Rp 0</span>
                     </div>
-                    <div class="flex justify-between items-center border-t-2 border-[#121212] pt-3 my-2 text-sm sm:text-base text-[#121212] font-black">
+                    <div class="flex justify-between items-center border-t border-neutral-300 pt-3 mt-2 text-sm sm:text-base text-[#121212] font-black">
                         <span>{{ __trans('TOTAL PEMBAYARAN:', 'TOTAL PAYMENT:') }}</span>
-                        <span id="modal-total-paid" class="text-base sm:text-lg font-black text-brand-dark">Rp 0</span>
+                        <span id="modal-total-paid" class="text-base sm:text-lg font-black text-[#121212]">Rp 0</span>
                     </div>
                 </div>
 
@@ -1633,7 +1637,10 @@
             const postal = document.getElementById('postal-code')?.value || '';
 
             document.getElementById('modal-recipient').textContent = `${firstName} ${lastName}`.trim() || 'Pelanggan';
-            document.getElementById('modal-contact').textContent = `${phone} ${email ? '• ' + email : ''}`;
+            const modalEmail = document.getElementById('modal-email');
+            if (modalEmail) modalEmail.textContent = email || '-';
+            const modalPhone = document.getElementById('modal-phone');
+            if (modalPhone) modalPhone.textContent = phone || '-';
 
             const methodRadios = document.getElementsByName('delivery_method');
             let deliveryMethod = 'shipping';

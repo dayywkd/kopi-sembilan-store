@@ -386,6 +386,16 @@
 
             @php
                 $trackingEventsList = is_array($order->tracking_events) ? $order->tracking_events : (is_string($order->tracking_events) ? json_decode($order->tracking_events, true) : []);
+                $formatEventDate = function ($evt) {
+                    if (is_string($evt)) return 'Update Kurir';
+                    $rawDate = $evt['datetime'] ?? $evt['timestamp'] ?? $evt['created_at'] ?? $evt['updated_at'] ?? null;
+                    if (!$rawDate) return 'Update Kurir';
+                    try {
+                        return \Illuminate\Support\Carbon::parse($rawDate)->timezone('Asia/Jakarta')->format('d M Y H:i') . ' WIB';
+                    } catch (\Throwable $e) {
+                        return 'Update Kurir';
+                    }
+                };
             @endphp
             @if (!$isPickupOrder && !empty($trackingEventsList) && is_array($trackingEventsList))
                 <div class="mt-10 pt-8 border-t border-[#E5E7EB]">
@@ -399,10 +409,10 @@
                         @foreach (array_reverse($trackingEventsList) as $event)
                             <div class="border border-[#E5E7EB] bg-brand-cream p-4">
                                 <p class="label-tiny text-[9px] text-neutral-400 mb-1">
-                                    {{ !empty($event['datetime']) ? \Illuminate\Support\Carbon::parse($event['datetime'])->timezone('Asia/Jakarta')->format('d M Y H:i') . ' WIB' : 'Update Kurir' }}
+                                    {{ $formatEventDate($event) }}
                                 </p>
-                                <p class="font-sans text-sm font-semibold text-[#121212]">{{ $event['status'] ?? 'Update pengiriman' }}</p>
-                                @if (!empty($event['note']))
+                                <p class="font-sans text-sm font-semibold text-[#121212]">{{ is_array($event) ? ($event['status'] ?? $event['note'] ?? 'Update pengiriman') : $event }}</p>
+                                @if (is_array($event) && !empty($event['note']) && !empty($event['status']))
                                     <p class="font-sans text-xs text-neutral-500 mt-1">{{ $event['note'] }}</p>
                                 @endif
                             </div>
