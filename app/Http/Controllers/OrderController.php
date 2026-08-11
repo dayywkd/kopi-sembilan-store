@@ -361,6 +361,10 @@ class OrderController extends Controller
             ->where('uuid', $uuid)
             ->firstOrFail();
 
+        if (!in_array((string) $order->status, ['Awaiting Payment', 'Awaiting Verification'])) {
+            return redirect()->route('order.tracking', ['uuid' => $order->uuid]);
+        }
+
         $qrisPayload = \App\Services\QrisDinamisService::generateDynamicPayload(null, $order->total_paid);
 
         return view('payment', compact('order', 'qrisPayload'));
