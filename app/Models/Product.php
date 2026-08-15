@@ -132,6 +132,11 @@ class Product extends Model
     public function getImageUrlAttribute()
     {
         if (!$this->image_path) {
+            // Cek apakah ada file default berdasarkan slug (misal padma_card.webp)
+            $slugWebp = 'images/products/' . $this->slug . '_card.webp';
+            $slugPng = 'images/products/' . $this->slug . '_card.png';
+            if (file_exists(public_path($slugWebp))) return asset($slugWebp);
+            if (file_exists(public_path($slugPng))) return asset($slugPng);
             return asset('images/products/solaris_bright.jpg');
         }
 
@@ -149,6 +154,16 @@ class Product extends Model
         if (file_exists(public_path($cleanPath))) {
             return asset($cleanPath);
         }
+
+        if (file_exists(public_path('storage/' . $cleanPath))) {
+            return asset('storage/' . $cleanPath);
+        }
+
+        // Cek fallback slug jika file yang diupload tidak ditemukan
+        $slugWebp = 'images/products/' . $this->slug . '_card.webp';
+        $slugPng = 'images/products/' . $this->slug . '_card.png';
+        if (file_exists(public_path($slugWebp))) return asset($slugWebp);
+        if (file_exists(public_path($slugPng))) return asset($slugPng);
 
         return asset('storage/' . $cleanPath);
     }
