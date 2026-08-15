@@ -99,6 +99,9 @@ Route::get('/test-error/{code}', [HomeController::class, 'testError']);
 // Tes Pengiriman Email Real Resend.com (Langsung ke Inbox)
 Route::get('/test-resend-email', [HomeController::class, 'testResendEmail']);
 
+// Switch Language Route (ID / EN)
+Route::get('/lang/{locale}', [HomeController::class, 'switchLanguage'])->name('lang.switch');
+
 // Dynamic XML Sitemap for Google Search Indexing
 Route::get('/sitemap.xml', function () {
     $products = \App\Models\Product::where('status', 'AVAILABLE')->latest()->get();
