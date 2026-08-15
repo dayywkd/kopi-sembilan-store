@@ -102,6 +102,20 @@ Route::get('/test-resend-email', [HomeController::class, 'testResendEmail']);
 // Switch Language Route
 Route::get('/lang/{locale}', [HomeController::class, 'switchLanguage'])->name('lang.switch');
 
+// Direct Storage File Route (Menampilkan gambar otomatis tanpa butuh symlink)
+Route::get('/storage/{path}', function ($path) {
+    $filePath = storage_path('app/public/' . $path);
+    if (!file_exists($filePath)) {
+        abort(404);
+    }
+    
+    $mimeType = mime_content_type($filePath) ?: 'application/octet-stream';
+    return response()->file($filePath, [
+        'Content-Type' => $mimeType,
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*')->name('storage.direct');
+
 // Storage Link & Upload Setup Helper
 Route::get('/fix-storage', function () {
     $results = [];
@@ -122,17 +136,11 @@ Route::get('/fix-storage', function () {
         }
     }
     
-    try {
-        \Illuminate\Support\Facades\Artisan::call('storage:link');
-        $results[] = trim(\Illuminate\Support\Facades\Artisan::output());
-    } catch (\Throwable $e) {
-        $results[] = "Notice: " . $e->getMessage();
-    }
-    
     return response()->json([
         'status' => 'success',
-        'message' => 'Storage setup and symlink completed!',
-        'details' => $results
+        'message' => 'Direct Storage Route Active! Gambar produk akan langsung tampil tanpa perlu symlink.',
+        'details' => $results,
+        'app_public_exists' => file_exists(storage_path('app/public')),
     ]);
 });
 
