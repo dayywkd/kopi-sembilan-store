@@ -99,8 +99,46 @@ Route::get('/test-error/{code}', [HomeController::class, 'testError']);
 // Tes Pengiriman Email Real Resend.com (Langsung ke Inbox)
 Route::get('/test-resend-email', [HomeController::class, 'testResendEmail']);
 
-// Switch Language Route
-Route::get('/lang/{locale}', [HomeController::class, 'switchLanguage'])->name('lang.switch');
+// Dynamic XML Sitemap for Google Search Indexing
+Route::get('/sitemap.xml', function () {
+    $products = \App\Models\Product::where('status', 'AVAILABLE')->latest()->get();
+    $categories = \App\Models\Category::all();
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>';
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+
+    // Static Main Pages
+    $staticPages = [
+        ['url' => url('/'), 'priority' => '1.0', 'changefreq' => 'daily'],
+        ['url' => url('/shop'), 'priority' => '0.9', 'changefreq' => 'daily'],
+        ['url' => url('/wholesale'), 'priority' => '0.8', 'changefreq' => 'weekly'],
+        ['url' => url('/privacy-policy'), 'priority' => '0.3', 'changefreq' => 'monthly'],
+        ['url' => url('/terms-and-conditions'), 'priority' => '0.3', 'changefreq' => 'monthly'],
+        ['url' => url('/refund-policy'), 'priority' => '0.3', 'changefreq' => 'monthly'],
+    ];
+
+    foreach ($staticPages as $page) {
+        $xml .= '<url>';
+        $xml .= '<loc>' . htmlspecialchars($page['url']) . '</loc>';
+        $xml .= '<changefreq>' . $page['changefreq'] . '</changefreq>';
+        $xml .= '<priority>' . $page['priority'] . '</priority>';
+        $xml .= '</url>';
+    }
+
+    // Dynamic Product Pages
+    foreach ($products as $product) {
+        $xml .= '<url>';
+        $xml .= '<loc>' . htmlspecialchars(url('/product/' . $product->slug)) . '</loc>';
+        $xml .= '<lastmod>' . ($product->updated_at ? $product->updated_at->tz('UTC')->toAtomString() : now()->toAtomString()) . '</lastmod>';
+        $xml .= '<changefreq>weekly</changefreq>';
+        $xml .= '<priority>0.8</priority>';
+        $xml .= '</url>';
+    }
+
+    $xml .= '</urlset>';
+
+    return response($xml, 200)->header('Content-Type', 'application/xml');
+});
 
 // Direct Storage File Route (Menampilkan gambar otomatis tanpa butuh symlink)
 Route::get('/storage/{path}', function ($path) {
