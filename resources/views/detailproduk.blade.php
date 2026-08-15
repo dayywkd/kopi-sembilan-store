@@ -72,7 +72,7 @@
             <!-- Main Image Container -->
             <div class="w-full h-[350px] lg:h-[450px] flex items-center justify-center relative cursor-zoom-in" onclick="openLightboxModal()">
                 @if($product->image_path)
-                    <img id="main-product-image" alt="{{ $product->name }}" class="max-w-[90%] max-h-[90%] object-contain transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" src="{{ $product->image_url }}"/>
+                    <img id="main-product-image" alt="{{ $product->name }}" fetchpriority="high" loading="eager" class="max-w-[90%] max-h-[90%] object-contain transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" src="{{ $product->image_url }}"/>
                     <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1.5 border border-neutral-200 text-[10px] label-tiny text-neutral-600 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                         <span class="material-symbols-outlined text-xs">zoom_in</span>
                         <span>PREVIEW</span>
@@ -142,7 +142,7 @@
 
                 <!-- Intro Description -->
                 <p class="font-sans font-light text-sm text-neutral-600 leading-relaxed">
-                    {{ __trans('Menghadirkan keunikan rasa dengan dominasi aroma ' . strtolower($product->sensory_notes) . '. Biji kopi pilihan ini disangrai dengan presisi tinggi di roastery kami untuk mengeluarkan keseimbangan rasa yang optimal.', 'Delivering a unique flavor profile with sensory notes of ' . strtolower($product->sensory_notes) . '. These selected coffee beans are precision roasted in our roastery to unlock their optimal flavor balance.') }}
+                    {{ $product->description ?: __trans('Menghadirkan keunikan rasa dengan dominasi aroma ' . strtolower($product->sensory_notes) . '. Biji kopi pilihan ini disangrai dengan presisi tinggi di roastery kami untuk mengeluarkan keseimbangan rasa yang optimal.', 'Delivering a unique flavor profile with sensory notes of ' . strtolower($product->sensory_notes) . '. These selected coffee beans are precision roasted in our roastery to unlock their optimal flavor balance.') }}
                 </p>
                 
                 <!-- Selection & Action -->

@@ -18,7 +18,7 @@
 
         <section>
             <h2 class="label-tiny text-[#121212] font-bold mb-3">{{ __trans('02 / Pesanan & Pembayaran', '02 / Orders & Payment') }}</h2>
-            <p>{{ __trans('Semua pembayaran dilakukan melalui Transfer Bank, QRIS, atau Midtrans Gateway. Pesanan diproses setelah pembayaran terverifikasi.', 'All payments are completed via Bank Transfer, QRIS, or Midtrans Gateway. Orders are processed upon payment verification.') }}</p>
+            <p>{{ __trans('Semua pembayaran dilakukan melalui Transfer Bank (BCA, BRI) atau QRIS. Pesanan diproses setelah pembayaran terverifikasi.', 'All payments are completed via Bank Transfer (BCA, BRI) or QRIS. Orders are processed upon payment verification.') }}</p>
         </section>
 
         <section>

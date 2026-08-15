@@ -186,7 +186,28 @@ class CartController extends Controller
                     'grind_size' => $item->grind_size,
                     'quantity' => $item->quantity,
                     'image' => $product->image_url,
+                    'stock' => (int) $product->stock,
+                    'status' => $product->status,
                 ];
             })->values()->all();
+    }
+
+    public function checkStock(Request $request)
+    {
+        $productIds = $request->input('product_ids', []);
+        if (empty($productIds) || !is_array($productIds)) {
+            return response()->json(['stocks' => []]);
+        }
+
+        $products = Product::whereIn('id', $productIds)
+            ->select(['id', 'stock', 'status'])
+            ->get()
+            ->map(fn ($p) => [
+                'id' => $p->id,
+                'stock' => (int) $p->stock,
+                'status' => $p->status,
+            ]);
+
+        return response()->json(['stocks' => $products]);
     }
 }

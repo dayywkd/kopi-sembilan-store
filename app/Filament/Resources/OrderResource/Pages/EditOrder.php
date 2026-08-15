@@ -25,6 +25,22 @@ class EditOrder extends EditRecord
 
         $newStatus = $data['status'] ?? null;
 
+        // Validasi Wajib Isi Resi untuk Status 'Shipped' (Ekspedisi Kurir)
+        $courier = $data['courier'] ?? $record->courier;
+        $trackingNumber = trim($data['tracking_number'] ?? '');
+        $isPickup = ($courier === 'pickup') || str_contains(strtolower($record->shipping_address ?? ''), 'ambil di toko');
+
+        if ($newStatus === 'Shipped' && !$isPickup && empty($trackingNumber)) {
+            Notification::make()
+                ->title('Nomor Resi Wajib Diisi')
+                ->body('Nomor resi pengiriman kurir wajib diisi terlebih dahulu sebelum Anda dapat mengubah status pesanan menjadi **Dikirim (Shipped)**.')
+                ->danger()
+                ->persistent()
+                ->send();
+
+            $this->halt();
+        }
+
         // Ambil status saat ini sebagai string
         $currentStatusString = (string) $record->status;
 
@@ -36,7 +52,7 @@ class EditOrder extends EditRecord
 
                 if (!in_array($newStatus, $allowedTransitions)) {
                     Notification::make()
-                        ->title('Transisi Status Tidak Diizinkan ⛔')
+                        ->title('Transisi Status Tidak Diizinkan')
                         ->body(
                             "Status tidak bisa diubah dari **\"{$currentStatusString}\"** menjadi **\"{$newStatus}\"**.\n\n" .
                             "Status yang diizinkan dari sini: " .
@@ -62,6 +78,43 @@ class EditOrder extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            Actions\Action::make('createBiteshipOrder')
+                ->label('Order Kurir Biteship')
+                ->icon('heroicon-o-truck')
+                ->color('primary')
+                ->requiresConfirmation()
+                ->modalHeading('Order Kurir via Biteship')
+                ->modalDescription('Apakah Anda yakin ingin memproses order pengiriman kurir melalui API Biteship?')
+                ->action(function () {
+                    /** @var Order $record */
+                    $record = $this->getRecord();
+                    
+                    $res = \App\Services\BiteshipService::createOrder($record);
+
+                    if (!empty($res['success'])) {
+                        Notification::make()
+                            ->title('Order Biteship Berhasil Diproses')
+                            ->body($res['message'] ?? 'Order kurir berhasil dikirim ke Biteship.')
+                            ->success()
+                            ->send();
+
+                        $this->refreshFormData(['tracking_number', 'status']);
+                    } else {
+                        Notification::make()
+                            ->title('Gagal Order Biteship')
+                            ->body($res['message'] ?? 'Terjadi kesalahan saat menghubungi API Biteship.')
+                            ->danger()
+                            ->persistent()
+                            ->send();
+                    }
+                }),
+
+            Actions\Action::make('openBiteshipDashboard')
+                ->label('Buka Dashboard Biteship')
+                ->icon('heroicon-o-arrow-top-right-on-square')
+                ->color('gray')
+                ->url('https://dashboard.biteship.com', shouldOpenInNewTab: true),
+
             Actions\DeleteAction::make(),
         ];
     }

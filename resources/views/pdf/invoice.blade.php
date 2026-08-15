@@ -22,7 +22,15 @@
             }
             @page {
                 size: A4 portrait;
-                margin: 12mm 15mm;
+                margin: 10mm 15mm;
+            }
+            @media print {
+                @page {
+                    margin: 0;
+                }
+                body {
+                    margin: 12mm 15mm;
+                }
             }
         }
         body {
@@ -317,12 +325,32 @@
                     <div class="info-label">Ditagihkan Kepada</div>
                     <div class="info-name">{{ trim(($order->first_name ?? '') . ' ' . ($order->last_name ?? '')) ?: 'Pelanggan' }}</div>
                     <div class="info-detail">Email: {{ $order->email ?? '-' }}</div>
+                    @php
+                        $courierName = strtoupper($order->courier ?? '');
+                        $serviceName = strtoupper($order->shipping_service ?? '');
+                        if ($courierName === 'PICKUP' || str_contains(strtolower($order->shipping_address ?? ''), 'ambil di toko')) {
+                            $formattedCourier = 'Ambil di Toko (Local Pickup)';
+                        } else {
+                            $formattedCourier = $courierName . ($serviceName && $serviceName !== $courierName ? ' (' . $serviceName . ')' : '');
+                        }
+
+                        $rawAddr = trim($order->shipping_address ?? '-');
+                        $cityVal = trim($order->city ?? '');
+                        $postalVal = trim($order->postal_code ?? '');
+                        
+                        $displayAddr = $rawAddr;
+                        if ($cityVal && !str_contains(strtolower($rawAddr), strtolower($cityVal))) {
+                            $displayAddr .= ', ' . $cityVal;
+                        }
+                        if ($postalVal && !str_contains($rawAddr, $postalVal)) {
+                            $displayAddr .= ' ' . $postalVal;
+                        }
+                    @endphp
                     <div class="info-detail">Metode Pembayaran: <strong>{{ $order->payment_method ?? '-' }}</strong></div>
-                    <div class="info-detail">Kurir / Pengiriman: <strong>{{ $order->shipping_service ?: ($order->courier ?: 'Ambil di Toko (Local Pickup)') }}</strong></div>
+                    <div class="info-detail">Kurir / Pengiriman: <strong>{{ $formattedCourier }}</strong></div>
                     <div class="info-detail address-divider">
                         <strong>Alamat Tujuan:</strong><br>
-                        {{ $order->shipping_address ?? '-' }}<br>
-                        {{ $order->city ?? '' }}{{ !empty($order->postal_code) ? ', ' . $order->postal_code : '' }}
+                        {{ $displayAddr }}
                     </div>
                 </div>
             </td>
@@ -346,7 +374,7 @@
                 <td style="color: #888888;">{{ $index + 1 }}</td>
                 <td>
                     <div class="product-title">{{ $item->product_name ?? 'Produk' }}</div>
-                    <div class="product-meta">Ukuran Gilingan / Profil: {{ $item->grind_size ?? '-' }}</div>
+                    <div class="product-meta">Varian Ukuran: {{ $item->grind_size ?? '-' }}</div>
                 </td>
                 <td class="text-center" style="font-weight: 700;">{{ $item->quantity ?? 1 }}</td>
                 <td class="text-right">Rp {{ number_format((float)($item->price ?? 0), 0, ',', '.') }}</td>

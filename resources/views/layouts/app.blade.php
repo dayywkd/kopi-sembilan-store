@@ -9,96 +9,76 @@
     <meta name="keywords" content="toko kopi, biji kopi, specialty coffee, roastery, kopi tuban, kopi sembilan, kopi indonesia">
     <meta name="author" content="Toko Kopi Sembilan">
     
-    <!-- OpenGraph / Facebook -->
+    @if (request()->is('order/*') || request()->is('cart') || request()->is('checkout') || request()->routeIs('order.*'))
+        <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+        <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+    @else
+        <meta name="robots" content="index, follow">
+    @endif
+
+    <!-- Favicon / Logo Icon -->
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo.jpg') }}">
+    <link rel="shortcut icon" href="{{ asset('images/logo.jpg') }}">
+    <!-- OpenGraph / Facebook / WhatsApp -->
+    @php
+        $defaultMetaImage = secure_asset('images/hero_default.jpg');
+        $rawMetaImage = trim($__env->yieldContent('meta_image', $defaultMetaImage));
+        $metaImage = preg_replace('/^http:/i', 'https:', $rawMetaImage);
+        $metaUrl = preg_replace('/^http:/i', 'https:', request()->url());
+    @endphp
     <meta property="og:type" content="website">
     <meta property="og:title" content="@yield('title', 'Toko Kopi Sembilan | Specialty Coffee | SCA Certified | Roastery')">
     <meta property="og:description" content="@yield('meta_description', 'Toko Kopi Sembilan menyediakan biji kopi pilihan (specialty coffee) berkualitas tinggi yang disangrai dengan standar SCA Certified Roastery.')">
-    <meta property="og:image" content="@yield('meta_image', asset('images/hero_default.jpg'))">
-    <meta property="og:url" content="{{ request()->url() }}">
+    <meta property="og:image" content="{{ $metaImage }}">
+    <meta property="og:image:secure_url" content="{{ $metaImage }}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="{{ $metaUrl }}">
     <meta property="og:site_name" content="Toko Kopi Sembilan">
+    <link rel="image_src" href="{{ $metaImage }}">
     
-    <!-- Twitter -->
+    <!-- Microdata / Fallbacks for Messaging Apps (WhatsApp, Telegram, iMessage) -->
+    <meta itemprop="name" content="@yield('title', 'Toko Kopi Sembilan | Specialty Coffee | SCA Certified | Roastery')">
+    <meta itemprop="description" content="@yield('meta_description', 'Toko Kopi Sembilan menyediakan biji kopi pilihan (specialty coffee) berkualitas tinggi.')">
+    <meta itemprop="image" content="{{ $metaImage }}">
+    <meta name="thumbnail" content="{{ $metaImage }}">
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title', 'Toko Kopi Sembilan | Specialty Coffee | SCA Certified | Roastery')">
     <meta name="twitter:description" content="@yield('meta_description', 'Toko Kopi Sembilan menyediakan biji kopi pilihan (specialty coffee) berkualitas tinggi.')">
-    <meta name="twitter:image" content="@yield('meta_image', asset('images/hero_default.jpg'))">
+    <meta name="twitter:image" content="{{ $metaImage }}">
     
-    <!-- DNS Preconnect (percepat koneksi ke CDN eksternal) -->
+    <!-- DNS Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
-    <!-- Tailwind CSS & Plugins (CDN) -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Compiled CSS & JS via Vite (production-ready, replaces Tailwind Play CDN) -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     
-    <!-- Google Fonts: font-display=swap agar teks langsung tampil tanpa FOIT -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet"/>
-    <!-- Material Symbols: load async agar tidak blokir render -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"></noscript>
+    <!-- Preload font latin utama (Outfit) agar teks LCP tidak tertunda -->
+    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2"
+          as="font" type="font/woff2" crossorigin>
+
+    <!-- Google Fonts: non-blocking load, font-display=swap mencegah FOIT -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+          rel="stylesheet" media="print" onload="this.media='all'"/>
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+    </noscript>
+    <!-- Material Symbols: load async (display=swap, bukan display=block yang tidak valid) -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"></noscript>
     
     <!-- Lenis & GSAP: defer agar tidak blokir rendering awal halaman -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     
-    <!-- Tailwind Configuration -->
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "secondary-container": "#F9F9F9",
-                        "on-background": "#121212",
-                        "inverse-surface": "#121212",
-                        "surface-tint": "#121212",
-                        "background": "#FFFFFF",
-                        "surface": "#FFFFFF",
-                        "primary": "#121212",
-                        "on-primary": "#FFFFFF",
-                        "outline": "#E5E7EB",
-                        "brand-dark": "#121212",
-                        "brand-accent": "#121212",
-                        "brand-cream": "#F9F9F9",
-                        "brand-light": "#FFFFFF",
-                        "brand-gray": "#F9F9F9",
-                        "brand-outline": "#E5E7EB"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0px",
-                        "lg": "0px",
-                        "xl": "0px",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-mobile": "24px",
-                        "container-max": "1440px",
-                        "stack-xl": "120px",
-                        "gutter": "32px",
-                        "stack-sm": "8px",
-                        "margin-desktop": "80px",
-                        "stack-md": "24px",
-                        "unit": "4px",
-                        "stack-lg": "64px"
-                    },
-                    "fontFamily": {
-                        "display": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "sans": ["Outfit", "sans-serif"],
-                        "headline-lg": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "button": ["Outfit", "sans-serif"],
-                        "display-lg-mobile": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "display-lg": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "headline-md": ["Adelle Sans Ara", "Outfit", "sans-serif"],
-                        "body-lg": ["Outfit", "sans-serif"],
-                        "body-md": ["Outfit", "sans-serif"],
-                    }
-                }
-            }
-        };
-    </script>
 
     <!-- Early WebGL GPU Detector (Runs BEFORE render to prevent CPU 60 FPS video paint loop) -->
     <script>
@@ -268,7 +248,7 @@
     </style>
     @yield('styles')
 </head>
-<body class="overflow-x-hidden">
+<body class="overflow-x-clip">
 
     <!-- Cart Notification / Toast -->
     <div id="cart-toast" class="fixed bottom-8 right-8 bg-[#121212] text-[#FFFFFF] px-6 py-4 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-4 shadow-2xl border border-black/10">
@@ -549,7 +529,7 @@
             }
 
             modal.innerHTML = `
-                <div class="bg-white border border-[#E5E7EB] p-8 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col gap-6 text-[#121212] rounded-none">
+                <div class="bg-white border-0 p-8 max-w-sm w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col gap-6 text-[#121212] rounded-2xl sm:rounded-3xl overflow-hidden">
                     <div class="flex items-start gap-4">
                         <span class="material-symbols-outlined ${iconColor} text-[32px] mt-0.5" style="font-variation-settings: 'wght' 300; font-size: 32px;">${icon}</span>
                         <div class="flex-1">
@@ -557,7 +537,7 @@
                             <p class="font-sans text-xs text-neutral-500 leading-relaxed uppercase tracking-wider">${message}</p>
                         </div>
                     </div>
-                    <button onclick="closeGlobalCustomAlert()" class="w-full bg-[#121212] text-white py-4 font-bold uppercase tracking-widest hover:bg-neutral-800 active:scale-[0.98] transition-all text-[10px] label-tiny text-center rounded-none border border-[#121212]">
+                    <button onclick="closeGlobalCustomAlert()" class="w-full bg-[#121212] text-white py-3.5 font-bold uppercase tracking-widest hover:bg-neutral-800 active:scale-[0.98] transition-all text-[10px] label-tiny text-center rounded-xl border-0 shadow-md">
                         Kembali
                     </button>
                 </div>

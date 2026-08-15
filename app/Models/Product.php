@@ -17,10 +17,45 @@ class Product extends Model
         parent::boot();
 
         static::saving(function ($product) {
+            $product->stock = max(0, (int) $product->stock);
             if ($product->stock <= 0) {
                 $product->status = 'SOLD OUT';
             } else {
                 $product->status = 'AVAILABLE';
+            }
+
+            // Proteksi & Normalisasi array harga varian ukuran (sizes)
+            if (is_array($product->sizes) && count($product->sizes) > 0) {
+                $sizes = $product->sizes;
+                foreach ($sizes as &$size) {
+                    if (isset($size['price'])) {
+                        $p = (float) str_replace(['.', ','], '', (string) $size['price']);
+                        if ($p > 0 && $p < 1000) {
+                            $p = $p * 1000;
+                        }
+                        while ($p > 1000000) {
+                            $p = $p / 100;
+                        }
+                        $size['price'] = (float) $p;
+                    }
+                }
+                $product->sizes = $sizes;
+
+                // Auto-sync harga utama dari varian pertama
+                $firstPrice = (float) ($sizes[0]['price'] ?? 0);
+                if ($firstPrice > 0) {
+                    $product->price = $firstPrice;
+                }
+            } else {
+                // Sanitisasi harga utama jika tanpa varian
+                $p = (float) str_replace(['.', ','], '', (string) $product->price);
+                if ($p > 0 && $p < 1000) {
+                    $p = $p * 1000;
+                }
+                while ($p > 1000000) {
+                    $p = $p / 100;
+                }
+                $product->price = (float) $p;
             }
         });
     }

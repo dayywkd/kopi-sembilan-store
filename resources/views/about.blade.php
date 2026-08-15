@@ -171,7 +171,7 @@
                     </div>
                     <div class="flex justify-between items-baseline py-1">
                         <span class="label-tiny text-neutral-400">{{ __trans('Email', 'Email') }}</span>
-                        <a href="mailto:owner@kopisembilan.com" class="font-medium text-neutral-700 hover:text-black transition-colors">owner@kopisembilan.com</a>
+                        <a href="mailto:tokokopisembilan.tuban@gmail.com" class="font-medium text-neutral-700 hover:text-black transition-colors">tokokopisembilan.tuban@gmail.com</a>
                     </div>
                     <div class="flex justify-between items-baseline py-1">
                         <span class="label-tiny text-neutral-400">{{ __trans('Instagram', 'Instagram') }}</span>

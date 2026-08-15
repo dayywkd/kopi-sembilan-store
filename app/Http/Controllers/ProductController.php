@@ -19,7 +19,7 @@ class ProductController extends Controller
             return Category::all();
         });
         
-        $query = Product::with(['category', 'reviews'])->withCount('reviews');
+        $query = Product::with(['category', 'reviews'])->withCount('reviews')->orderByRaw("CASE WHEN stock <= 0 OR status = 'SOLD OUT' THEN 1 ELSE 0 END ASC");
 
         // Filter Category
         if ($request->filled('category') && $request->category !== 'ALL') {

@@ -29,6 +29,27 @@ class OrderController extends Controller
     {
         $serverCart = $this->cartPayload();
 
+        // Guard: Periksa apakah ada produk di keranjang yang stoknya habis / SOLD OUT / quantity > stock
+        $invalidItems = [];
+        $syncStockMap = [];
+
+        foreach ($serverCart as $item) {
+            $product = Product::find($item['id']);
+            if (!$product || $product->status === 'SOLD OUT' || $product->stock <= 0) {
+                $invalidItems[] = "Produk '" . ($item['name'] ?? 'Kopi') . "' saat ini sedang habis (SOLD OUT).";
+                $syncStockMap[$item['id']] = ['stock' => 0, 'status' => 'SOLD OUT'];
+            } elseif ($product->stock < $item['quantity']) {
+                $invalidItems[] = "Stok '" . ($item['name'] ?? 'Kopi') . "' tersisa {$product->stock}, namun dipesan {$item['quantity']}.";
+                $syncStockMap[$item['id']] = ['stock' => $product->stock, 'status' => $product->status];
+            }
+        }
+
+        if (!empty($invalidItems)) {
+            return redirect()->route('cart')
+                ->with('sync_products_stock', $syncStockMap)
+                ->withErrors(['cart_error' => implode(' ', $invalidItems)]);
+        }
+
         return view('checkout', compact('serverCart'));
     }
 
@@ -340,6 +361,10 @@ class OrderController extends Controller
             ->where('uuid', $uuid)
             ->firstOrFail();
 
+        if (!in_array((string) $order->status, ['Awaiting Payment', 'Awaiting Verification'])) {
+            return redirect()->route('order.tracking', ['uuid' => $order->uuid]);
+        }
+
         $qrisPayload = \App\Services\QrisDinamisService::generateDynamicPayload(null, $order->total_paid);
 
         return view('payment', compact('order', 'qrisPayload'));
@@ -408,13 +433,13 @@ class OrderController extends Controller
                 $order->update([
                     'status' => 'Awaiting Verification'
                 ]);
-                return redirect()->route('order.tracking', $uuid)->with('confirm_success', 'Konfirmasi pembayaran berhasil dikirim. Menunggu verifikasi admin.');
+                return redirect()->route('order.tracking', $uuid)->with('confirm_success', __trans('Konfirmasi pembayaran berhasil dikirim. Menunggu verifikasi admin.', 'Payment confirmation sent successfully. Awaiting admin verification.'));
             }
 
             return redirect()->route('order.tracking', $uuid);
         } catch (\Throwable $e) {
             Log::error('confirmPayment error: ' . $e->getMessage());
-            return redirect()->route('order.tracking', $uuid)->with('confirm_success', 'Konfirmasi pembayaran telah diterima. Menunggu verifikasi admin.');
+            return redirect()->route('order.tracking', $uuid)->with('confirm_success', __trans('Konfirmasi pembayaran telah diterima. Menunggu verifikasi admin.', 'Payment confirmation received. Awaiting admin verification.'));
         }
     }
 
@@ -885,6 +910,8 @@ class OrderController extends Controller
                     'grind_size' => $item->grind_size,
                     'quantity' => $item->quantity,
                     'image' => $product->image_url,
+                    'stock' => (int) $product->stock,
+                    'status' => $product->status,
                 ];
             })->values()->all();
     }
@@ -922,29 +949,56 @@ class OrderController extends Controller
             return;
         }
 
+        $rawCourier = strtolower(trim($order->courier));
+        $cleanCourier = 'jne';
+        if (str_contains($rawCourier, 'j&t') || str_contains($rawCourier, 'jnt')) {
+            $cleanCourier = 'jnt';
+        } elseif (str_contains($rawCourier, 'sicepat')) {
+            $cleanCourier = 'sicepat';
+        } elseif (str_contains($rawCourier, 'anteraja')) {
+            $cleanCourier = 'anteraja';
+        } elseif (str_contains($rawCourier, 'ninja')) {
+            $cleanCourier = 'ninja';
+        } elseif (str_contains($rawCourier, 'tiki')) {
+            $cleanCourier = 'tiki';
+        } elseif (str_contains($rawCourier, 'pos')) {
+            $cleanCourier = 'pos';
+        } elseif (str_contains($rawCourier, 'lion')) {
+            $cleanCourier = 'lion';
+        } elseif (str_contains($rawCourier, 'idexpress')) {
+            $cleanCourier = 'idexpress';
+        } else {
+            $cleanCourier = preg_replace('/[^a-z0-9]/', '', strtolower(explode(' ', $rawCourier)[0]));
+            if (empty($cleanCourier)) {
+                $cleanCourier = 'jne';
+            }
+        }
+
         try {
             $baseUrl = rtrim(config('services.biteship.base_url', 'https://api.biteship.com/v1'), '/');
             $response = Http::withHeaders(['authorization' => $apiKey])
-                ->get($baseUrl . '/trackings/' . urlencode($order->tracking_number) . '/couriers/' . urlencode($order->courier));
+                ->get($baseUrl . '/trackings/' . urlencode(trim($order->tracking_number)) . '/couriers/' . urlencode($cleanCourier));
 
             if (!$response->successful()) {
-                Log::warning('Biteship tracking failed: ' . $response->body());
+                Log::warning('Biteship tracking failed for ' . $order->tracking_number . ': ' . $response->body());
                 return;
             }
 
             $data = $response->json();
             $history = $data['history'] ?? $data['data']['history'] ?? [];
-            $events = collect($history)->map(fn ($event) => [
-                'datetime' => $event['updated_at'] ?? $event['created_at'] ?? $event['datetime'] ?? null,
-                'status' => $event['status'] ?? $event['message'] ?? 'Update pengiriman',
-                'note' => $event['note'] ?? $event['location'] ?? '',
-            ])->values()->all();
+            if (!empty($history) && is_array($history)) {
+                $events = collect($history)->map(fn ($event) => [
+                    'datetime' => $event['updated_at'] ?? $event['created_at'] ?? $event['datetime'] ?? null,
+                    'status' => $event['status'] ?? $event['message'] ?? 'Update pengiriman',
+                    'note' => $event['note'] ?? $event['location'] ?? '',
+                ])->values()->all();
 
-            $order->update([
-                'tracking_events' => $events,
-                'tracking_synced_at' => now(),
-            ]);
-        } catch (\Exception $e) {
+                $order->update([
+                    'tracking_events' => $events,
+                    'tracking_synced_at' => now(),
+                ]);
+            }
+        } catch (\Throwable $e) {
             Log::warning('Biteship tracking exception: ' . $e->getMessage());
         }
     }
@@ -1020,6 +1074,56 @@ class OrderController extends Controller
             'type' => $coupon->type,
             'value' => $coupon->value,
             'discount' => $discount,
+        ]);
+    }
+
+    public function statusJson($uuid)
+    {
+        $order = Order::where('uuid', $uuid)->select(['id', 'uuid', 'status', 'courier', 'shipping_address', 'transaction_id'])->first();
+        if (!$order) {
+            return response()->json(['error' => 'Order not found'], 404);
+        }
+
+        $statusStr = (string) $order->status;
+        $isPickupOrder = ($order->courier === 'pickup') || (strpos(strtolower($order->shipping_address ?? ''), 'ambil di toko') !== false);
+
+        $headerLabel = match($statusStr) {
+            'Awaiting Payment'      => __trans('Menunggu Pembayaran', 'Awaiting Payment'),
+            'Awaiting Verification' => __trans('Menunggu Verifikasi', 'Awaiting Verification'),
+            'Paid'                  => __trans('Pembayaran Diterima', 'Payment Received'),
+            'Packing'               => $isPickupOrder ? __trans('Sedang Dipersiapkan', 'Preparing') : __trans('Sedang Dikemas', 'Packing & Prep'),
+            'Shipped'               => $isPickupOrder ? __trans('Siap Diambil', 'Ready for Pickup') : __trans('Dalam Pengiriman', 'In Transit'),
+            'Delivered'             => $isPickupOrder ? __trans('Pesanan Telah Diambil', 'Picked Up') : __trans('Pesanan Tiba', 'Delivered'),
+            default                 => __trans('Pesanan Dikonfirmasi', 'Order Confirmed'),
+        };
+
+        $headerTitle = match($statusStr) {
+            'Awaiting Payment'      => 'Awaiting Payment',
+            'Awaiting Verification' => 'Awaiting Verification',
+            'Paid'                  => 'Paid — In Roast',
+            'Packing'               => 'Packing & Prep',
+            'Shipped'               => $isPickupOrder ? 'Ready For Pickup' : 'On The Way',
+            'Delivered'             => $isPickupOrder ? 'Picked Up' : 'Delivered',
+            default                 => 'Order Confirmed',
+        };
+
+        $statusOrder = [
+            'Awaiting Payment'      => 0,
+            'Awaiting Verification' => 0,
+            'Paid'                  => 1,
+            'Packing'               => 2,
+            'Shipped'               => 3,
+            'Delivered'             => 4,
+        ];
+        $currentIdx = $statusOrder[$statusStr] ?? 0;
+
+        return response()->json([
+            'uuid' => $order->uuid,
+            'status' => $statusStr,
+            'current_idx' => $currentIdx,
+            'header_label' => $headerLabel,
+            'header_title' => $headerTitle,
+            'is_completed' => $statusStr === 'Delivered',
         ]);
     }
 }

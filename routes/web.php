@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/about', 'about')->name('about');
 Route::view('/lab', 'lab')->name('lab');
-Route::view('/location', 'location')->name('location');
+Route::redirect('/location', '/about', 301)->name('location');
 Route::get('/reviews', [HomeController::class, 'reviews'])->name('reviews');
 Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
 Route::get('/shop', [ProductController::class, 'index'])->name('shop');
@@ -26,18 +26,24 @@ Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.s
 Route::patch('/cart/items', [CartController::class, 'update'])->name('cart.items.update');
 Route::delete('/cart/items', [CartController::class, 'destroy'])->name('cart.items.destroy');
 Route::post('/cart/sync', [CartController::class, 'sync'])->name('cart.sync');
+Route::post('/cart/check-stock', [CartController::class, 'checkStock'])->name('cart.check_stock');
 
 // Alur Checkout & Pelacakan Pesanan
 Route::get('/checkout', [OrderController::class, 'checkout'])->name('checkout');
-Route::post('/order/process', [OrderController::class, 'process'])->name('order.process')->middleware('throttle:5,1');
-Route::get('/order/tracking', [OrderController::class, 'showTrackingForm'])->name('order.tracking.form');
-Route::post('/order/tracking', [OrderController::class, 'findOrder'])->name('order.tracking.search')->middleware('throttle:10,1');
-Route::get('/order/payment/{uuid}', [OrderController::class, 'payment'])->name('order.payment');
-Route::get('/order/tracking/{uuid}', [OrderController::class, 'tracking'])->name('order.tracking');
-Route::post('/order/confirm-delivery/{uuid}', [OrderController::class, 'confirmDelivery'])->name('order.confirm_delivery');
-Route::post('/order/payment/{uuid}/proof', [OrderController::class, 'uploadPaymentProof'])->name('order.payment.proof')->middleware('throttle:5,1');
-Route::match(['get', 'post'], '/order/payment/{uuid}/confirm', [OrderController::class, 'confirmPayment'])->name('order.payment.confirm')->middleware('throttle:10,1');
-Route::get('/order/invoice/{uuid}/download', [OrderController::class, 'downloadInvoice'])->name('order.invoice.download');
+
+Route::middleware([\App\Http\Middleware\PreventOrderIndexing::class])->group(function () {
+    Route::post('/order/process', [OrderController::class, 'process'])->name('order.process')->middleware('throttle:5,1');
+    Route::get('/order/tracking', [OrderController::class, 'showTrackingForm'])->name('order.tracking.form');
+    Route::post('/order/tracking', [OrderController::class, 'findOrder'])->name('order.tracking.search')->middleware('throttle:10,1');
+    Route::get('/order/payment/{uuid}', [OrderController::class, 'payment'])->name('order.payment');
+    Route::get('/order/tracking/{uuid}', [OrderController::class, 'tracking'])->name('order.tracking');
+    Route::get('/order/{uuid}/status-json', [OrderController::class, 'statusJson'])->name('order.status.json');
+    Route::post('/order/confirm-delivery/{uuid}', [OrderController::class, 'confirmDelivery'])->name('order.confirm_delivery');
+    Route::post('/order/complete/{uuid}', [OrderController::class, 'confirmDelivery'])->name('order.complete');
+    Route::post('/order/payment/{uuid}/proof', [OrderController::class, 'uploadPaymentProof'])->name('order.payment.proof')->middleware('throttle:5,1');
+    Route::match(['get', 'post'], '/order/payment/{uuid}/confirm', [OrderController::class, 'confirmPayment'])->name('order.payment.confirm')->middleware('throttle:10,1');
+    Route::get('/order/invoice/{uuid}/download', [OrderController::class, 'downloadInvoice'])->name('order.invoice.download');
+});
 
 // Halaman Kemitraan Wholesale B2B
 Route::get('/wholesale', [HomeController::class, 'wholesale'])->name('wholesale');
@@ -89,6 +95,9 @@ Route::get('/maintenance', [HomeController::class, 'maintenance'])->name('mainte
 
 // Route Pengujian Halaman Error (Temporer)
 Route::get('/test-error/{code}', [HomeController::class, 'testError']);
+
+// Tes Pengiriman Email Real Resend.com (Langsung ke Inbox)
+Route::get('/test-resend-email', [HomeController::class, 'testResendEmail']);
 
 // Switch Language Route
 Route::get('/lang/{locale}', [HomeController::class, 'switchLanguage'])->name('lang.switch');

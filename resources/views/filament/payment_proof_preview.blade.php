@@ -8,16 +8,16 @@
         @endphp
 
         <div class="p-4 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl space-y-3">
-            <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-2.5 border-b border-gray-200 dark:border-gray-700">
                 <div>
                     <span class="text-[11px] text-gray-700 dark:text-gray-200 font-bold uppercase tracking-wider block">Bukti Pembayaran</span>
-                    <span class="text-xs font-extrabold text-gray-900 dark:text-white">{{ $record->payment_method }} &bull; Rp {{ number_format((int)$record->total_paid, 0, ',', '.') }}</span>
+                    <span class="text-xs font-extrabold text-gray-950 dark:text-white">{{ $record->payment_method }} &bull; Rp {{ number_format((int)$record->total_paid, 0, ',', '.') }}</span>
                 </div>
-                <a href="{{ $downloadUrl }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg shadow-sm transition-colors cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <a href="{{ $downloadUrl }}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 dark:bg-amber-600 dark:hover:bg-amber-700 text-gray-950 dark:text-white text-xs font-black rounded-lg shadow-sm transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-gray-950 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                     </svg>
-                    <span>Unduh File</span>
+                    <span class="text-gray-950 dark:text-white font-black">Unduh File</span>
                 </a>
             </div>
 

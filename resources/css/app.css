@@ -1,11 +1,74 @@
 @import 'tailwindcss';
 
+/* ─── Tailwind v4 Plugin Notes ─────────────────────────────────────────────
+   Audit menunjukkan class forms (form-input, form-select, dll) TIDAK dipakai
+   di project ini, sehingga @tailwindcss/forms tidak diperlukan.
+   container-queries sudah built-in di Tailwind v4 — tidak perlu @plugin.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ─── Content Sources ──────────────────────────────────────────────────────
+   Pastikan semua file Blade, JS, dan vendor Pagination ter-scan
+   sehingga tidak ada class yang di-purge secara salah.
+   ─────────────────────────────────────────────────────────────────────────── */
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+@source '../../public/**/*.js';
 
+/* ─── Theme: Pemetaan 1:1 dari tailwind.config inline (layouts/app.blade.php)
+   Semua key dipetakan ke CSS custom properties Tailwind v4.
+   darkMode "class" → Tailwind v4 default sudah mendukung .dark selector.
+   ─────────────────────────────────────────────────────────────────────────── */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* ── Colors ──────────────────────────────────────────────────────────── */
+    --color-secondary-container:  #F9F9F9;
+    --color-on-background:        #121212;
+    --color-inverse-surface:      #121212;
+    --color-surface-tint:         #121212;
+    --color-background:           #FFFFFF;
+    --color-surface:              #FFFFFF;
+    --color-primary:              #121212;
+    --color-on-primary:           #FFFFFF;
+    --color-outline:              #E5E7EB;
+    --color-brand-dark:           #121212;
+    --color-brand-accent:         #121212;
+    --color-brand-cream:          #F9F9F9;
+    --color-brand-light:          #FFFFFF;
+    --color-brand-gray:           #F9F9F9;
+    --color-brand-outline:        #E5E7EB;
+
+    /* ── Border Radius ───────────────────────────────────────────────────── */
+    /* DEFAULT → --radius, lg → --radius-lg, xl → --radius-xl */
+    --radius:      0px;
+    --radius-sm:   0px;
+    --radius-md:   0px;
+    --radius-lg:   0px;
+    --radius-xl:   0px;
+    --radius-2xl:  0px;
+    --radius-3xl:  0px;
+    --radius-full: 9999px;
+
+    /* ── Spacing ─────────────────────────────────────────────────────────── */
+    --spacing-margin-mobile:   24px;
+    --spacing-container-max:   1440px;
+    --spacing-stack-xl:        120px;
+    --spacing-gutter:          32px;
+    --spacing-stack-sm:        8px;
+    --spacing-margin-desktop:  80px;
+    --spacing-stack-md:        24px;
+    --spacing-unit:            4px;
+    --spacing-stack-lg:        64px;
+
+    /* ── Font Family ─────────────────────────────────────────────────────── */
+    --font-sans:              'Outfit', sans-serif;
+    --font-display:           'Adelle Sans Ara', 'Outfit', sans-serif;
+    --font-headline-lg:       'Adelle Sans Ara', 'Outfit', sans-serif;
+    --font-button:            'Outfit', sans-serif;
+    --font-display-lg-mobile: 'Adelle Sans Ara', 'Outfit', sans-serif;
+    --font-display-lg:        'Adelle Sans Ara', 'Outfit', sans-serif;
+    --font-headline-md:       'Adelle Sans Ara', 'Outfit', sans-serif;
+    --font-body-lg:           'Outfit', sans-serif;
+    --font-body-md:           'Outfit', sans-serif;
 }

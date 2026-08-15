@@ -12,6 +12,7 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Support\RawJs;
 
 class ProductResource extends Resource
 {
@@ -41,14 +42,20 @@ class ProductResource extends Resource
                                     ->required()
                                     ->maxLength(255)
                                     ->unique(ignoreRecord: true),
-                                Forms\Components\TextInput::make('price')
-                                    ->numeric()
-                                    ->prefix('Rp')
-                                    ->required(),
                                 Forms\Components\TextInput::make('stock')
                                     ->numeric()
+                                    ->minValue(0)
                                     ->default(0)
-                                    ->required(),
+                                    ->required()
+                                    ->live(onBlur: true)
+                                    ->afterStateUpdated(function ($set, $state) {
+                                        $val = (int) $state;
+                                        if ($val <= 0) {
+                                            $set('status', 'SOLD OUT');
+                                        } else {
+                                            $set('status', 'AVAILABLE');
+                                        }
+                                    }),
                                 Forms\Components\Select::make('status')
                                     ->options([
                                         'AVAILABLE' => 'AVAILABLE',
@@ -56,11 +63,31 @@ class ProductResource extends Resource
                                     ])
                                     ->default('AVAILABLE')
                                     ->required(),
-                                Forms\Components\TextInput::make('roast_level')
-                                    ->maxLength(100),
+                                Forms\Components\Select::make('roast_level')
+                                    ->label('Roast Level')
+                                    ->options([
+                                        'Light' => 'Light',
+                                        'Medium-Light' => 'Medium-Light',
+                                        'Medium' => 'Medium',
+                                        'Medium-Dark' => 'Medium-Dark',
+                                        'Dark' => 'Dark',
+                                        'Omni Roast' => 'Omni Roast',
+                                    ])
+                                    ->searchable()
+                                    ->createOptionForm([
+                                        Forms\Components\TextInput::make('custom_roast')
+                                            ->label('Roast Level Baru (Custom)')
+                                            ->required(),
+                                    ])
+                                    ->createOptionUsing(fn (array $data): string => $data['custom_roast'])
+                                    ->placeholder('Pilih / Cari Roast Level'),
                                 Forms\Components\TextInput::make('altitude')
                                     ->maxLength(100),
                             ]),
+                        Forms\Components\Textarea::make('description')
+                            ->label('Deskripsi Singkat (Intro)')
+                            ->rows(4)
+                            ->maxLength(1000),
                         Forms\Components\TextInput::make('sensory_notes')
                             ->maxLength(255),
                         Forms\Components\FileUpload::make('image_path')
@@ -104,8 +131,25 @@ class ProductResource extends Resource
                                     ->placeholder('e.g. 100gr, 500gr, 1kg')
                                     ->helperText('Contoh: 100gr, 250gr, 500gr, 1kg'),
                                 Forms\Components\TextInput::make('price')
-                                    ->numeric()
                                     ->prefix('Rp')
+                                    ->placeholder('150.000')
+                                    ->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))
+                                    ->formatStateUsing(function ($state) {
+                                        if (blank($state)) return '';
+                                        // Bersihkan semua separator lalu konversi ke float
+                                        $val = (float) str_replace(['.', ','], '', (string) $state);
+                                        // Auto-koreksi harga legacy yang terpotong (< 1000)
+                                        if ($val > 0 && $val < 1000) {
+                                            $val *= 1000;
+                                        }
+                                        // Kembalikan integer mentah — biarkan mask $money yang memformat
+                                        return (int) $val;
+                                    })
+                                    ->dehydrateStateUsing(function ($state) {
+                                        if (blank($state)) return 0;
+                                        $clean = str_replace(['.', ','], '', (string) $state);
+                                        return (float) $clean;
+                                    })
                                     ->required(),
                             ])
                             ->default([

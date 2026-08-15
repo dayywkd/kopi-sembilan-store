@@ -30,6 +30,8 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::Amber,
             ])
+            ->brandName('Toko Kopi Sembilan')
+            ->favicon(asset('images/logo.jpg'))
             ->brandLogo(asset('images/logo_toko_kopi_9.png'))
             ->darkModeBrandLogo(asset('images/logo_toko_kopi_9_white.png'))
             ->brandLogoHeight('2.75rem')

@@ -104,7 +104,7 @@
         <div class="mb-6">
             <a href="{{ route('customer.dashboard') }}" class="group inline-flex items-center gap-2 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer">
                 <span class="material-symbols-outlined text-[14px] transition-transform duration-300 group-hover:-translate-x-1">arrow_back</span>
-                <span>Kembali ke Dashboard</span>
+                <span>{{ __trans('Kembali ke Dashboard', 'Back to Dashboard') }}</span>
             </a>
         </div>
     @endauth
@@ -114,13 +114,13 @@
         <div class="grid grid-cols-12 items-end gap-4">
             <div class="col-span-12 md:col-span-8">
                 <span class="label-tiny block mb-2 text-neutral-500">
-                    <span class="text-neutral-500">●</span>&nbsp; Menunggu Pembayaran
+                    <span class="text-neutral-500">●</span>&nbsp; {{ __trans('Menunggu Pembayaran', 'Awaiting Payment') }}
                 </span>
                 <h1 class="font-display text-5xl md:text-7xl uppercase italic leading-none text-[#121212]">
                     @if ($order->payment_method === 'QRIS')
-                        Scan &amp; Pay
+                        {{ __trans('Scan & Pay', 'Scan & Pay') }}
                     @else
-                        Transfer &amp; Konfirmasi
+                        {{ __trans('Transfer & Konfirmasi', 'Transfer & Confirmation') }}
                     @endif
                 </h1>
             </div>
@@ -142,14 +142,14 @@
                 {{-- === BANK TRANSFER SECTION === --}}
                 <div class="space-y-6">
                     <div class="border-b border-[#E5E7EB] pb-3">
-                        <h2 class="label-tiny text-neutral-500">01 / Instruksi Transfer</h2>
+                        <h2 class="label-tiny text-neutral-500">01 / {{ __trans('Instruksi Transfer', 'Transfer Instructions') }}</h2>
                     </div>
 
                     {{-- Alert Banner --}}
                     <div class="bg-brand-cream border border-brand-accent/20 p-5 flex gap-4 items-start">
                         <span class="material-symbols-outlined text-brand-accent text-[22px] flex-shrink-0 mt-0.5">info</span>
                         <div>
-                            <p class="label-tiny text-brand-accent mb-1">Penting</p>
+                            <p class="label-tiny text-brand-accent mb-1">{{ __trans('Penting', 'Important') }}</p>
                             <p class="font-sans text-xs text-brand-accent leading-relaxed">
                                 {{ __trans('Transfer tepat sesuai nominal dan cantumkan kode pesanan di kolom berita/keterangan.', 'Transfer the exact amount and include the order code in the payment reference field.') }}
                             </p>
@@ -163,7 +163,7 @@
                         <div class="border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-7 space-y-6">
                             <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-5">
                                 <div>
-                                    <p class="label-tiny text-neutral-400 mb-1">Bank Tujuan</p>
+                                    <p class="label-tiny text-neutral-400 mb-1">{{ __trans('Bank Tujuan', 'Target Bank') }}</p>
                                     <div class="flex items-center gap-3">
                                         <div class="bg-[#005BAC] text-white font-black text-xs px-2.5 py-1 font-sans" style="letter-spacing:0.05em">BCA</div>
                                         <span class="font-display text-xl italic text-[#121212]">Bank Central Asia</span>
@@ -175,19 +175,19 @@
                             <div class="space-y-4">
                                 {{-- Nomor Rekening --}}
                                 <div>
-                                    <p class="label-tiny text-neutral-400 mb-1">No. Rekening</p>
+                                    <p class="label-tiny text-neutral-400 mb-1">{{ __trans('No. Rekening', 'Account No.') }}</p>
                                     <div class="flex items-center gap-2">
                                         <p id="rek-bca" class="font-sans text-xl font-bold tracking-wider text-[#121212]">5550305307</p>
                                         <button onclick="copyToClipboard('5550305307', 'btn-copy-rek-bca')" id="btn-copy-rek-bca" class="group inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_20px_rgba(18,18,18,0.35)] hover:scale-105 active:scale-95 cursor-pointer" title="Salin nomor rekening">
                                             <span class="material-symbols-outlined text-[14px] text-neutral-600 transition-colors duration-300 group-hover:text-white">content_copy</span>
-                                            <span>SALIN</span>
+                                            <span>{{ __trans('SALIN', 'COPY') }}</span>
                                         </button>
                                     </div>
                                 </div>
 
                                 {{-- Atas Nama --}}
                                 <div>
-                                    <p class="label-tiny text-neutral-400 mb-1">Atas Nama</p>
+                                    <p class="label-tiny text-neutral-400 mb-1">{{ __trans('Atas Nama', 'Account Name') }}</p>
                                     <p class="font-sans text-base font-semibold text-[#121212]">Muhammad Fahad</p>
                                 </div>
                             </div>
@@ -378,7 +378,7 @@
 
                             {{-- Container Static QR Code (Fallback Mode) --}}
                             <div id="static-qris-card" class="hidden w-64 h-64 md:w-72 md:h-72 mx-auto bg-white p-3 border border-[#E5E7EB] shadow-lg">
-                                <img src="{{ asset('images/qris-toko.jpg') }}" alt="QRIS Toko Kopi Sembilan Manual" class="w-full h-full object-contain">
+                                <img src="{{ asset('images/qris-toko.jpg') }}" alt="QRIS Toko Kopi Sembilan Manual" fetchpriority="high" loading="eager" class="w-full h-full object-contain">
                             </div>
                         </div>
 
@@ -402,15 +402,15 @@
 
                     {{-- Steps QRIS --}}
                     <div class="border-b border-[#E5E7EB] pb-3">
-                        <h2 class="label-tiny text-neutral-500">02 / Cara Pembayaran QRIS</h2>
+                        <h2 class="label-tiny text-neutral-500">02 / {{ __trans('Cara Pembayaran QRIS', 'How to Pay via QRIS') }}</h2>
                     </div>
                     <div class="space-y-4">
                         @foreach ([
-                            ['Buka aplikasi pembayaran Anda (GoPay, OVO, Dana, ShopeePay, m-banking, dll.)', 'phone_android'],
-                            ['Pilih menu <strong class="text-[#121212]">Scan QR</strong> atau <strong class="text-[#121212]">QRIS</strong>.', 'qr_code_scanner'],
-                            ['Arahkan kamera ke QR code di atas.', 'photo_camera'],
-                            ['Pastikan nominal pembayaran sesuai: <strong class="font-mono text-black font-bold">Rp. ' . number_format($order->total_paid, 0, ',', '.') . '</strong>', 'payments'],
-                            ['Konfirmasi pembayaran dan selesai!', 'check_circle'],
+                            [__trans('Buka aplikasi pembayaran Anda (GoPay, OVO, Dana, ShopeePay, m-banking, dll.)', 'Open your payment app (GoPay, OVO, Dana, ShopeePay, m-banking, etc.)'), 'phone_android'],
+                            [__trans('Pilih menu <strong class="text-[#121212]">Scan QR</strong> atau <strong class="text-[#121212]">QRIS</strong>.', 'Select <strong class="text-[#121212]">Scan QR</strong> or <strong class="text-[#121212]">QRIS</strong> menu.'), 'qr_code_scanner'],
+                            [__trans('Arahkan kamera ke QR code di atas.', 'Point your camera at the QR code above.'), 'photo_camera'],
+                            [__trans('Pastikan nominal pembayaran sesuai: <strong class="font-mono text-black font-bold">Rp ', 'Ensure payment amount matches: <strong class="font-mono text-black font-bold">Rp ') . number_format($order->total_paid, 0, ',', '.') . '</strong>', 'payments'],
+                            [__trans('Konfirmasi pembayaran dan selesai!', 'Confirm payment and you are done!'), 'check_circle'],
                         ] as $i => [$step, $icon])
                         <div class="flex items-start gap-4 py-4 border-b border-[#E5E7EB]/50 last:border-0">
                             <div class="step-num bg-neutral-50 text-neutral-500">{{ $i + 1 }}</div>
@@ -422,23 +422,23 @@
 
                     {{-- Konfirmasi via WhatsApp --}}
                     <div class="border-b border-[#E5E7EB] pb-3 mt-6">
-                        <h2 class="label-tiny text-neutral-500">03 / Konfirmasi Pembayaran</h2>
+                        <h2 class="label-tiny text-neutral-500">03 / {{ __trans('Konfirmasi Pembayaran', 'Payment Confirmation') }}</h2>
                     </div>
                     <div class="bg-brand-cream border border-[#E5E7EB] p-6 space-y-5">
                         <p class="font-sans text-sm text-neutral-600 leading-relaxed">
-                            Setelah melakukan scan, silakan kirimkan bukti pembayaran QRIS Anda langsung ke WhatsApp kami untuk konfirmasi instan.
+                            {{ __trans('Setelah melakukan scan, silakan kirimkan bukti pembayaran QRIS Anda langsung ke WhatsApp kami untuk konfirmasi instan.', 'After scanning, please send your QRIS payment proof directly to our WhatsApp for instant confirmation.') }}
                         </p>
                         <a id="wa-confirm-btn" href="#" target="_blank" rel="noopener noreferrer"
                            class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-emerald-500/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-[1.01] active:scale-95 cursor-pointer">
                             <svg class="fill-current text-[#25D366] transition-colors duration-300 group-hover:text-white group-hover:scale-110" style="width:20px;height:20px;" viewBox="0 0 24 24">
                                 <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.498 1.452 5.43 1.453 5.414 0 9.82-4.402 9.823-9.817.002-2.624-1.02-5.09-2.88-6.953-1.862-1.863-4.33-2.887-6.954-2.889-5.422 0-9.827 4.404-9.831 9.82-.001 1.943.506 3.841 1.47 5.509l-.965 3.526 3.61-.947zm11.231-6.793c-.302-.152-1.791-.883-2.073-.985-.282-.102-.489-.152-.696.152-.207.304-.799.985-.979 1.187-.18.203-.361.228-.663.077-1.127-.565-1.928-1.01-2.697-2.327-.2-.343.2-.319.574-1.066.06-.122.03-.228-.015-.319-.045-.091-.489-1.18-.671-1.616-.177-.428-.356-.369-.489-.376-.127-.007-.272-.008-.418-.008-.145 0-.382.054-.582.273-.2.22-.763.746-.763 1.82 0 1.073.782 2.107.891 2.254.11.147 1.54 2.349 3.729 3.291.52.224.926.358 1.242.459.522.167 1.002.143 1.379.087.42-.063 1.291-.527 1.472-1.034.18-.506.18-.94.127-1.034-.053-.09-.203-.152-.505-.304z"/>
                             </svg>
-                            <span>Kirim Bukti QRIS via WhatsApp</span>
+                            <span>{{ __trans('Kirim Bukti QRIS via WhatsApp', 'Send QRIS Proof via WhatsApp') }}</span>
                         </a>
 
                         <div class="flex items-center my-4">
                             <div class="flex-grow border-t border-neutral-200"></div>
-                            <span class="px-3 text-neutral-400 text-[10px] font-sans font-bold uppercase tracking-wider">Atau</span>
+                            <span class="px-3 text-neutral-400 text-[10px] font-sans font-bold uppercase tracking-wider">{{ __trans('Atau', 'Or') }}</span>
                             <div class="flex-grow border-t border-neutral-200"></div>
                         </div>
 
@@ -446,12 +446,12 @@
                             @csrf
                             <button type="submit" class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
                                 <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">check_circle</span>
-                                <span>Saya Sudah Bayar</span>
+                                <span>{{ __trans('Saya Sudah Bayar', 'I Have Paid') }}</span>
                             </button>
                         </form>
 
                         <p class="font-sans text-[10px] text-center text-neutral-400 uppercase tracking-wider">
-                            Tim kami akan memverifikasi dan memulai proses roasting dalam 1×24 jam
+                            {{ __trans('Tim kami akan memverifikasi pembayaran dan menyiapkan pesanan Anda.', 'Our team will verify payment and prepare your order.') }}
                         </p>
                     </div>
                 </div>
@@ -597,7 +597,7 @@
 
                 {{-- Order Summary Card --}}
                 <div class="border border-[#E5E7EB] bg-brand-cream p-5 sm:p-8 space-y-8">
-                    <h3 class="label-tiny text-neutral-500 border-b border-[#E5E7EB] pb-4">Ringkasan Pesanan</h3>
+                    <h3 class="label-tiny text-neutral-500 border-b border-[#E5E7EB] pb-4">{{ __trans('Ringkasan Pesanan', 'Order Summary') }}</h3>
 
                     {{-- Items --}}
                     <div class="space-y-5">
@@ -628,23 +628,23 @@
                     {{-- Totals --}}
                     <div class="border-t border-[#E5E7EB] pt-6 space-y-3 font-sans text-sm text-neutral-700">
                         <div class="flex justify-between">
-                            <span class="text-neutral-500">Subtotal</span>
+                            <span class="text-neutral-500">{{ __trans('Subtotal', 'Subtotal') }}</span>
                             <span class="font-semibold text-neutral-800">Rp. {{ number_format($order->subtotal, 0, ',', '.') }}</span>
                         </div>
                         @if ((float)($order->discount_amount ?? 0) > 0)
                         <div class="flex justify-between text-emerald-600 font-medium">
-                            <span>Diskon Kupon {{ $order->coupon_code ? '(' . $order->coupon_code . ')' : '' }}</span>
+                            <span>{{ __trans('Diskon Kupon', 'Coupon Discount') }} {{ $order->coupon_code ? '(' . $order->coupon_code . ')' : '' }}</span>
                             <span class="font-semibold">-Rp. {{ number_format((float)$order->discount_amount, 0, ',', '.') }}</span>
                         </div>
                         @endif
                         <div class="flex justify-between">
-                            <span class="text-neutral-500">Ongkos Kirim</span>
+                            <span class="text-neutral-500">{{ __trans('Ongkos Kirim', 'Shipping Fee') }}</span>
                             <span class="font-semibold text-neutral-800">
-                                {{ $order->shipping_cost == 0 ? 'GRATIS' : 'Rp. ' . number_format($order->shipping_cost, 0, ',', '.') }}
+                                {{ $order->shipping_cost == 0 ? __trans('GRATIS', 'FREE') : 'Rp. ' . number_format($order->shipping_cost, 0, ',', '.') }}
                             </span>
                         </div>
-                        <div class="flex justify-between pt-4 border-t border-[#E5E7EB]">
-                            <span class="label-tiny font-bold text-neutral-800">Total Bayar</span>
+                        <div class="flex justify-between items-center pt-4 border-t border-[#E5E7EB]">
+                            <span class="label-tiny font-bold text-neutral-800">{{ __trans('Total Bayar', 'Total Amount') }}</span>
                             <div class="text-right">
                                 <div class="font-display text-2xl leading-none text-[#121212]">{!! $order->formatted_total_paid !!}</div>
                             </div>
@@ -655,18 +655,18 @@
                 {{-- Shipping Info --}}
                 <div class="border border-[#E5E7EB] bg-brand-cream p-6 space-y-4">
                     @if (str_contains(strtolower($order->shipping_address), 'ambil di toko'))
-                        <h3 class="label-tiny text-neutral-500">Info Penerimaan (Local Pickup)</h3>
+                        <h3 class="label-tiny text-neutral-500">{{ __trans('Info Penerimaan (Local Pickup)', 'Pickup Info (Local Pickup)') }}</h3>
                         <div class="font-sans text-sm space-y-2 text-neutral-600">
                             <p class="font-semibold text-[#121212]">{{ $order->first_name }} {{ $order->last_name }}</p>
                             <p>{{ $order->email }}</p>
                             <p class="text-xs leading-relaxed mt-2 text-neutral-500">
-                                <strong>Metode:</strong> Ambil Sendiri di Toko<br>
-                                <strong>Lokasi:</strong> Roastery Toko Kopi Sembilan (Kutorejo, Tuban)<br>
-                                <span class="text-neutral-400">Silakan ambil pesanan Anda setelah status berubah menjadi "Packing" (siap diambil).</span>
+                                <strong>{{ __trans('Metode:', 'Method:') }}</strong> {{ __trans('Ambil Sendiri di Toko', 'Store Pickup') }}<br>
+                                <strong>{{ __trans('Lokasi:', 'Location:') }}</strong> Roastery Toko Kopi Sembilan (Kutorejo, Tuban)<br>
+                                <span class="text-neutral-400">{{ __trans('Silakan ambil pesanan Anda setelah status berubah menjadi "Packing" (siap diambil).', 'Please pick up your order once the status changes to "Packing" (ready for pickup).') }}</span>
                             </p>
                         </div>
                     @else
-                        <h3 class="label-tiny text-neutral-500">Info Pengiriman</h3>
+                        <h3 class="label-tiny text-neutral-500">{{ __trans('Info Pengiriman', 'Shipping Info') }}</h3>
                         <div class="font-sans text-sm space-y-2 text-neutral-600">
                             <p class="font-semibold text-[#121212]">{{ $order->first_name }} {{ $order->last_name }}</p>
                             <p>{{ $order->email }}</p>
@@ -682,7 +682,7 @@
                 <a href="{{ route('order.tracking', $order->uuid) }}"
                    class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
                     <span class="material-symbols-outlined text-[16px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">track_changes</span>
-                    <span>Lihat Status Pesanan</span>
+                    <span>{{ __trans('Lihat Status Pesanan', 'View Order Status') }}</span>
                 </a>
                 <a href="{{ route('order.invoice.download', $order->uuid) }}?view=1" target="_blank"
                    class="group flex w-full items-center justify-center gap-2.5 bg-white/80 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_25px_rgba(18,18,18,0.35)] hover:scale-[1.01] active:scale-95 cursor-pointer">

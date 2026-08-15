@@ -54,6 +54,13 @@
         <h1 class="font-display text-5xl md:text-7xl uppercase italic mb-4">{{ __trans('Keranjang Belanja', 'Your Bag') }}</h1>
         <p class="label-tiny text-neutral-500">{{ __trans('ONGKOS KIRIM DIHITUNG SAAT CHECKOUT', 'SHIPPING CALCULATED AT CHECKOUT') }}</p>
     </header>
+
+    @if ($errors->has('cart_error') || session('cart_error'))
+        <div class="mb-8 bg-red-50 border border-red-200 text-red-700 p-4 text-xs font-bold uppercase tracking-wider flex items-center gap-3">
+            <span class="material-symbols-outlined text-lg flex-shrink-0">error</span>
+            <span>{{ $errors->first('cart_error') ?? session('cart_error') }}</span>
+        </div>
+    @endif
     
     <div class="grid grid-cols-12 gap-gutter items-start">
         <!-- Cart Items Table -->
@@ -101,6 +108,11 @@
                     <span id="cart-total">Rp. 0</span>
                 </div>
                 
+                <div id="cart-stock-warning-banner" class="hidden mb-4 p-4 bg-red-50 border border-red-200 text-red-700 text-xs font-bold uppercase tracking-wider rounded-lg flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg flex-shrink-0">warning</span>
+                    <span>{{ __trans('Harap hapus atau simpan untuk nanti produk yang stoknya habis terlebih dahulu.', 'Please remove or save out-of-stock products before checkout.') }}</span>
+                </div>
+
                 <a id="checkout-btn" class="btn-primary-action group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer" href="{{ route('checkout') }}">
                     <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">shopping_bag</span>
                     <span>{{ __trans('Lanjutkan ke Pembayaran', 'Proceed to Checkout') }}</span>
@@ -386,6 +398,7 @@
         const cart = getCart();
         const container = document.getElementById('cart-items-container');
         const checkoutBtn = document.getElementById('checkout-btn');
+        const warningBanner = document.getElementById('cart-stock-warning-banner');
         
         if (!container) return;
 
@@ -401,6 +414,9 @@
             if (checkoutBtn) {
                 checkoutBtn.classList.add('pointer-events-none', 'opacity-30');
             }
+            if (warningBanner) {
+                warningBanner.classList.add('hidden');
+            }
             document.getElementById('cart-subtotal').textContent = formatRupiah(0);
             document.getElementById('cart-total').textContent = formatRupiah(0);
             
@@ -411,41 +427,76 @@
             return;
         }
 
-        if (checkoutBtn) {
-            checkoutBtn.classList.remove('pointer-events-none', 'opacity-30');
-        }
+        // Map server cart stock info
+        const serverCartMap = {};
+        (window.serverCart || []).forEach(sItem => {
+            serverCartMap[sItem.id] = sItem;
+        });
 
         let html = '';
         let subtotal = 0;
+        let hasInvalidStock = false;
 
         cart.forEach(item => {
+            const serverItem = serverCartMap[item.id];
+            const currentStock = serverItem ? serverItem.stock : (item.stock !== undefined ? item.stock : 99);
+            const currentStatus = serverItem ? serverItem.status : (item.status || 'AVAILABLE');
+
+            const isSoldOut = currentStatus === 'SOLD OUT' || currentStock <= 0;
+            const isOverStock = !isSoldOut && item.quantity > currentStock;
+
+            if (isSoldOut || isOverStock) {
+                hasInvalidStock = true;
+            }
+
             const itemTotal = item.price * item.quantity;
             subtotal += itemTotal;
-            // Pilihan gilingan kopi / ukuran kemasan
             const rawSize = item.grind_size ? item.grind_size : 'WHOLE BEAN';
             const displaySize = item.grind_size ? formatSizeJS(item.grind_size) : 'WHOLE BEAN';
             const sizeKey = rawSize.replace(/\s+/g, '-');
             const removeLabel = AppLocale === 'en' ? 'Remove' : 'Hapus';
             const saveLaterLabel = AppLocale === 'en' ? 'Save for later' : 'Simpan nanti';
             
-            // Otomatis ekstrak/repair slug dari nama jika slug belum terisi
             const itemSlug = item.slug || (item.name ? item.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') : '');
             const productUrl = itemSlug ? `/product/${itemSlug}` : `{{ route('shop') }}`;
-            const viewProductLabel = AppLocale === 'en' ? 'View Product →' : 'Lihat Produk →';
+            const viewProductLabel = AppLocale === 'en' ? 'View Product' : 'Lihat Produk';
+
+            let stockBadge = '';
+            if (isSoldOut) {
+                stockBadge = `
+                    <span class="inline-flex items-center gap-1 bg-red-100 border border-red-200 text-red-700 text-[9px] font-bold px-2 py-0.5 uppercase tracking-wider ml-2">
+                        <span class="material-symbols-outlined text-[12px]">error</span>
+                        ${AppLocale === 'en' ? 'OUT OF STOCK' : 'STOK HABIS'}
+                    </span>
+                `;
+            } else if (isOverStock) {
+                stockBadge = `
+                    <span class="inline-flex items-center gap-1 bg-amber-100 border border-amber-200 text-amber-800 text-[9px] font-bold px-2 py-0.5 uppercase tracking-wider ml-2">
+                        <span class="material-symbols-outlined text-[12px]">warning</span>
+                        ${AppLocale === 'en' ? `MAX STOCK: ${currentStock}` : `SISA STOK: ${currentStock}`}
+                    </span>
+                `;
+            }
 
             html += `
-                <div id="cart-row-${item.id}-${sizeKey}" class="grid grid-cols-12 py-6 border-b border-[#E5E7EB] items-center hover:bg-brand-cream transition-colors duration-75">
+                <div id="cart-row-${item.id}-${sizeKey}" class="grid grid-cols-12 py-6 border-b border-[#E5E7EB] items-center ${isSoldOut ? 'bg-red-50/40' : 'hover:bg-brand-cream'} transition-colors duration-75">
                     <div class="col-span-12 md:col-span-6 flex items-center space-x-6 mb-4 md:mb-0">
-                        <a href="${productUrl}" class="w-24 h-32 bg-white border border-[#E5E7EB] overflow-hidden flex-shrink-0 flex items-center justify-center p-2 group hover:border-[#121212] transition-colors">
-                            <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" src="${item.image}" alt="${item.name}">
+                        <a href="${productUrl}" class="w-24 h-32 bg-white border border-[#E5E7EB] overflow-hidden flex-shrink-0 flex items-center justify-center p-2 group hover:border-[#121212] transition-colors relative">
+                            <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 ${isSoldOut ? 'opacity-40 grayscale' : ''}" src="${item.image}" alt="${item.name}">
+                            ${isSoldOut ? `<span class="absolute inset-0 flex items-center justify-center bg-black/60 text-white text-[9px] font-bold uppercase tracking-wider text-center p-1">SOLD OUT</span>` : ''}
                         </a>
                         <div>
-                            <a href="${productUrl}" class="font-display text-xl uppercase italic text-[#121212] hover:text-brand-accent transition-colors block">
-                                ${item.name}
-                            </a>
+                            <div class="flex items-center flex-wrap gap-1">
+                                <a href="${productUrl}" class="font-display text-xl uppercase italic text-[#121212] hover:text-brand-accent transition-colors">
+                                    ${item.name}
+                                </a>
+                                ${stockBadge}
+                            </div>
                             <p class="label-tiny text-[10px] mt-1 text-neutral-400">${displaySize}</p>
+                            ${isSoldOut ? `<p class="text-xs text-red-600 font-bold mt-1">${AppLocale === 'en' ? 'Product is out of stock. Please remove or save for later.' : 'Produk ini sedang habis. Harap hapus atau simpan untuk nanti.'}</p>` : ''}
+                            ${isOverStock ? `<p class="text-xs text-amber-700 font-bold mt-1">${AppLocale === 'en' ? `Requested quantity (${item.quantity}) exceeds available stock (${currentStock}).` : `Jumlah dipesan (${item.quantity}) melebihi sisa stok (${currentStock}).`}</p>` : ''}
                             <div class="flex flex-wrap items-center gap-4 mt-3">
-                                <a href="${productUrl}" class="label-tiny text-[10px] text-neutral-500 hover:text-[#121212] font-semibold underline underline-offset-2 transition-colors">
+                                <a href="${productUrl}" class="label-tiny text-[10px] text-neutral-500 hover:text-[#121212] font-semibold transition-colors">
                                     ${viewProductLabel}
                                 </a>
                                 <button onclick="saveForLater(${item.id}, '${rawSize}')" class="flex items-center gap-1 text-neutral-500 hover:text-[#121212] transition-colors duration-150 cursor-pointer" title="${saveLaterLabel}">
@@ -463,7 +514,7 @@
                         <div class="flex border border-[#E5E7EB] h-10 w-28 bg-[#FFFFFF] text-[#121212]">
                             <button class="flex-1 hover:bg-brand-accent hover:text-white transition-colors font-bold cursor-pointer" onclick="changeQuantity(${item.id}, '${rawSize}', -1)">-</button>
                             <span id="qty-${item.id}-${sizeKey}" class="w-8 flex items-center justify-center font-sans text-sm font-semibold">${item.quantity}</span>
-                            <button class="flex-1 hover:bg-brand-accent hover:text-white transition-colors font-bold cursor-pointer" onclick="changeQuantity(${item.id}, '${rawSize}', 1)">+</button>
+                            <button class="flex-1 hover:bg-brand-accent hover:text-white transition-colors font-bold cursor-pointer ${isSoldOut || (item.quantity >= currentStock) ? 'opacity-30 pointer-events-none' : ''}" onclick="changeQuantity(${item.id}, '${rawSize}', 1)">+</button>
                         </div>
                     </div>
                     <div class="col-span-6 md:col-span-3 text-right">
@@ -476,6 +527,22 @@
         container.innerHTML = html;
         updatePriceWithPulse('cart-subtotal', formatRupiah(subtotal));
         updatePriceWithPulse('cart-total', formatRupiah(subtotal));
+
+        if (hasInvalidStock) {
+            if (checkoutBtn) {
+                checkoutBtn.classList.add('pointer-events-none', 'opacity-30');
+            }
+            if (warningBanner) {
+                warningBanner.classList.remove('hidden');
+            }
+        } else {
+            if (checkoutBtn) {
+                checkoutBtn.classList.remove('pointer-events-none', 'opacity-30');
+            }
+            if (warningBanner) {
+                warningBanner.classList.add('hidden');
+            }
+        }
 
         if (typeof updateCartCount === 'function') {
             updateCartCount();
@@ -571,5 +638,59 @@
         renderCart();
         renderYourItems();
     });
+
+    // ── Smart Cart Stock Polling (10s + Page Visibility API) ──
+    let cartPollInterval = null;
+
+    function pollCartStock() {
+        if (document.hidden) return;
+
+        const cart = getCart();
+        if (!cart || cart.length === 0) return;
+
+        const productIds = cart.map(i => i.id).filter((v, i, a) => a.indexOf(v) === i);
+
+        fetch('{{ route('cart.check_stock') }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({ product_ids: productIds })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data && Array.isArray(data.stocks)) {
+                window.serverCart = data.stocks;
+                renderCart();
+            }
+        })
+        .catch(() => {});
+    }
+
+    function startCartStockPolling() {
+        if (!cartPollInterval) {
+            cartPollInterval = setInterval(pollCartStock, 10000);
+        }
+    }
+
+    function stopCartStockPolling() {
+        if (cartPollInterval) {
+            clearInterval(cartPollInterval);
+            cartPollInterval = null;
+        }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopCartStockPolling();
+        } else {
+            pollCartStock();
+            startCartStockPolling();
+        }
+    });
+
+    startCartStockPolling();
 </script>
 @endsection

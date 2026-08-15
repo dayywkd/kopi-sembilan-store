@@ -140,7 +140,7 @@
             
             <!-- Headline -->
             <h1 class="hero-title-lasolana font-display font-bold text-[#121212] mb-8 reveal-item delay-2">
-                {!! __trans('Dedikasi Rasa<br/><span class="italic font-normal">Kopi Specialty.</span>', 'Dedicated to the Art of<br/><span class="italic font-normal">Specialty Coffee.</span>') !!}
+                {!! __trans('Dedikasi Rasa<br/><span class="italic font-normal">Kopi Specialty.</span>', 'Dedicated to<br/>the Art of<br/><span class="italic font-normal">Specialty<br/>Coffee.</span>') !!}
             </h1>
             
             <p class="font-sans text-neutral-600 text-base md:text-lg leading-relaxed mb-10 max-w-xl font-light reveal-item delay-3">
@@ -150,7 +150,7 @@
             <!-- CTAs -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12 reveal-item delay-4">
                 <a href="{{ route('shop') }}" class="btn-lasolana-dark text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
-                    {{ __trans('JELAJAHI KOLEKSI →', 'EXPLORE COLLECTION →') }}
+                    {{ __trans('JELAJAHI KOLEKSI', 'EXPLORE COLLECTION') }}
                 </a>
                 <a href="{{ route('about') }}" class="btn-lasolana-outline text-center py-4 px-10 rounded-full text-xs label-tiny font-bold block">
                     {{ __trans('Kisah Roastery', 'Roastery Story') }}
@@ -160,18 +160,18 @@
         
         <!-- Bottom Review & Accreditation Indicator -->
         <div class="pt-8 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-sans text-neutral-500">
-            <div class="flex items-center gap-3">
-                <div class="flex text-[#121212]">
+            <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap sm:flex-nowrap">
+                <div class="flex text-[#121212] flex-shrink-0">
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                     <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1, 'wght' 400; font-size: 16px;">star</span>
                 </div>
-                <span class="font-bold text-[#121212]">4.9 / 5.0</span>
-                <span class="text-neutral-400">({{ __trans('1000+ Ulasan Pelanggan', '1,000+ Customer Reviews') }})</span>
+                <span class="font-bold text-[#121212] whitespace-nowrap">4.9 / 5.0</span>
+                <span class="text-neutral-400">({{ __trans('100+ Ulasan Pelanggan di Google Maps', '100+ Customer Reviews on Google Maps') }})</span>
             </div>
-            <div class="label-tiny text-neutral-400">{{ __trans('DISANGRAI SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
+            <div class="label-tiny text-neutral-400 whitespace-nowrap">{{ __trans('DISANGRAI SEGAR SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</div>
         </div>
     </div>
     
@@ -180,12 +180,15 @@
         <img
             src="{{ asset('images/hero_default.webp') }}"
             alt="Toko Kopi Sembilan Specialty Espresso Extraction"
+            fetchpriority="high"
+            loading="eager"
             class="hero-fallback-img hidden absolute inset-0 w-full h-full object-cover object-center"
         />
         <!-- HTML5 Video Loop (Active when GPU Hardware Acceleration is ON) -->
         <video
             id="hero-img-target"
             autoplay loop muted playsinline preload="metadata"
+            fetchpriority="high"
             poster="{{ asset('images/hero_default.webp') }}"
             class="hero-video-el absolute inset-0 w-full h-full object-cover object-center opacity-95 transition-transform duration-700"
         >
@@ -256,16 +259,24 @@
         <!-- Product Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             @forelse ($featuredProducts as $index => $product)
-                <div class="product-card-lasolana flex flex-col justify-between p-6 reveal-item delay-{{ ($index % 4) + 1 }}">
+                @php
+                    $isSoldOut = ($product->stock <= 0 || $product->status === 'SOLD OUT');
+                @endphp
+                <div class="product-card-lasolana flex flex-col justify-between p-6 reveal-item delay-{{ ($index % 4) + 1 }} {{ $isSoldOut ? 'opacity-85' : '' }}">
                     <div>
                         <!-- Product Image Box -->
-                        <a href="{{ route('product.show', $product->slug) }}" class="block aspect-square overflow-hidden bg-neutral-50 mb-6 border border-neutral-100 relative">
+                        <a href="{{ route('product.show', $product->slug) }}" class="block aspect-square overflow-hidden bg-neutral-50 mb-6 border border-neutral-100 relative group">
                             @if($product->image_path)
-                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover" loading="lazy" decoding="async">
+                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full h-full object-cover transition-transform duration-300 {{ $isSoldOut ? 'blur-[2px] opacity-70' : 'group-hover:scale-105' }}" loading="lazy" decoding="async">
                             @else
-                                <div class="w-full h-full flex items-center justify-center text-neutral-300 text-xs tracking-widest font-mono">NO IMAGE</div>
+                                <div class="w-full h-full flex items-center justify-center text-neutral-300 text-xs tracking-widest font-mono {{ $isSoldOut ? 'blur-[2px] opacity-70' : '' }}">NO IMAGE</div>
                             @endif
-                            @if($product->is_best_seller)
+
+                            @if($isSoldOut)
+                                <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                                    <span class="bg-[#121212] text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md">SOLD OUT</span>
+                                </div>
+                            @elseif($product->is_best_seller)
                                 <span class="absolute top-3 left-3 bg-[#121212] text-white text-[9px] font-bold px-2.5 py-1 tracking-widest uppercase">BEST SELLER</span>
                             @endif
                         </a>
@@ -276,14 +287,20 @@
                             <a href="{{ route('product.show', $product->slug) }}">{{ $product->name }}</a>
                         </h3>
                         
-                        <!-- Price & Rating -->
-                        <div class="flex items-center justify-between mb-4">
-                            <p class="text-sm font-bold text-[#121212]">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
-                            <div class="flex items-center gap-1">
-                                <span class="material-symbols-outlined text-xs text-[#121212]" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="text-[10px] font-mono font-bold text-[#121212]">{{ number_format($product->average_rating, 1) }}</span>
+                        <!-- Price & Rating / Sold Out -->
+                        @if($isSoldOut)
+                            <div class="flex items-center justify-between mb-4">
+                                <p class="text-sm font-bold text-neutral-400">Sold out</p>
                             </div>
-                        </div>
+                        @else
+                            <div class="flex items-center justify-between mb-4">
+                                <p class="text-sm font-bold text-[#121212]">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[#121212]" style="font-variation-settings: 'FILL' 1; font-size: 11px;">star</span>
+                                    <span class="text-[10px] font-mono font-bold text-[#121212]">{{ number_format($product->average_rating, 1) }}</span>
+                                </div>
+                            </div>
+                        @endif
                         
                         <!-- Sensory Notes preview -->
                         <p class="text-xs text-neutral-500 line-clamp-2 leading-relaxed italic border-t border-neutral-100 pt-3 mb-6">
@@ -398,8 +415,8 @@
                     </div>
                 </div>
                 
-                <div class="pt-4">
-                    <a href="{{ route('about') }}" class="btn-lasolana-dark inline-block py-4 px-10 text-xs label-tiny font-bold">
+                <div class="pt-4 text-center sm:text-left">
+                    <a href="{{ route('about') }}" class="btn-lasolana-dark inline-block w-full sm:w-auto text-center py-4 px-10 text-xs label-tiny font-bold max-w-sm mx-auto sm:mx-0">
                         {{ __trans('BACA KISAH SELENGKAPNYA →', 'READ OUR FULL STORY →') }}
                     </a>
                 </div>
@@ -428,9 +445,13 @@
                             Jl. Pemuda Kutorejo Gg. II No.230,<br/>Kutorejo, Tuban, Jawa Timur 62311
                         </span>
                     </div>
-                    <div class="flex justify-between items-baseline gap-4 border-t border-neutral-100 pt-3">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-baseline gap-2 border-t border-neutral-100 pt-3">
                         <span class="label-tiny text-neutral-400">{{ __trans('JAM OPERASIONAL', 'OPERATING HOURS') }}</span>
-                        <span class="text-neutral-700 font-medium">{{ __trans('Senin - Minggu (08.00 - 22.00 WIB)', 'Monday - Sunday (08.00 - 22.00 WIB)') }}</span>
+                        <div class="text-neutral-700 font-medium text-right space-y-0.5">
+                            <p>{{ __trans('Sel - Kam: 10.00 - 23.00 WIB', 'Tue - Thu: 10.00 - 23.00 WIB') }}</p>
+                            <p>{{ __trans('Jum: 14.00 - 23.00 WIB | Sen: Tutup', 'Fri: 14.00 - 23.00 WIB | Mon: Closed') }}</p>
+                            <p>{{ __trans('Sab - Min: 07.00 - 23.00 WIB', 'Sat - Sun: 07.00 - 23.00 WIB') }}</p>
+                        </div>
                     </div>
                     
                     <div class="pt-4">

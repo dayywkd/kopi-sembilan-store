@@ -59,7 +59,7 @@
 
 @section('content')
 <main class="mt-32 min-h-screen px-margin-mobile md:px-margin-desktop py-stack-xl max-w-container-max mx-auto">
-    <div class="grid grid-cols-12 gap-gutter">
+    <div class="grid grid-cols-12 gap-gutter items-start">
         <!-- Left Side: Shipping & Payment -->
         <div class="col-span-12 lg:col-span-8">
             <div class="mb-stack-lg border-b border-[#E5E7EB] pb-6">
@@ -282,16 +282,6 @@
                             </div>
                         </label>
                         <label class="cursor-pointer relative">
-                            <input class="sr-only peer" name="payment" type="radio" value="Transfer BRI" {{ old('payment') === 'Transfer BRI' ? 'checked' : '' }}>
-                            <div class="border border-neutral-300 p-6 flex flex-col gap-2 h-full peer-checked:bg-[#121212] peer-checked:text-white peer-checked:border-transparent transition-colors">
-                                <div class="flex justify-between items-start">
-                                    <span class="label-tiny font-bold">BRI</span>
-                                    <span class="material-symbols-outlined text-[20px]">account_balance</span>
-                                </div>
-                                <p class="text-[11px] opacity-70 mt-auto">{{ __trans('Transfer ke Rekening BRI Toko Kopi Sembilan', 'Transfer to BRI Account of Toko Kopi Sembilan') }}</p>
-                            </div>
-                        </label>
-                        <label class="cursor-pointer relative">
                             <input class="sr-only peer" name="payment" type="radio" value="Transfer BCA" {{ old('payment') === 'Transfer BCA' ? 'checked' : '' }}>
                             <div class="border border-neutral-300 p-6 flex flex-col gap-2 h-full peer-checked:bg-[#121212] peer-checked:text-white peer-checked:border-transparent transition-colors">
                                 <div class="flex justify-between items-start">
@@ -299,6 +289,16 @@
                                     <span class="material-symbols-outlined text-[20px]">account_balance</span>
                                 </div>
                                 <p class="text-[11px] opacity-70 mt-auto">{{ __trans('Transfer ke Rekening BCA Toko Kopi Sembilan', 'Transfer to BCA Account of Toko Kopi Sembilan') }}</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input class="sr-only peer" name="payment" type="radio" value="Transfer BRI" {{ old('payment') === 'Transfer BRI' ? 'checked' : '' }}>
+                            <div class="border border-neutral-300 p-6 flex flex-col gap-2 h-full peer-checked:bg-[#121212] peer-checked:text-white peer-checked:border-transparent transition-colors">
+                                <div class="flex justify-between items-start">
+                                    <span class="label-tiny font-bold">BRI</span>
+                                    <span class="material-symbols-outlined text-[20px]">account_balance</span>
+                                </div>
+                                <p class="text-[11px] opacity-70 mt-auto">{{ __trans('Transfer ke Rekening BRI Toko Kopi Sembilan', 'Transfer to BRI Account of Toko Kopi Sembilan') }}</p>
                             </div>
                         </label>
                     </div>
@@ -309,56 +309,233 @@
             </form>
         </div>
 
-        <!-- Right Side: Order Summary (Scroll Friendly Sticky Box) -->
-        <div class="col-span-12 lg:col-span-4 lg:sticky lg:top-28">
+        <!-- Right Side: Order Summary (Dynamic Floating Sticky Box) -->
+        <div class="col-span-12 lg:col-span-4 lg:sticky lg:top-28 self-start">
             <div class="border border-neutral-200 p-8 bg-brand-cream shadow-md text-[#121212] rounded-none">
-                <h3 class="label-tiny opacity-60 border-b border-neutral-200 pb-4 mb-6 font-bold tracking-widest">{{ __trans('Ringkasan Pesanan', 'Order Summary') }}</h3>
-                
-                <!-- Dynamic Items List -->
-                <div id="summary-items" class="space-y-6 mb-6 max-h-[320px] overflow-y-auto pr-1">
-                    <!-- Injected dynamically -->
-                </div>
-
-                <div class="pt-6 border-t border-neutral-200 space-y-4 text-sm font-sans text-neutral-600">
-                    <div class="flex justify-between">
-                        <span class="opacity-60">Subtotal</span>
-                        <span id="summary-subtotal" class="font-semibold text-[#121212]">Rp 0</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="opacity-60">{{ __trans('Pengiriman / Ongkir', 'Shipping') }}</span>
-                        <span id="summary-shipping" class="font-semibold text-[#121212]">Rp 0</span>
-                    </div>
-                    <div class="flex justify-between text-neutral-400">
-                        <span>Promo</span>
-                        <span id="summary-coupon-note">{{ __trans('Dihitung saat konfirmasi', 'Calculated upon confirmation') }}</span>
+                    <h3 class="label-tiny opacity-60 border-b border-neutral-200 pb-4 mb-6 font-bold tracking-widest">{{ __trans('Ringkasan Pesanan', 'Order Summary') }}</h3>
+                    
+                    <!-- Dynamic Items List -->
+                    <div id="summary-items" class="space-y-6 mb-6 max-h-[320px] overflow-y-auto pr-1">
+                        <!-- Injected dynamically -->
                     </div>
 
-                    <!-- Total Row (Generous Vertical Spacing to avoid being squeezed) -->
-                    <div class="flex justify-between items-center border-t-2 border-[#121212] pt-6 pb-4 my-6 uppercase text-[#121212]">
-                        <span class="font-display text-xl font-bold tracking-wider">Total</span>
-                        <span id="summary-total" class="font-sans text-2xl md:text-3xl font-extrabold text-[#121212]">Rp 0</span>
+                    <div class="pt-6 border-t border-neutral-200 space-y-4 text-sm font-sans text-neutral-600">
+                        <div class="flex justify-between">
+                            <span class="opacity-60">Subtotal</span>
+                            <span id="summary-subtotal" class="font-semibold text-[#121212]">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="opacity-60">{{ __trans('Pengiriman / Ongkir', 'Shipping') }}</span>
+                            <span id="summary-shipping" class="font-semibold text-[#121212]">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-neutral-400 gap-2 text-xs">
+                            <span>Promo</span>
+                            <span id="summary-coupon-note" class="text-right">{{ __trans('Dihitung saat konfirmasi', 'Calculated upon confirmation') }}</span>
+                        </div>
+
+                        <!-- Total Row -->
+                        <div class="flex justify-between items-baseline border-t-2 border-[#121212] pt-6 pb-4 my-6 uppercase text-[#121212] gap-2">
+                            <span class="font-display text-lg md:text-xl font-bold tracking-wider flex-shrink-0">Total</span>
+                            <span id="summary-total" class="font-sans text-xl md:text-2xl xl:text-3xl font-extrabold text-[#121212] whitespace-nowrap text-right">Rp 0</span>
+                        </div>
                     </div>
-                </div>
 
-                <div id="api-error-alert" class="bg-brand-cream border border-brand-accent/20 text-brand-accent px-4 py-3 my-4 text-[11px] uppercase tracking-wide hidden">
-                    {{ __trans('Layanan pengiriman otomatis sedang tidak tersedia. Silakan klik tombol "Pesan via WhatsApp" untuk menyelesaikan pesanan Anda.', 'Automated shipping service is currently unavailable. Please click "Order via WhatsApp" to complete your order.') }}
-                </div>
+                    <div id="api-error-alert" class="bg-brand-cream border border-brand-accent/20 text-brand-accent px-4 py-3 my-4 text-[11px] uppercase tracking-wide hidden">
+                        {{ __trans('Layanan pengiriman otomatis sedang tidak tersedia. Silakan klik tombol "Pesan via WhatsApp" untuk menyelesaikan pesanan Anda.', 'Automated shipping service is currently unavailable. Please click "Order via WhatsApp" to complete your order.') }}
+                    </div>
 
-                <div id="checkout-actions-container" class="pt-4 border-t border-neutral-200">
-                    <button id="pay-button" form="checkout-form" type="submit" class="btn-primary-action group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
-                        <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">lock</span>
-                        <span>{{ __trans('Buat Pesanan & Bayar', 'Confirm & Pay') }}</span>
-                    </button>
+                    <div id="checkout-actions-container" class="pt-4 border-t border-neutral-200">
+                        <button id="pay-button" form="checkout-form" type="submit" class="btn-primary-action group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-neutral-300/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(18,18,18,0.45)] hover:scale-[1.01] active:scale-95 cursor-pointer">
+                            <span class="material-symbols-outlined text-[18px] text-neutral-700 transition-colors duration-300 group-hover:text-white group-hover:scale-110">lock</span>
+                            <span>{{ __trans('Buat Pesanan & Bayar', 'Confirm & Pay') }}</span>
+                        </button>
 
-                    <a id="whatsapp-fallback-button" href="#" target="_blank" class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-emerald-500/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-[1.01] active:scale-95 cursor-pointer hidden">
-                        <svg class="fill-current text-[#25D366] transition-colors duration-300 group-hover:text-white group-hover:scale-110" style="width:20px; height:20px;" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.498 1.452 5.43 1.453 5.414 0 9.82-4.402 9.823-9.817.002-2.624-1.02-5.09-2.88-6.953-1.862-1.863-4.33-2.887-6.954-2.889-5.422 0-9.827 4.404-9.831 9.82-.001 1.943.506 3.841 1.47 5.509l-.965 3.526 3.61-.947zm11.231-6.793c-.302-.152-1.791-.883-2.073-.985-.282-.102-.489-.152-.696.152-.207.304-.799.985-.979 1.187-.18.203-.361.228-.663.077-1.127-.565-1.928-1.01-2.697-2.327-.2-.343.2-.319.574-1.066.06-.122.03-.228-.015-.319-.045-.091-.489-1.18-.671-1.616-.177-.428-.356-.369-.489-.376-.127-.007-.272-.008-.418-.008-.145 0-.382.054-.582.273-.2.22-.763.746-.763 1.82 0 1.073.782 2.107.891 2.254.11.147 1.54 2.349 3.729 3.291.52.224.926.358 1.242.459.522.167 1.002.143 1.379.087.42-.063 1.291-.527 1.472-1.034.18-.506.18-.94.127-1.034-.053-.09-.203-.152-.505-.304z"/></svg>
-                        <span>{{ __trans('Pesan via WhatsApp', 'Order via WhatsApp') }}</span>
-                    </a>
+                        <a id="whatsapp-fallback-button" href="#" target="_blank" class="group flex w-full items-center justify-center gap-2.5 bg-white/90 backdrop-blur-md border border-emerald-500/80 text-[#121212] px-5 py-4 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm transition-all duration-300 hover:bg-[#121212] hover:text-white hover:border-[#121212] hover:shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-[1.01] active:scale-95 cursor-pointer hidden mt-3">
+                            <svg class="fill-current text-[#25D366] transition-colors duration-300 group-hover:text-white group-hover:scale-110" style="width:20px; height:20px;" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.498 1.452 5.43 1.453 5.414 0 9.82-4.402 9.823-9.817.002-2.624-1.02-5.09-2.88-6.953-1.862-1.863-4.33-2.887-6.954-2.889-5.422 0-9.827 4.404-9.831 9.82-.001 1.943.506 3.841 1.47 5.509l-.965 3.526 3.61-.947zm11.231-6.793c-.302-.152-1.791-.883-2.073-.985-.282-.102-.489-.152-.696.152-.207.304-.799.985-.979 1.187-.18.203-.361.228-.663.077-1.127-.565-1.928-1.01-2.697-2.327-.2-.343.2-.319.574-1.066.06-.122.03-.228-.015-.319-.045-.091-.489-1.18-.671-1.616-.177-.428-.356-.369-.489-.376-.127-.007-.272-.008-.418-.008-.145 0-.382.054-.582.273-.2.22-.763.746-.763 1.82 0 1.073.782 2.107.891 2.254.11.147 1.54 2.349 3.729 3.291.52.224.926.358 1.242.459.522.167 1.002.143 1.379.087.42-.063 1.291-.527 1.472-1.034.18-.506.18-.94.127-1.034-.053-.09-.203-.152-.505-.304z"/></svg>
+                            <span>{{ __trans('Pesan via WhatsApp', 'Order via WhatsApp') }}</span>
+                        </a>
+                    </div>
+                    <p class="text-[10px] text-center opacity-40 uppercase tracking-tighter px-4 mt-4 leading-normal">
+                        {{ __trans('Dengan membuat pesanan, Anda menyetujui syarat & ketentuan roastery kami.', 'By confirming order, you agree to our roastery fulfillment timeline and shipping policy.') }}
+                    </p>
                 </div>
-                <p class="text-[10px] text-center opacity-40 uppercase tracking-tighter px-4 mt-4 leading-normal">
-                    By confirming order, you agree to our roastery fulfillment timeline and shipping policy.
-                </p>
             </div>
+
+    </div>
+
+    <!-- Order Summary Confirmation Modal -->
+    <div id="checkout-summary-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 p-4">
+        <div class="bg-white border-0 w-full max-w-lg rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-all duration-300">
+            
+            <!-- Modal Header -->
+            <div class="bg-[#121212] text-white p-6 flex justify-between items-center border-b border-neutral-800">
+                <div>
+                    <span class="label-tiny text-neutral-400 block text-[10px] tracking-widest uppercase">{{ __trans('Konfirmasi Pemesanan', 'Order Confirmation') }}</span>
+                    <h3 class="font-display text-xl font-bold italic tracking-wide">{{ __trans('Ringkasan Pesanan Anda', 'Your Order Summary') }}</h3>
+                </div>
+                <button type="button" onclick="closeSummaryModal()" class="text-neutral-400 hover:text-white transition-colors cursor-pointer">
+                    <span class="material-symbols-outlined text-xl">close</span>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 max-h-[60vh] overflow-y-auto space-y-6 text-xs text-[#121212]">
+                
+                <p class="text-neutral-500 font-medium leading-relaxed text-[11px]">
+                    {{ __trans('Mohon periksa kembali rincian pemesanan Anda di bawah ini sebelum melanjutkan ke alur pembayaran.', 'Please review your order details below before proceeding to payment.') }}
+                </p>
+
+                <!-- Recipient & Shipping Info Box (Luxurious Card Style with Clean Dividers) -->
+                <div class="bg-white border border-neutral-200/80 rounded-xl sm:rounded-2xl p-5 shadow-sm space-y-0 text-xs">
+                    <div class="flex justify-between items-center py-2.5 border-b border-neutral-100">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider">{{ __trans('PENERIMA', 'RECIPIENT') }}</span>
+                        <span id="modal-recipient" class="font-bold text-right text-neutral-900"></span>
+                    </div>
+                    <div class="flex justify-between items-center py-2.5 border-b border-neutral-100">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider">{{ __trans('EMAIL', 'EMAIL') }}</span>
+                        <span id="modal-email" class="font-medium text-right text-neutral-700"></span>
+                    </div>
+                    <div class="flex justify-between items-center py-2.5 border-b border-neutral-100">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider">{{ __trans('NO. HP', 'PHONE NUMBER') }}</span>
+                        <span id="modal-phone" class="font-medium text-right text-neutral-700"></span>
+                    </div>
+                    <div class="flex justify-between items-center py-2.5 border-b border-neutral-100">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider">{{ __trans('PENGIRIMAN', 'SHIPPING') }}</span>
+                        <span id="modal-courier" class="font-bold text-right text-neutral-900"></span>
+                    </div>
+                    <div class="flex justify-between items-start py-2.5 border-b border-neutral-100">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider pt-0.5">{{ __trans('ALAMAT TUJUAN', 'DELIVERY ADDRESS') }}</span>
+                        <span id="modal-address" class="font-medium text-right text-neutral-700 max-w-[220px]"></span>
+                    </div>
+                    <div class="flex justify-between items-center py-2.5">
+                        <span class="label-tiny text-neutral-400 text-[10px] tracking-wider">{{ __trans('METODE PEMBAYARAN', 'PAYMENT METHOD') }}</span>
+                        <span id="modal-payment" class="font-bold text-right text-emerald-700"></span>
+                    </div>
+                </div>
+
+                <!-- Items List -->
+                <div class="bg-white border border-neutral-200/80 rounded-xl sm:rounded-2xl p-5 shadow-sm">
+                    <h4 class="label-tiny font-bold text-neutral-400 uppercase tracking-wider mb-3 text-[10px] border-b border-neutral-100 pb-2">{{ __trans('PRODUK YANG DIBELI', 'PURCHASED PRODUCTS') }}</h4>
+                    <div id="modal-items-list" class="space-y-2.5 max-h-[160px] overflow-y-auto pr-1">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Price Breakdown -->
+                <div class="bg-neutral-50/80 border border-neutral-200/80 rounded-xl sm:rounded-2xl p-5 space-y-2.5 font-medium text-neutral-600">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-neutral-500">{{ __trans('Subtotal Produk:', 'Product Subtotal:') }}</span>
+                        <span id="modal-subtotal" class="font-bold text-neutral-900">Rp 0</span>
+                    </div>
+                    <div id="modal-coupon-row" class="flex justify-between text-emerald-600 font-bold hidden text-xs">
+                        <span>{{ __trans('Diskon Kupon:', 'Coupon Discount:') }}</span>
+                        <span id="modal-coupon-discount">- Rp 0</span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-neutral-500">{{ __trans('Ongkos Kirim:', 'Shipping Fee:') }}</span>
+                        <span id="modal-shipping-cost" class="font-bold text-neutral-900">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-neutral-300 pt-3 mt-2 text-sm sm:text-base text-[#121212] font-black">
+                        <span>{{ __trans('TOTAL PEMBAYARAN:', 'TOTAL PAYMENT:') }}</span>
+                        <span id="modal-total-paid" class="text-base sm:text-lg font-black text-[#121212]">Rp 0</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Actions -->
+            <div class="p-5 bg-neutral-50 border-t border-neutral-200/80 flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="closeSummaryModal()" class="w-full sm:w-1/2 py-3.5 px-4 border border-neutral-300 text-neutral-700 hover:bg-neutral-200 hover:text-black font-bold text-xs uppercase tracking-widest transition-all cursor-pointer text-center rounded-xl sm:rounded-2xl">
+                    {{ __trans('Periksa Kembali', 'Review Order') }}
+                </button>
+                <button type="button" onclick="confirmSummaryAndSubmit()" class="w-full sm:w-1/2 py-3.5 px-4 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest transition-all cursor-pointer text-center shadow-md rounded-xl sm:rounded-2xl hover:scale-[1.01] active:scale-95">
+                    {{ __trans('Lanjutkan ke Pembayaran', 'Proceed to Payment') }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Floating Hover Card Order Summary (Appears when scrolling past main summary) -->
+    <div id="desktop-floating-hover-card" class="hidden lg:flex fixed bottom-8 right-8 z-40 flex-col bg-white/95 backdrop-blur-md border border-neutral-200/80 shadow-2xl p-5 w-80 transition-all duration-400 ease-out opacity-0 translate-y-6 pointer-events-none group rounded-2xl hover:shadow-[0_16px_40px_rgba(0,0,0,0.25)]">
+        <!-- Compact Header View (Default when visible) -->
+        <div class="flex items-center justify-between border-b border-neutral-200 pb-3 mb-3">
+            <div>
+                <span class="label-tiny text-neutral-400 text-[9px] uppercase tracking-widest block font-semibold">{{ __trans('RINGKASAN PESANAN', 'ORDER SUMMARY') }}</span>
+                <span id="desktop-hover-total" class="font-display font-black text-lg text-[#121212]">Rp 0</span>
+            </div>
+            <span class="label-tiny bg-brand-cream border border-neutral-300 text-neutral-600 px-2 py-1 text-[10px] uppercase tracking-wider font-bold group-hover:bg-[#121212] group-hover:text-white transition-colors duration-300">
+                {{ __trans('Rincian', 'Details') }}
+            </span>
+        </div>
+
+        <!-- Expanded Body (Reveals on Hover smoothly via CSS height / opacity) -->
+        <div class="max-h-0 opacity-0 overflow-hidden group-hover:max-h-[300px] group-hover:opacity-100 transition-all duration-400 ease-in-out border-b border-neutral-200 pb-3 mb-3 space-y-3">
+            <h4 class="label-tiny text-neutral-400 text-[9px] uppercase tracking-wider font-bold">{{ __trans('PRODUK YANG DIBELI', 'PURCHASED PRODUCTS') }}</h4>
+            <div id="desktop-hover-items" class="space-y-2.5 max-h-[160px] overflow-y-auto pr-1">
+                <!-- Injected dynamically via JS -->
+            </div>
+            <div class="pt-2 border-t border-neutral-200 space-y-1.5 text-xs text-neutral-600">
+                <div class="flex justify-between">
+                    <span>Subtotal</span>
+                    <span id="desktop-hover-subtotal" class="font-semibold text-[#121212]">Rp 0</span>
+                </div>
+                <div id="desktop-hover-promo-row" class="hidden justify-between text-green-600 font-medium">
+                    <span>{{ __trans('Diskon Promo', 'Promo Discount') }}</span>
+                    <span id="desktop-hover-promo-discount">-Rp 0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>{{ __trans('Pengiriman', 'Shipping') }}</span>
+                    <span id="desktop-hover-shipping" class="font-semibold text-[#121212]">Rp 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirm & Pay Action Button -->
+        <button type="button" onclick="triggerCheckoutFormSubmit()" class="btn-primary-action group-button flex w-full items-center justify-center gap-2 bg-[#121212] text-white hover:bg-black py-3.5 px-4 font-bold text-xs uppercase tracking-widest shadow-md transition-all duration-300 active:scale-95 cursor-pointer">
+            <span class="material-symbols-outlined text-sm">lock</span>
+            <span>{{ __trans('Buat Pesanan & Bayar', 'Confirm & Pay') }}</span>
+        </button>
+    </div>
+
+    <!-- Mobile Floating Bottom Summary Bar & Expandable Drawer -->
+    <div id="mobile-floating-checkout-bar" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200 p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col transition-all duration-300">
+        
+        <!-- Mobile Expandable Bottom Drawer (Hidden by default, slides up when arrow clicked) -->
+        <div id="mobile-drawer-content" class="max-h-0 overflow-hidden transition-all duration-400 ease-in-out border-b border-neutral-200/60 mb-0 opacity-0">
+            <div class="pb-4 pt-1 px-1 space-y-4">
+                <h4 class="label-tiny text-neutral-400 text-[10px] uppercase tracking-wider font-bold">{{ __trans('PRODUK YANG DIBELI', 'PURCHASED PRODUCTS') }}</h4>
+                <div id="mobile-drawer-items" class="space-y-3 max-h-[220px] overflow-y-auto pr-1">
+                    <!-- Injected dynamically via JS -->
+                </div>
+                <div class="pt-3 border-t border-neutral-200 space-y-2 text-xs text-neutral-600">
+                    <div class="flex justify-between">
+                        <span>Subtotal</span>
+                        <span id="mobile-drawer-subtotal" class="font-semibold text-[#121212]">Rp 0</span>
+                    </div>
+                    <div id="mobile-drawer-promo-row" class="hidden justify-between text-green-600 font-medium">
+                        <span>{{ __trans('Diskon Promo', 'Promo Discount') }}</span>
+                        <span id="mobile-drawer-promo-discount">-Rp 0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>{{ __trans('Pengiriman / Ongkir', 'Shipping') }}</span>
+                        <span id="mobile-drawer-shipping" class="font-semibold text-[#121212]">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Action Row -->
+        <div class="flex items-center justify-between gap-3 pt-1">
+            <button type="button" onclick="toggleMobileDrawer()" class="flex items-center gap-2 text-[#121212] cursor-pointer group focus:outline-none select-none text-left">
+                <div>
+                    <span class="label-tiny text-neutral-400 block text-[9px] uppercase tracking-wider font-semibold">{{ __trans('TOTAL TAGIHAN', 'TOTAL AMOUNT') }}</span>
+                    <span id="mobile-summary-total" class="font-display font-extrabold text-base text-[#121212]">Rp 0</span>
+                </div>
+                <span id="mobile-drawer-arrow" class="material-symbols-outlined text-2xl text-neutral-800 transition-transform duration-300 group-hover:scale-125">keyboard_arrow_up</span>
+            </button>
+            <button type="button" onclick="triggerCheckoutFormSubmit()" class="py-3 px-5 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest transition-all shadow-md active:scale-95 cursor-pointer">
+                {{ __trans('Buat Pesanan & Bayar', 'Place Order & Pay') }} &rarr;
+            </button>
         </div>
     </div>
 </main>
@@ -419,11 +596,58 @@
     let globalSubtotal = 0;
     let globalDiscount = 0;
     let currentShippingCost = null;
+    let isMobileDrawerOpen = false;
 
     function formatRupiah(num) {
         return 'Rp. ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     }
 
+    function toggleMobileDrawer() {
+        const content = document.getElementById('mobile-drawer-content');
+        const arrow = document.getElementById('mobile-drawer-arrow');
+        if (!content || !arrow) return;
+
+        isMobileDrawerOpen = !isMobileDrawerOpen;
+        if (isMobileDrawerOpen) {
+            content.classList.remove('max-h-0', 'opacity-0', 'mb-0');
+            content.classList.add('max-h-[360px]', 'opacity-100', 'mb-4');
+            arrow.classList.add('rotate-180');
+        } else {
+            content.classList.add('max-h-0', 'opacity-0', 'mb-0');
+            content.classList.remove('max-h-[360px]', 'opacity-100', 'mb-4');
+            arrow.classList.remove('rotate-180');
+        }
+    }
+
+    function setupDesktopHoverCardObserver() {
+        const mainSummary = document.querySelector('.lg\\:col-span-4');
+        const hoverCard = document.getElementById('desktop-floating-hover-card');
+        if (!mainSummary || !hoverCard) return;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (window.innerWidth >= 1024) {
+                    if (entry.isIntersecting) {
+                        // Main summary in view: hide floating hover card
+                        hoverCard.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+                        hoverCard.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                    } else {
+                        // Main summary scrolled out: show floating hover card
+                        hoverCard.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+                        hoverCard.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                    }
+                }
+            });
+        }, {
+            threshold: 0.05
+        });
+
+        observer.observe(mainSummary);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setupDesktopHoverCardObserver();
+    });
 
     function renderSummary(customShippingCost = null) {
         const cart = getCart();
@@ -435,10 +659,16 @@
             document.getElementById('summary-subtotal').textContent = formatRupiah(0);
             document.getElementById('summary-shipping').textContent = formatRupiah(0);
             document.getElementById('summary-total').textContent = formatRupiah(0);
+
+            const desktopHoverItemsEl = document.getElementById('desktop-hover-items');
+            const mobileDrawerItemsEl = document.getElementById('mobile-drawer-items');
+            if (desktopHoverItemsEl) desktopHoverItemsEl.innerHTML = `<p class="text-xs text-neutral-400">Kosong</p>`;
+            if (mobileDrawerItemsEl) mobileDrawerItemsEl.innerHTML = `<p class="text-xs text-neutral-400">Kosong</p>`;
             return;
         }
 
         let html = '';
+        let compactHtml = '';
         globalSubtotal = 0;
 
         cart.forEach(item => {
@@ -460,9 +690,28 @@
                     </div>
                 </div>
             `;
+
+            compactHtml += `
+                <div class="flex gap-3 items-center text-[#121212] text-xs">
+                    <div class="w-10 h-12 bg-white border border-[#E5E7EB] overflow-hidden flex-shrink-0 flex items-center justify-center p-0.5">
+                        <img class="w-full h-full object-contain" src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="flex-grow min-w-0">
+                        <h5 class="font-display text-xs uppercase italic truncate text-[#121212]">${item.name}</h5>
+                        <p class="text-[9px] text-neutral-400">${displaySize} x ${item.quantity}</p>
+                    </div>
+                    <span class="font-semibold text-xs text-neutral-800 flex-shrink-0">${formatRupiah(itemTotal)}</span>
+                </div>
+            `;
         });
 
         container.innerHTML = html;
+
+        const desktopHoverItemsEl = document.getElementById('desktop-hover-items');
+        const mobileDrawerItemsEl = document.getElementById('mobile-drawer-items');
+        if (desktopHoverItemsEl) desktopHoverItemsEl.innerHTML = compactHtml;
+        if (mobileDrawerItemsEl) mobileDrawerItemsEl.innerHTML = compactHtml;
+
         document.getElementById('summary-subtotal').textContent = formatRupiah(globalSubtotal);
         
         if (customShippingCost !== null) {
@@ -472,7 +721,8 @@
         let shipping = currentShippingCost !== null ? currentShippingCost : 0;
         const total = Math.max(0, globalSubtotal + shipping - globalDiscount);
         
-        document.getElementById('summary-shipping').textContent = currentShippingCost !== null ? (shipping === 0 ? "FREE" : formatRupiah(shipping)) : "Rp. 0";
+        const shippingStr = currentShippingCost !== null ? (shipping === 0 ? "FREE" : formatRupiah(shipping)) : "Rp 0";
+        document.getElementById('summary-shipping').textContent = shippingStr;
         
         // Render diskon kupon
         const couponNoteEl = document.getElementById('summary-coupon-note');
@@ -481,12 +731,59 @@
                 couponNoteEl.textContent = '- ' + formatRupiah(globalDiscount);
                 couponNoteEl.className = 'font-semibold text-green-600';
             } else {
-                couponNoteEl.textContent = 'Dihitung saat konfirmasi';
+                couponNoteEl.textContent = AppLocale === 'en' ? 'Calculated upon confirmation' : 'Dihitung saat konfirmasi';
                 couponNoteEl.className = '';
             }
         }
         
-        document.getElementById('summary-total').textContent = formatRupiah(total);
+        const formattedTotal = formatRupiah(total);
+        const formattedSubtotal = formatRupiah(globalSubtotal);
+
+        document.getElementById('summary-total').textContent = formattedTotal;
+        
+        const mobileTotalEl = document.getElementById('mobile-summary-total');
+        if (mobileTotalEl) mobileTotalEl.textContent = formattedTotal;
+
+        const desktopHoverTotal = document.getElementById('desktop-hover-total');
+        const desktopHoverSubtotal = document.getElementById('desktop-hover-subtotal');
+        const desktopHoverShipping = document.getElementById('desktop-hover-shipping');
+        if (desktopHoverTotal) desktopHoverTotal.textContent = formattedTotal;
+        if (desktopHoverSubtotal) desktopHoverSubtotal.textContent = formattedSubtotal;
+        if (desktopHoverShipping) desktopHoverShipping.textContent = shippingStr;
+
+        const mobileDrawerSubtotal = document.getElementById('mobile-drawer-subtotal');
+        const mobileDrawerShipping = document.getElementById('mobile-drawer-shipping');
+        if (mobileDrawerSubtotal) mobileDrawerSubtotal.textContent = formattedSubtotal;
+        if (mobileDrawerShipping) mobileDrawerShipping.textContent = shippingStr;
+
+        const desktopHoverPromoRow = document.getElementById('desktop-hover-promo-row');
+        const desktopHoverPromoDiscount = document.getElementById('desktop-hover-promo-discount');
+        const mobileDrawerPromoRow = document.getElementById('mobile-drawer-promo-row');
+        const mobileDrawerPromoDiscount = document.getElementById('mobile-drawer-promo-discount');
+
+        if (globalDiscount > 0) {
+            const formattedDiscount = '- ' + formatRupiah(globalDiscount);
+            if (desktopHoverPromoRow) {
+                desktopHoverPromoRow.classList.remove('hidden');
+                desktopHoverPromoRow.classList.add('flex');
+            }
+            if (desktopHoverPromoDiscount) desktopHoverPromoDiscount.textContent = formattedDiscount;
+
+            if (mobileDrawerPromoRow) {
+                mobileDrawerPromoRow.classList.remove('hidden');
+                mobileDrawerPromoRow.classList.add('flex');
+            }
+            if (mobileDrawerPromoDiscount) mobileDrawerPromoDiscount.textContent = formattedDiscount;
+        } else {
+            if (desktopHoverPromoRow) {
+                desktopHoverPromoRow.classList.add('hidden');
+                desktopHoverPromoRow.classList.remove('flex');
+            }
+            if (mobileDrawerPromoRow) {
+                mobileDrawerPromoRow.classList.add('hidden');
+                mobileDrawerPromoRow.classList.remove('flex');
+            }
+        }
     }
 
     function updateWhatsappLink() {
@@ -1312,11 +1609,162 @@
                 
                 document.getElementById('cart-data-input').value = JSON.stringify(cart);
 
+                // Intercept submit with summary modal if not confirmed yet
+                if (!window.isCheckoutSummaryConfirmed) {
+                    e.preventDefault();
+                    openSummaryModal();
+                    return;
+                }
+
                 // Hapus draft jika form berhasil disubmit
                 clearFormDraft();
             });
         }
 
+        // ─── Modal Ringkasan Pemesanan Sebelum Pembayaran ───
+        window.isCheckoutSummaryConfirmed = false;
+
+        window.openSummaryModal = function() {
+            const modal = document.getElementById('checkout-summary-modal');
+            if (!modal) return;
+
+            const firstName = document.getElementById('first-name')?.value || '';
+            const lastName = document.getElementById('last-name')?.value || '';
+            const phone = document.getElementById('phone')?.value || '';
+            const email = document.getElementById('email')?.value || '';
+            const address = document.getElementById('address')?.value || '';
+            const city = document.getElementById('city')?.value || '';
+            const postal = document.getElementById('postal-code')?.value || '';
+
+            document.getElementById('modal-recipient').textContent = `${firstName} ${lastName}`.trim() || 'Pelanggan';
+            const modalEmail = document.getElementById('modal-email');
+            if (modalEmail) modalEmail.textContent = email || '-';
+            const modalPhone = document.getElementById('modal-phone');
+            if (modalPhone) modalPhone.textContent = phone || '-';
+
+            const methodRadios = document.getElementsByName('delivery_method');
+            let deliveryMethod = 'shipping';
+            for (let radio of methodRadios) {
+                if (radio.checked) { deliveryMethod = radio.value; break; }
+            }
+
+            if (deliveryMethod === 'pickup') {
+                document.getElementById('modal-courier').textContent = 'Ambil di Toko (Local Pickup)';
+                document.getElementById('modal-address').textContent = 'Roastery Kutorejo, Tuban';
+            } else {
+                const courier = document.getElementById('courier')?.value || '';
+                const service = document.getElementById('shipping_service')?.value || '';
+                document.getElementById('modal-courier').textContent = `${courier.toUpperCase()} (${service.toUpperCase()})`;
+                document.getElementById('modal-address').textContent = `${address}, ${city} ${postal}`.trim();
+            }
+
+            const paymentRadios = document.getElementsByName('payment');
+            let paymentMethod = 'Bank Transfer';
+            for (let radio of paymentRadios) {
+                if (radio.checked) { paymentMethod = radio.value; break; }
+            }
+            document.getElementById('modal-payment').textContent = paymentMethod;
+
+            const cart = getCart();
+            const itemsListEl = document.getElementById('modal-items-list');
+            itemsListEl.innerHTML = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemSubtotal = item.price * item.quantity;
+                subtotal += itemSubtotal;
+                const itemEl = document.createElement('div');
+                itemEl.className = 'flex justify-between items-center text-xs py-1';
+                itemEl.innerHTML = `
+                    <div>
+                        <span class="font-bold text-neutral-900">${item.name}</span>
+                        <span class="text-neutral-500 ml-1">(${item.variant || '100gr'})</span>
+                        <span class="text-neutral-400 ml-1">x${item.quantity}</span>
+                    </div>
+                    <span class="font-bold text-neutral-900">${formatRupiah(itemSubtotal)}</span>
+                `;
+                itemsListEl.appendChild(itemEl);
+            });
+
+            document.getElementById('modal-subtotal').textContent = formatRupiah(subtotal);
+
+            const couponRow = document.getElementById('modal-coupon-row');
+            if (globalDiscount > 0) {
+                couponRow.classList.remove('hidden');
+                document.getElementById('modal-coupon-discount').textContent = '- ' + formatRupiah(globalDiscount);
+            } else {
+                couponRow.classList.add('hidden');
+            }
+
+            let shippingCost = 0;
+            if (deliveryMethod === 'shipping') {
+                shippingCost = parseInt(document.getElementById('shipping_cost')?.value || '0', 10);
+                document.getElementById('modal-shipping-cost').textContent = shippingCost > 0 ? formatRupiah(shippingCost) : 'Gratis / Standard';
+            } else {
+                document.getElementById('modal-shipping-cost').textContent = 'Gratis (Ambil di Toko)';
+            }
+
+            const totalPaid = Math.max(0, subtotal - globalDiscount + shippingCost);
+            document.getElementById('modal-total-paid').textContent = formatRupiah(totalPaid);
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            const card = modal.querySelector('div');
+            if (card) {
+                card.classList.remove('scale-95');
+                card.classList.add('scale-100');
+            }
+        };
+
+        window.closeSummaryModal = function() {
+            const modal = document.getElementById('checkout-summary-modal');
+            if (!modal) return;
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            const card = modal.querySelector('div');
+            if (card) {
+                card.classList.remove('scale-100');
+                card.classList.add('scale-95');
+            }
+        };
+
+        window.confirmSummaryAndSubmit = function() {
+            window.isCheckoutSummaryConfirmed = true;
+            closeSummaryModal();
+            const form = document.getElementById('checkout-form');
+            if (form) {
+                const cart = getCart();
+                const cartInput = document.getElementById('cart-data-input');
+                if (cartInput) {
+                    cartInput.value = JSON.stringify(cart);
+                }
+                clearFormDraft();
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                } else {
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    if (submitBtn) submitBtn.click();
+                    else form.submit();
+                }
+            }
+        };
+
+        window.triggerCheckoutFormSubmit = function() {
+            const form = document.getElementById('checkout-form');
+            if (form) {
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                } else {
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    if (submitBtn) submitBtn.click();
+                    else form.submit();
+                }
+            }
+        };
+
+        // Reset Biteship area search input on refresh so customer must re-select location for 100% accurate rates
+        const areaSearchEl = document.getElementById('area-search');
+        const biteshipAreaIdEl = document.getElementById('biteship-area-id');
+        if (areaSearchEl) areaSearchEl.value = '';
+        if (biteshipAreaIdEl) biteshipAreaIdEl.value = '';
 
     });
 </script>
