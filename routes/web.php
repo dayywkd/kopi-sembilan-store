@@ -101,3 +101,38 @@ Route::get('/test-resend-email', [HomeController::class, 'testResendEmail']);
 
 // Switch Language Route
 Route::get('/lang/{locale}', [HomeController::class, 'switchLanguage'])->name('lang.switch');
+
+// Storage Link & Upload Setup Helper
+Route::get('/fix-storage', function () {
+    $results = [];
+    $dirs = [
+        storage_path('app/public'),
+        storage_path('app/public/images'),
+        storage_path('app/public/images/products'),
+        storage_path('app/livewire-tmp'),
+        storage_path('framework/cache'),
+        storage_path('framework/sessions'),
+        storage_path('framework/views'),
+    ];
+    
+    foreach ($dirs as $dir) {
+        if (!file_exists($dir)) {
+            @mkdir($dir, 0775, true);
+            $results[] = "Created directory: " . $dir;
+        }
+    }
+    
+    try {
+        \Illuminate\Support\Facades\Artisan::call('storage:link');
+        $results[] = trim(\Illuminate\Support\Facades\Artisan::output());
+    } catch (\Throwable $e) {
+        $results[] = "Notice: " . $e->getMessage();
+    }
+    
+    return response()->json([
+        'status' => 'success',
+        'message' => 'Storage setup and symlink completed!',
+        'details' => $results
+    ]);
+});
+
