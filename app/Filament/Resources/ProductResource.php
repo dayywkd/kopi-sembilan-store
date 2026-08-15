@@ -92,7 +92,9 @@ class ProductResource extends Resource
                             ->maxLength(255),
                         Forms\Components\FileUpload::make('image_path')
                             ->image()
+                            ->disk('public')
                             ->directory('images/products')
+                            ->visibility('public')
                             ->label('Product Image')
                             ->maxSize(10240)
                             ->nullable(),
