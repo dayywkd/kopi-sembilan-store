@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /cart
 Disallow: /checkout
 
-Sitemap: https://kopi-sembilan-store-production.up.railway.app/sitemap.xml
+Sitemap: https://tokokopisembilan.com/sitemap.xml
