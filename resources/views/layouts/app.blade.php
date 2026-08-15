@@ -15,6 +15,11 @@
     @else
         <meta name="robots" content="index, follow">
     @endif
+
+    <!-- Favicon / Logo Icon -->
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo.jpg') }}">
+    <link rel="shortcut icon" href="{{ asset('images/logo.jpg') }}">
     <!-- OpenGraph / Facebook / WhatsApp -->
     @php
         $defaultMetaImage = secure_asset('images/hero_default.jpg');
