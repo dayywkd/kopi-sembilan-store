@@ -92,11 +92,13 @@ class ProductResource extends Resource
                             ->maxLength(255),
                         Forms\Components\FileUpload::make('image_path')
                             ->image()
+                            ->imageEditor()
                             ->disk('public')
                             ->directory('images/products')
                             ->visibility('public')
-                            ->label('Product Image')
+                            ->label('Product Image (Foto Utama Produk)')
                             ->maxSize(10240)
+                            ->columnSpanFull()
                             ->nullable(),
                         Forms\Components\Toggle::make('is_best_seller')
                             ->default(false),
