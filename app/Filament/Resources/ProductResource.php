@@ -80,7 +80,7 @@ class ProductResource extends Resource
                             ]),
 
                         // Section 2: Profil Kopi (01 / Coffee Profile)
-                        Forms\Components\Section::make('☕ Profil & Karakteristik Kopi (01 / Coffee Profile)')
+                        Forms\Components\Section::make('Profil & Karakteristik Kopi (01 / Coffee Profile)')
                             ->description('Spesifikasi roastery yang tampil pada accordion profil kopi di halaman produk')
                             ->schema([
                                 Forms\Components\Grid::make(2)
@@ -164,7 +164,7 @@ class ProductResource extends Resource
                             ]),
 
                         // Section 3: Catatan Rasa & Deskripsi
-                        Forms\Components\Section::make('🍒 Catatan & Profil Rasa (Sensory & Tasting Notes)')
+                        Forms\Components\Section::make('Catatan & Profil Rasa (Sensory & Tasting Notes)')
                             ->description('Catatan rasa singkat dan narasi profil rasa mendalam')
                             ->schema([
                                 Forms\Components\TextInput::make('sensory_notes')
@@ -179,7 +179,7 @@ class ProductResource extends Resource
                             ]),
 
                         // Section 4: Foto Produk
-                        Forms\Components\Section::make('📸 Foto & Galeri Produk')
+                        Forms\Components\Section::make('Foto & Galeri Produk')
                             ->description('Foto kemasan produk dan tampilan sisi lain')
                             ->schema([
                                 Forms\Components\FileUpload::make('image_path')
@@ -216,7 +216,7 @@ class ProductResource extends Resource
                 // Column 2: Sizes & Pricing
                 Forms\Components\Group::make()
                     ->schema([
-                        Forms\Components\Section::make('📦 Packaging Varian Size & Price')
+                        Forms\Components\Section::make('Packaging Varian Size & Price')
                             ->description('Daftar ukuran kemasan dan harga per varian')
                             ->schema([
                                 Forms\Components\Repeater::make('sizes')
