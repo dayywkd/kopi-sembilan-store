@@ -103,6 +103,20 @@ Route::get('/test-resend-email', [HomeController::class, 'testResendEmail']);
 Route::get('/lang/{locale}', [HomeController::class, 'switchLanguage'])->name('lang.switch');
 
 // Dynamic XML Sitemap for Google Search Indexing
+Route::get('/favicon.ico', function () {
+    $path = public_path('images/logo.jpg');
+    if (!file_exists($path)) {
+        $path = public_path('favicon.ico');
+    }
+    if (file_exists($path) && filesize($path) > 0) {
+        $mime = mime_content_type($path) ?: 'image/x-icon';
+        return response()->file($path, [
+            'Content-Type' => $mime,
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
+    }
+    abort(404);
+});
 Route::get('/sitemap.xml', function () {
     $products = \App\Models\Product::where('status', 'AVAILABLE')->latest()->get();
     $categories = \App\Models\Category::all();
