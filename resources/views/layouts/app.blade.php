@@ -51,111 +51,111 @@
     <meta name="twitter:description" content="@yield('meta_description', 'Toko Kopi Sembilan menyediakan biji kopi pilihan (specialty coffee) berkualitas tinggi.')">
     <!-- Google Sitelinks & Structured Data Schema (JSON-LD) -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://tokokopisembilan.com/#website",
-          "url": "https://tokokopisembilan.com",
-          "name": "Toko Kopi Sembilan",
-          "description": "Specialty Coffee Roastery in Tuban offering premium single origin and signature blend coffee beans.",
-          "inLanguage": "id-ID",
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://tokokopisembilan.com/shop?search={search_term_string}",
-            "query-input": "required name=search_term_string"
-          }
-        },
-        {
-          "@type": "CafeOrCoffeeShop",
-          "@id": "https://tokokopisembilan.com/#store",
-          "name": "Toko Kopi Sembilan",
-          "image": "https://tokokopisembilan.com/images/logo.jpg",
-          "url": "https://tokokopisembilan.com",
-          "telephone": "+628132869806",
-          "priceRange": "Rp 70.000 - Rp 150.000",
-          "servesCuisine": "Specialty Coffee",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Jl. Pemuda Kutorejo Gg. II No.230",
-            "addressLocality": "Tuban",
-            "addressRegion": "Jawa Timur",
-            "postalCode": "62311",
-            "addressCountry": "ID"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": -6.8972,
-            "longitude": 112.0645
-          },
-          "openingHoursSpecification": [
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"],
-              "opens": "10:00",
-              "closes": "23:00"
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Friday"],
-              "opens": "14:00",
-              "closes": "23:00"
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Saturday", "Sunday"],
-              "opens": "07:00",
-              "closes": "23:00"
-            }
+    {!! json_encode([
+      '@context' => 'https://schema.org',
+      '@graph' => [
+        [
+          '@type' => 'WebSite',
+          '@id' => 'https://tokokopisembilan.com/#website',
+          'url' => 'https://tokokopisembilan.com',
+          'name' => 'Toko Kopi Sembilan',
+          'description' => 'Specialty Coffee Roastery in Tuban offering premium single origin and signature blend coffee beans.',
+          'inLanguage' => 'id-ID',
+          'potentialAction' => [
+            '@type' => 'SearchAction',
+            'target' => 'https://tokokopisembilan.com/shop?search={search_term_string}',
+            'query-input' => 'required name=search_term_string'
+          ]
+        ],
+        [
+          '@type' => 'CafeOrCoffeeShop',
+          '@id' => 'https://tokokopisembilan.com/#store',
+          'name' => 'Toko Kopi Sembilan',
+          'image' => 'https://tokokopisembilan.com/images/logo.jpg',
+          'url' => 'https://tokokopisembilan.com',
+          'telephone' => '+628132869806',
+          'priceRange' => 'Rp 70.000 - Rp 150.000',
+          'servesCuisine' => 'Specialty Coffee',
+          'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => 'Jl. Pemuda Kutorejo Gg. II No.230',
+            'addressLocality' => 'Tuban',
+            'addressRegion' => 'Jawa Timur',
+            'postalCode' => '62311',
+            'addressCountry' => 'ID'
           ],
-          "sameAs": [
-            "https://www.instagram.com/tokokopisembilan",
-            "https://www.tiktok.com/@tokokopisembilan"
+          'geo' => [
+            '@type' => 'GeoCoordinates',
+            'latitude' => -6.8972,
+            'longitude' => 112.0645
+          ],
+          'openingHoursSpecification' => [
+            [
+              '@type' => 'OpeningHoursSpecification',
+              'dayOfWeek' => ['Tuesday', 'Wednesday', 'Thursday'],
+              'opens' => '10:00',
+              'closes' => '23:00'
+            ],
+            [
+              '@type' => 'OpeningHoursSpecification',
+              'dayOfWeek' => ['Friday'],
+              'opens' => '14:00',
+              'closes' => '23:00'
+            ],
+            [
+              '@type' => 'OpeningHoursSpecification',
+              'dayOfWeek' => ['Saturday', 'Sunday'],
+              'opens' => '07:00',
+              'closes' => '23:00'
+            ]
+          ],
+          'sameAs' => [
+            'https://www.instagram.com/tokokopisembilan',
+            'https://www.tiktok.com/@tokokopisembilan'
           ]
-        },
-        {
-          "@type": "ItemList",
-          "itemListElement": [
-            {
-              "@type": "SiteNavigationElement",
-              "position": 1,
-              "name": "Shop Coffee",
-              "description": "Jelajahi pilihan biji kopi specialty fresh roasted weekly",
-              "url": "https://tokokopisembilan.com/shop"
-            },
-            {
-              "@type": "SiteNavigationElement",
-              "position": 2,
-              "name": "Wholesale Coffee",
-              "description": "Suplai biji kopi sangrai untuk cafe, resto, dan kantor",
-              "url": "https://tokokopisembilan.com/wholesale"
-            },
-            {
-              "@type": "SiteNavigationElement",
-              "position": 3,
-              "name": "About Us",
-              "description": "Cerita dan filosofi sangrai Toko Kopi Sembilan di Tuban",
-              "url": "https://tokokopisembilan.com/about"
-            },
-            {
-              "@type": "SiteNavigationElement",
-              "position": 4,
-              "name": "FAQ",
-              "description": "Pertanyaan yang sering diajukan seputar produk dan pengiriman",
-              "url": "https://tokokopisembilan.com/faq"
-            },
-            {
-              "@type": "SiteNavigationElement",
-              "position": 5,
-              "name": "Reviews",
-              "description": "Ulasan pengalaman dari pelanggan Toko Kopi Sembilan",
-              "url": "https://tokokopisembilan.com/reviews"
-            }
+        ],
+        [
+          '@type' => 'ItemList',
+          'itemListElement' => [
+            [
+              '@type' => 'SiteNavigationElement',
+              'position' => 1,
+              'name' => 'Shop Coffee',
+              'description' => 'Jelajahi pilihan biji kopi specialty fresh roasted weekly',
+              'url' => 'https://tokokopisembilan.com/shop'
+            ],
+            [
+              '@type' => 'SiteNavigationElement',
+              'position' => 2,
+              'name' => 'Wholesale Coffee',
+              'description' => 'Suplai biji kopi sangrai untuk cafe, resto, dan kantor',
+              'url' => 'https://tokokopisembilan.com/wholesale'
+            ],
+            [
+              '@type' => 'SiteNavigationElement',
+              'position' => 3,
+              'name' => 'About Us',
+              'description' => 'Cerita dan filosofi sangrai Toko Kopi Sembilan di Tuban',
+              'url' => 'https://tokokopisembilan.com/about'
+            ],
+            [
+              '@type' => 'SiteNavigationElement',
+              'position' => 4,
+              'name' => 'FAQ',
+              'description' => 'Pertanyaan yang sering diajukan seputar produk dan pengiriman',
+              'url' => 'https://tokokopisembilan.com/faq'
+            ],
+            [
+              '@type' => 'SiteNavigationElement',
+              'position' => 5,
+              'name' => 'Reviews',
+              'description' => 'Ulasan pengalaman dari pelanggan Toko Kopi Sembilan',
+              'url' => 'https://tokokopisembilan.com/reviews'
+            ]
           ]
-        }
+        ]
       ]
-    }
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
     </script>
     
     <!-- DNS Preconnect -->
