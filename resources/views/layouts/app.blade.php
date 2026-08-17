@@ -16,10 +16,13 @@
         <meta name="robots" content="index, follow">
     @endif
 
-    <!-- Favicon / Logo Icon -->
+    <!-- Favicon / Logo Icon (Google Search Snippet & Device Optimized) -->
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/logo.png') }}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('images/logo-96.png') }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('images/logo-48.png') }}">
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo.jpg') }}">
-    <link rel="shortcut icon" href="{{ asset('images/logo.jpg') }}">
+    <link rel="apple-touch-icon" sizes="192x192" href="{{ asset('images/logo.png') }}">
+    <link rel="shortcut icon" href="{{ asset('images/logo.png') }}">
     <!-- OpenGraph / Facebook / WhatsApp -->
     @php
         $defaultMetaImage = secure_asset('images/hero_default.jpg');
