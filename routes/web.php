@@ -128,10 +128,11 @@ Route::get('/sitemap.xml', function () {
     $staticPages = [
         ['url' => url('/'), 'priority' => '1.0', 'changefreq' => 'daily'],
         ['url' => url('/shop'), 'priority' => '0.9', 'changefreq' => 'daily'],
-        ['url' => url('/wholesale'), 'priority' => '0.8', 'changefreq' => 'weekly'],
-        ['url' => url('/privacy-policy'), 'priority' => '0.3', 'changefreq' => 'monthly'],
-        ['url' => url('/terms-and-conditions'), 'priority' => '0.3', 'changefreq' => 'monthly'],
-        ['url' => url('/refund-policy'), 'priority' => '0.3', 'changefreq' => 'monthly'],
+        ['url' => url('/about'), 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['url' => url('/wholesale'), 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['url' => url('/privacy-policy'), 'priority' => '0.2', 'changefreq' => 'monthly'],
+        ['url' => url('/terms-and-conditions'), 'priority' => '0.2', 'changefreq' => 'monthly'],
+        ['url' => url('/refund-policy'), 'priority' => '0.2', 'changefreq' => 'monthly'],
     ];
 
     foreach ($staticPages as $page) {
