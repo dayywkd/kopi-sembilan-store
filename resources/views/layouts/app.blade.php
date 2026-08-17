@@ -123,37 +123,23 @@
             [
               '@type' => 'SiteNavigationElement',
               'position' => 1,
-              'name' => 'Shop Coffee',
-              'description' => 'Jelajahi pilihan biji kopi specialty fresh roasted weekly',
+              'name' => 'Shop',
+              'description' => 'Explore our seasonal lineup of single origin and signature blend coffee beans fresh roasted weekly.',
               'url' => 'https://tokokopisembilan.com/shop'
             ],
             [
               '@type' => 'SiteNavigationElement',
               'position' => 2,
-              'name' => 'Wholesale Coffee',
-              'description' => 'Suplai biji kopi sangrai untuk cafe, resto, dan kantor',
-              'url' => 'https://tokokopisembilan.com/wholesale'
-            ],
-            [
-              '@type' => 'SiteNavigationElement',
-              'position' => 3,
-              'name' => 'About Us',
-              'description' => 'Cerita dan filosofi sangrai Toko Kopi Sembilan di Tuban',
+              'name' => 'About',
+              'description' => 'Our craft roastery story, SCA standards, and coffee tasting room based in Tuban, East Java.',
               'url' => 'https://tokokopisembilan.com/about'
             ],
             [
               '@type' => 'SiteNavigationElement',
-              'position' => 4,
-              'name' => 'FAQ',
-              'description' => 'Pertanyaan yang sering diajukan seputar produk dan pengiriman',
-              'url' => 'https://tokokopisembilan.com/faq'
-            ],
-            [
-              '@type' => 'SiteNavigationElement',
-              'position' => 5,
-              'name' => 'Reviews',
-              'description' => 'Ulasan pengalaman dari pelanggan Toko Kopi Sembilan',
-              'url' => 'https://tokokopisembilan.com/reviews'
+              'position' => 3,
+              'name' => 'Wholesale',
+              'description' => 'Wholesale roasted coffee bean supply and B2B partnership programs for cafes, restaurants, and hotels.',
+              'url' => 'https://tokokopisembilan.com/wholesale'
             ]
           ]
         ]
