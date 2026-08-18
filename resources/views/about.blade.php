@@ -64,53 +64,78 @@
     </div>
 </section>
 
-<!-- Our Story Section (Revealed) -->
-<section class="bg-white py-24 border-b border-neutral-100 reveal">
-    <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-5 space-y-6">
-                <p class="label-tiny text-neutral-400">{{ __trans('01 / Asal Mula', '01 / The Origin') }}</p>
-                <h2 class="text-3xl md:text-4xl font-display font-bold text-[#121212] italic leading-tight">{{ __trans('Bagaimana Semuanya Dimulai', 'How It All Began') }}</h2>
-                <p class="text-sm text-neutral-500 leading-relaxed font-light">
-                    {{ __trans('Toko Kopi Sembilan berdiri tahun 2024 di Kutorejo, Tuban. Kami bekerja sama dengan petani lokal untuk menyangrai biji kopi micro-lot pilihan dalam jumlah terbatas.', 'Toko Kopi Sembilan was founded in 2024 in Kutorejo, Tuban. We work with local farmers to roast selected micro-lot coffee beans in limited batches.') }}
-                </p>
+<!-- Our Story Section (Revealed - 01 / THE ORIGIN) -->
+<section class="bg-white py-20 md:py-28 border-b border-neutral-100 reveal">
+    <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-12">
+        <!-- Section Header -->
+        <div class="max-w-2xl space-y-3">
+            <p class="label-tiny text-neutral-400">{{ __trans('01 / Asal Mula', '01 / The Origin') }}</p>
+            <h2 class="text-3xl md:text-5xl font-display font-bold text-[#121212] italic leading-tight tracking-tight">
+                {{ __trans('Kenapa "Sembilan"?', 'Why "Sembilan"?') }}
+            </h2>
+        </div>
+
+        <!-- Comparison Photos Grid (Side-by-Side) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+            <!-- Left Photo: How It Started -->
+            <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100 border border-neutral-200/80 shadow-sm">
+                <img alt="Gerobak Seduh 9PM Street Coffee Tuban" 
+                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out" 
+                     src="{{ asset('images/origin_9pm_cart.jpg') }}" 
+                     loading="lazy" 
+                     decoding="async"/>
             </div>
-            <!-- Menggunakan Foto Area Bar Kopi & Roaster Asli User -->
-            <div class="lg:col-span-7 aspect-[16/10] overflow-hidden bg-neutral-100 border border-neutral-200 shadow-sm">
-                <img alt="heritage_roastery_bar" class="w-full h-full object-cover" src="{{ asset('images/about_2.webp') }}" loading="lazy" decoding="async"/>
+
+            <!-- Right Photo: How It's Going -->
+            <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100 border border-neutral-200/80 shadow-sm">
+                <img alt="Ruang Sangrai & Coffee Lab Kutorejo Tuban" 
+                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out" 
+                     src="{{ asset('images/about_2.webp') }}" 
+                     loading="lazy" 
+                     decoding="async"/>
             </div>
+        </div>
+
+        <!-- Narrative Storytelling (1 Professional Unified Paragraph - Centered & Justified) -->
+        <div class="max-w-3xl mx-auto pt-6 border-t border-neutral-100">
+            <p class="text-sm md:text-[15px] text-neutral-600 font-light leading-relaxed text-justify">
+                {!! __trans(
+                    'Nama Toko Kopi Sembilan berakar dari jam operasional kedai pertama kami yang bermula dari gerobak sederhana di pinggir jalan dan baru mulai menyeduh tepat pukul 9 malam. Dari pengalaman menyeduh setiap malam itulah kami mendalami karakter rasa kopi, mengasah presisi teknik seduh, serta memahami apa yang benar-benar dicari oleh para penikmat kopi. Kini, langkah tersebut telah berkembang menjadi ruang sangrai (<em>roastery</em>) di Kutorejo, Tuban, dengan fokus menyangrai biji kopi pilihan berstandar SCA, di mana nama <strong>Toko Kopi Sembilan</strong> tetap kami pertahankan sebagai identitas sekaligus pengingat dari mana langkah pertama kami dimulai.',
+                    'The name Toko Kopi Sembilan originates from the opening hours of our very first setup, a modest roadside coffee cart that began brewing right at 9:00 PM. Brewing night after night became our foundation in understanding coffee flavor profiles, honing brew precision, and connecting directly with what coffee enthusiasts truly appreciate. Today, that journey has evolved into a dedicated roastery in Kutorejo, Tuban, focused on roasting curated beans to SCA standards, while preserving the name <strong>Toko Kopi Sembilan</strong> as our core identity and a lasting reminder of where our first step began.'
+                ) !!}
+            </p>
         </div>
     </div>
 </section>
 
-<!-- The Values Section (Revealed) -->
-<section class="relative py-24 border-b border-neutral-900 reveal overflow-hidden" style="background-image: url('{{ asset('images/roasting_bg.webp') }}'); background-size: cover; background-position: center; background-attachment: fixed;">
+<!-- The Values Section (Revealed - Background Image with Frosted Cards) -->
+<section class="relative py-24 border-b border-neutral-900 reveal overflow-hidden" style="background-image: url('{{ asset('images/pillars_bg.jpg') }}'); background-size: cover; background-position: center; background-attachment: fixed;">
     <!-- Dark/Warm Overlay -->
     <div class="absolute inset-0 bg-[#121212]/85 z-0"></div>
     
-    <div class="relative px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto z-10">
-        <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <p class="label-tiny text-neutral-400">{{ __trans('02 / Pilar Utama', '02 / Core Pillars') }}</p>
+    <div class="relative px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto z-10 space-y-16">
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+            <p class="label-tiny text-neutral-400">{{ __trans('02 / Pilar Mutu', '02 / Quality Pillars') }}</p>
             <h2 class="text-3xl md:text-4xl font-display font-bold text-white italic">{{ __trans('Pilar Toko Kopi Sembilan', 'Pillars of Sembilan Coffee') }}</h2>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div class="bg-white/5 backdrop-blur-md p-8 border border-white/10 space-y-4 hover:scale-[1.03] transition-transform duration-500 shadow-xl group">
-                <h3 class="text-lg font-bold text-white group-hover:text-neutral-300 transition-colors">{{ __trans('Sourcing Terpilih', 'Selected Sourcing') }}</h3>
+                <h3 class="text-lg font-bold text-white group-hover:text-neutral-300 transition-colors">{{ __trans('Kurasi Biji Pilihan', 'Selected Beans') }}</h3>
                 <p class="text-xs text-neutral-300 leading-relaxed font-light">
-                    {{ __trans('Kopi kami berasal dari petani lokal pilihan. Setiap lot biji diseleksi sebelum disangrai.', 'Our coffee comes from selected local farmers. Every lot of beans is sorted before roasting.') }}
+                    {{ __trans('Biji kopi disortir manual sebelum masuk mesin sangrai untuk memastikan hanya biji berkualitas baik yang diolah.', 'Green coffee beans are sorted by hand before roasting to ensure only clean and defect-free lots are processed.') }}
                 </p>
             </div>
             <div class="bg-white/5 backdrop-blur-md p-8 border border-white/10 space-y-4 hover:scale-[1.03] transition-transform duration-500 shadow-xl group">
-                <h3 class="text-lg font-bold text-white group-hover:text-neutral-300 transition-colors">{{ __trans('Standar SCA Certified', 'SCA Certified Standards') }}</h3>
+                <h3 class="text-lg font-bold text-white group-hover:text-neutral-300 transition-colors">{{ __trans('Standar Sangrai SCA', 'SCA Roasting Standards') }}</h3>
                 <p class="text-xs text-neutral-300 leading-relaxed font-light">
-                    {{ __trans('Setiap profil sangrai kami dievaluasi oleh Q-Grader dengan standar SCA.', 'Every roast profile is evaluated by a Q-Grader to SCA standards.') }}
+                    {{ __trans('Profil sangrai dipantau dengan kontrol suhu ketat untuk memunculkan karakter rasa asli kopi sesuai acuan SCA.', 'Roast profiles are tracked with strict temperature control to unlock the natural flavor notes to SCA standards.') }}
                 </p>
             </div>
             <div class="bg-white/5 backdrop-blur-md p-8 border border-white/10 space-y-4 hover:scale-[1.03] transition-transform duration-500 shadow-xl group">
-                <h3 class="text-lg font-bold text-white group-hover:text-neutral-300 transition-colors">{{ __trans('Kemurnian Rasa', 'Purity of Flavor') }}</h3>
+                <h3 class="text-lg font-bold text-white group-hover:text-neutral-300 transition-colors">{{ __trans('Kemurnian Rasa', 'Natural Flavor') }}</h3>
                 <p class="text-xs text-neutral-300 leading-relaxed font-light">
-                    {{ __trans('Tidak ada perasa buatan. Rasa yang Anda dapat adalah rasa asli biji kopi dari daerah asalnya.', 'No artificial flavorings. The taste you get is the natural flavor of the coffee from its origin region.') }}
+                    {{ __trans('Murni 100% kopi tanpa bahan perasa buatan atau campuran esens, menjaga rasa otentik dari daerah asalnya.', '100% pure coffee with zero artificial flavorings or additives, preserving the authentic taste of each origin.') }}
                 </p>
             </div>
         </div>
@@ -129,21 +154,21 @@
         </div>
         
         <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-            {{-- Foto 1: Sertifikat Rak Kopi --}}
+            {{-- Foto 1: Hasil Sangrai Biji Kopi --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
-                <img src="{{ asset('images/about_1.webp') }}" alt="{{ __trans('Sertifikat SCA Certified', 'SCA Certified Certificate') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
+                <img src="{{ asset('images/beans_product_result.webp') }}" alt="{{ __trans('Hasil Sangrai Biji Kopi Specialty', 'Specialty Roasted Coffee Beans') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
-            {{-- Foto 2: Bar & Roaster --}}
+            {{-- Foto 2: Suasana Ambience Kedai --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
-                <img src="{{ asset('images/about_2.webp') }}" alt="{{ __trans('Mesin Roaster & Bar', 'Roaster Machine & Bar') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
+                <img src="{{ asset('images/ambience.webp') }}" alt="{{ __trans('Suasana Kedai & Bar Seduh', 'Store & Brew Bar Ambience') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
-            {{-- Foto 3: Wide View Bar --}}
+            {{-- Foto 3: Sertifikat SCA --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
-                <img src="{{ asset('images/about_3.webp') }}" alt="{{ __trans('Sudut Luas Bar Kopi Sembilan', 'Wide View of Sembilan Coffee Bar') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
+                <img src="{{ asset('images/certif.webp') }}" alt="{{ __trans('Sertifikat Standar Mutu SCA', 'SCA Quality Standard Certificate') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
-            {{-- Foto 4: Luar Kedai Halaman Kerikil --}}
+            {{-- Foto 4: Area Bersantai Outdoor --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
-                <img src="{{ asset('images/about_4.webp') }}" alt="{{ __trans('Tampak Depan Kedai', 'Store Front View') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
+                <img src="{{ asset('images/outdoor.webp') }}" alt="{{ __trans('Area Bersantai Outdoor Kedai', 'Outdoor Relaxation Space') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
             {{-- Foto 5: Tempat Duduk Outdoor --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[16/9] lg:aspect-[3/4] col-span-2 lg:col-span-1 group bg-neutral-50">
