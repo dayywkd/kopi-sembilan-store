@@ -334,40 +334,40 @@
 <section class="bg-neutral-50 py-28 lg:py-36 border-b border-neutral-200 reveal-item">
     <div class="max-w-7xl mx-auto px-6 sm:px-12">
         <div class="text-center max-w-2xl mx-auto mb-20">
-            <span class="label-tiny text-neutral-400 block mb-2">{{ __trans('METODE & TAHAPAN', 'METHOD & STAGES') }}</span>
+            <span class="label-tiny text-neutral-400 block mb-2">{{ __trans('METODE & TAHAPAN', 'ROASTING PROCESS') }}</span>
             <h2 class="text-3xl sm:text-4xl font-display font-bold text-[#121212] italic">
-                {{ __trans('Seni Roasting Presisi.', 'The Art of Precision Roasting.') }}
+                {{ __trans('Tahapan Sangrai Kopi Kami.', 'Our Roasting Process.') }}
             </h2>
             <p class="text-xs text-neutral-500 font-light mt-3 leading-relaxed">
-                {{ __trans('3 langkah kontrol kualitas kami: sortasi biji mentah, pemantauan kurva sangrai, dan tes cupping.', '3 quality control steps: green bean sorting, roast curve monitoring, and cupping evaluation.') }}
+                {{ __trans('3 langkah kendali mutu: sortir biji mentah, kontrol suhu sangrai, dan uji seduh cupping.', '3 quality control steps: green bean sorting, roast profile monitoring, and cupping evaluation.') }}
             </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Step 1 -->
             <div class="bg-white p-8 border border-neutral-200 space-y-4 reveal-item delay-1">
-                <span class="text-xs font-mono font-bold text-neutral-400">01 / {{ __trans('KURASI & SORTASI', 'CURATION & SORTING') }}</span>
-                <h3 class="text-xl font-bold text-[#121212]">{{ __trans('Seleksi Green Beans', 'Green Beans Selection') }}</h3>
+                <span class="text-xs font-mono font-bold text-neutral-400">01 / {{ __trans('SORTASI BIJI', 'BEAN SORTING') }}</span>
+                <h3 class="text-xl font-bold text-[#121212]">{{ __trans('Pemilahan Biji Mentah', 'Green Bean Hand-Sorting') }}</h3>
                 <p class="text-xs text-neutral-600 leading-relaxed font-light">
-                    {{ __trans('Memilih varietas biji kopi terbaik dari petani lokal Nusantara dengan mengukur kadar air dan menyeleksi fisik biji kopi secara manual.', 'Selecting fine bean varieties from local farmers by testing moisture content and hand-sorting defect beans.') }}
+                    {{ __trans('Biji kopi mentah dipilah manual dengan tangan untuk membuang biji cacat, pecah, atau berlubang sebelum masuk mesin sangrai.', 'Green coffee beans are sorted by hand to remove defects, broken beans, and impurities before entering the roaster.') }}
                 </p>
             </div>
 
             <!-- Step 2 -->
             <div class="bg-white p-8 border border-neutral-200 space-y-4 reveal-item delay-2">
-                <span class="text-xs font-mono font-bold text-neutral-400">02 / {{ __trans('PRESISI ROASTING', 'ROASTING PRECISION') }}</span>
-                <h3 class="text-xl font-bold text-[#121212]">{{ __trans('Development Terukur', 'Measured Development') }}</h3>
+                <span class="text-xs font-mono font-bold text-neutral-400">02 / {{ __trans('PROSES SANGRAI', 'ROASTING PROCESS') }}</span>
+                <h3 class="text-xl font-bold text-[#121212]">{{ __trans('Kontrol Profil Sangrai', 'Roast Profile Control') }}</h3>
                 <p class="text-xs text-neutral-600 leading-relaxed font-light">
-                    {{ __trans('Memanggang biji kopi dengan curve profile digital yang dipantau ketat untuk mempertahankan karakter rasa alami terroir kopi.', 'Roasting beans with monitored digital curve profiles to retain natural terroir flavor characteristics.') }}
+                    {{ __trans('Suhu dan waktu pemanggangan dipantau ketat untuk mengeluarkan karakter rasa alami, aroma manis, dan tingkat kematangan yang merata.', 'Temperature and roast time are monitored to develop balanced sweetness, natural aromas, and even bean development.') }}
                 </p>
             </div>
 
             <!-- Step 3 -->
             <div class="bg-white p-8 border border-neutral-200 space-y-4 reveal-item delay-3">
-                <span class="text-xs font-mono font-bold text-neutral-400">03 / {{ __trans('CUPPING & QUALITY CONTROL', 'CUPPING & QUALITY CONTROL') }}</span>
-                <h3 class="text-xl font-bold text-[#121212]">{{ __trans('Uji Cita Rasa SCA', 'SCA Flavor Cupping') }}</h3>
+                <span class="text-xs font-mono font-bold text-neutral-400">03 / {{ __trans('KENDALI MUTU', 'QUALITY CONTROL') }}</span>
+                <h3 class="text-xl font-bold text-[#121212]">{{ __trans('Uji Rasa Cupping Internal', 'In-House Cupping QC') }}</h3>
                 <p class="text-xs text-neutral-600 leading-relaxed font-light">
-                    {{ __trans('Setiap batch diuji melalui metode cupping independen oleh Q-Grader untuk memastikan keseimbangan keasaman, keharuman, dan kerapian body.', 'Every batch is evaluated via independent Q-Grader cupping to ensure balanced acidity, aroma, and clean body.') }}
+                    {{ __trans('Setiap batch sangrai diseduh dan diuji rasa (cupping) dengan standar SCA sebelum dikemas atau disajikan di bar kopi.', 'Every roast batch is cupped and tasted to SCA standards before packaging and serving at the coffee bar.') }}
                 </p>
             </div>
         </div>
