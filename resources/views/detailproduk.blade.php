@@ -128,15 +128,17 @@
                         <span id="product-price-display" class="font-headline-md text-2xl font-display font-semibold text-[#121212]">
                             Rp {{ number_format($product->price, 0, ',', '.') }}
                         </span>
-                        <a href="#reviews-section" class="flex items-center gap-1.5 hover:opacity-80 transition-opacity">
-                            <div class="flex text-brand-accent">
-                                @php $rating = round($product->average_rating); @endphp
-                                @for ($i = 1; $i <= 5; $i++)
-                                    <span class="material-symbols-outlined text-[14px] {{ $i <= $rating ? 'text-brand-accent' : 'text-neutral-300' }}" style="font-variation-settings: 'FILL' {{ $i <= $rating ? 1 : 0 }}, 'wght' 200, 'GRAD' 0, 'opsz' 24">star</span>
-                                @endfor
-                            </div>
-                            <span class="text-xs text-neutral-500 font-sans">({{ $product->reviews_count }})</span>
-                        </a>
+                        @if($product->reviews_count > 0 && $product->average_rating > 0)
+                            <a href="#reviews-section" class="flex items-center gap-1.5 hover:opacity-80 transition-opacity">
+                                <div class="flex text-brand-accent">
+                                    @php $rating = round($product->average_rating); @endphp
+                                    @for ($i = 1; $i <= 5; $i++)
+                                        <span class="material-symbols-outlined text-[14px] {{ $i <= $rating ? 'text-brand-accent' : 'text-neutral-300' }}" style="font-variation-settings: 'FILL' {{ $i <= $rating ? 1 : 0 }}, 'wght' 200, 'GRAD' 0, 'opsz' 24">star</span>
+                                    @endfor
+                                </div>
+                                <span class="text-xs text-neutral-500 font-sans">({{ $product->reviews_count }})</span>
+                            </a>
+                        @endif
                     </div>
                 </div>
 
