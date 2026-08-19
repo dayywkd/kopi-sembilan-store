@@ -166,9 +166,9 @@
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
                 <img src="{{ asset('images/certif.webp') }}" alt="{{ __trans('Sertifikat Standar Mutu SCA', 'SCA Quality Standard Certificate') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
-            {{-- Foto 4: Area Bersantai Outdoor --}}
+            {{-- Foto 4: Tampak Depan Kedai --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
-                <img src="{{ asset('images/outdoor.webp') }}" alt="{{ __trans('Area Bersantai Outdoor Kedai', 'Outdoor Relaxation Space') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
+                <img src="{{ asset('images/storefront.jpg') }}" alt="{{ __trans('Tampak Depan Kedai Toko Kopi Sembilan', 'Store Front View of Toko Kopi Sembilan') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
             {{-- Foto 5: Tempat Duduk Outdoor --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[16/9] lg:aspect-[3/4] col-span-2 lg:col-span-1 group bg-neutral-50">
