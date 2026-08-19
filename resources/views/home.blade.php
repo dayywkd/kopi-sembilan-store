@@ -218,25 +218,25 @@
         <p class="label-tiny text-neutral-400">{{ __trans('MANIFESTO TOKO KOPI SEMBILAN', 'TOKO KOPI SEMBILAN MANIFESTO') }}</p>
         
         <h2 class="editorial-quote font-display italic font-normal text-white max-w-4xl mx-auto leading-tight reveal-item delay-1">
-            "{{ __trans('Disangrai di Tuban dengan standar cupping SCA di atas 88 poin. 100% bebas perasa buatan.', 'Roasted in Tuban to SCA cupping standards above 88 points. 100% free of artificial flavoring.') }}"
+            "{{ __trans('Disangrai di Tuban oleh roaster bersertifikasi SCA. 100% kopi murni tanpa perasa buatan.', 'Roasted in Tuban by an SCA-certified roaster. 100% pure coffee with no artificial flavoring.') }}"
         </h2>
         
         <!-- Stats Grid with Fine Borders & Staggered Scroll Animation -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 border-t border-neutral-800 text-left">
             <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-2">
-                <p class="text-4xl font-display font-bold text-white">88+ SCA</p>
-                <p class="label-tiny text-neutral-400">{{ __trans('STANDAR SKOR SPESIALTI', 'SPECIALTY SCORE STANDARD') }}</p>
-                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Seluruh biji kopi kami dikurasi dengan kriteria penilaian SCA di atas 88 poin.', 'All our coffee beans are curated with SCA cupping scores above 88 points.') }}</p>
+                <p class="text-3xl lg:text-4xl font-display font-bold text-white">SCA CERTIFIED</p>
+                <p class="label-tiny text-neutral-400">{{ __trans('STANDAR SANGRAI RESMI', 'OFFICIAL ROASTING STANDARD') }}</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Proses sangrai dipandu kompetensi resmi Specialty Coffee Association.', 'Roasting process is guided by official Specialty Coffee Association certification.') }}</p>
             </div>
             <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-3">
-                <p class="text-4xl font-display font-bold text-white">100% FRESH</p>
-                <p class="label-tiny text-neutral-400">{{ __trans('DISANGRAI SETIAP MINGGU', 'FRESH ROASTED WEEKLY') }}</p>
-                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Biji kopi disangrai berkala untuk menjaga rasa dan kesegaran terbaik.', 'Beans are roasted in fresh batches to ensure optimal flavor and freshness.') }}</p>
+                <p class="text-3xl lg:text-4xl font-display font-bold text-white">100% FRESH</p>
+                <p class="label-tiny text-neutral-400">{{ __trans('DISANGRAI BERKALA', 'SMALL-BATCH ROASTED') }}</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Biji kopi disangrai dalam jumlah terbatas agar selalu segar saat diseduh.', 'Coffee beans are roasted in small batches to ensure fresh flavor in every brew.') }}</p>
             </div>
             <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-4">
-                <p class="text-4xl font-display font-bold text-white">{{ __trans('0% ARTIFISIAL', '0% ARTIFICIAL') }}</p>
+                <p class="text-3xl lg:text-4xl font-display font-bold text-white">{{ __trans('0% ARTIFISIAL', '0% ARTIFICIAL') }}</p>
                 <p class="label-tiny text-neutral-400">{{ __trans('100% KOPI MURNI', '100% PURE COFFEE') }}</p>
-                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Tanpa bahan kimia atau perasa sintetis.', 'No chemicals or synthetic flavorings.') }}</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Murni biji kopi tanpa bahan kimia, pewarna, atau campuran perasa buatan.', 'Pure coffee beans with no chemicals, colorings, or artificial additives.') }}</p>
             </div>
         </div>
     </div>
