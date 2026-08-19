@@ -166,13 +166,13 @@
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
                 <img src="{{ asset('images/certif.webp') }}" alt="{{ __trans('Sertifikat Standar Mutu SCA', 'SCA Quality Standard Certificate') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
-            {{-- Foto 4: Tampak Depan Kedai --}}
+            {{-- Foto 4: Bar Seduh & Ruang Sangrai --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
-                <img src="{{ asset('images/storefront.jpg') }}" alt="{{ __trans('Tampak Depan Kedai Toko Kopi Sembilan', 'Store Front View of Toko Kopi Sembilan') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
-            </div>
-            {{-- Foto 5: Bar Seduh & Ruang Sangrai --}}
-            <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[16/9] lg:aspect-[3/4] col-span-2 lg:col-span-1 group bg-neutral-50">
                 <img src="{{ asset('images/bar_roastery_corner.jpg') }}" alt="{{ __trans('Bar Kopi & Sudut Roastery Kutorejo', 'Coffee Bar & Roastery Corner') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
+            </div>
+            {{-- Foto 5: Tampak Depan Kedai --}}
+            <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[16/9] lg:aspect-[3/4] col-span-2 lg:col-span-1 group bg-neutral-50">
+                <img src="{{ asset('images/storefront.jpg') }}" alt="{{ __trans('Tampak Depan Kedai Toko Kopi Sembilan', 'Store Front View of Toko Kopi Sembilan') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
