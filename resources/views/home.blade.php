@@ -218,7 +218,7 @@
         <p class="label-tiny text-neutral-400">{{ __trans('MANIFESTO TOKO KOPI SEMBILAN', 'TOKO KOPI SEMBILAN MANIFESTO') }}</p>
         
         <h2 class="editorial-quote font-display italic font-normal text-white max-w-4xl mx-auto leading-tight reveal-item delay-1">
-            "{{ __trans('Disangrai di Tuban oleh roaster bersertifikasi SCA. 100% kopi murni tanpa perasa buatan.', 'Roasted in Tuban by an SCA-certified roaster. 100% pure coffee with no artificial flavoring.') }}"
+            "{{ __trans('Disangrai di Tuban oleh roaster bersertifikasi SCA. 100% kopi murni tanpa perasa buatan.', 'Roasted in Tuban by an SCA certified roaster. 100% pure coffee with no artificial flavoring.') }}"
         </h2>
         
         <!-- Stats Grid with Fine Borders & Staggered Scroll Animation -->
