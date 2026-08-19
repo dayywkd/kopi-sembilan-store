@@ -170,9 +170,9 @@
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
                 <img src="{{ asset('images/storefront.jpg') }}" alt="{{ __trans('Tampak Depan Kedai Toko Kopi Sembilan', 'Store Front View of Toko Kopi Sembilan') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
-            {{-- Foto 5: Tempat Duduk Outdoor --}}
+            {{-- Foto 5: Bar Seduh & Ruang Sangrai --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[16/9] lg:aspect-[3/4] col-span-2 lg:col-span-1 group bg-neutral-50">
-                <img src="{{ asset('images/about_5.webp') }}" alt="{{ __trans('Area Bersantai Outdoor', 'Outdoor Seating Area') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
+                <img src="{{ asset('images/bar_roastery_corner.jpg') }}" alt="{{ __trans('Bar Kopi & Sudut Roastery Kutorejo', 'Coffee Bar & Roastery Corner') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
