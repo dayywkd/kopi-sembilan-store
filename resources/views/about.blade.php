@@ -88,9 +88,9 @@
 
             <!-- Right Photo: How It's Going -->
             <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100 border border-neutral-200/80 shadow-sm">
-                <img alt="Ruang Sangrai & Coffee Lab Kutorejo Tuban" 
+                <img alt="Kedai & Roastery Toko Kopi Sembilan Kutorejo Tuban" 
                      class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out" 
-                     src="{{ asset('images/about_2.webp') }}" 
+                     src="{{ asset('images/about_store_night.jpg') }}" 
                      loading="lazy" 
                      decoding="async"/>
             </div>
