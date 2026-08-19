@@ -365,7 +365,7 @@
             <!-- Step 3 -->
             <div class="bg-white p-8 border border-neutral-200 space-y-4 reveal-item delay-3">
                 <span class="text-xs font-mono font-bold text-neutral-400">03 / {{ __trans('KENDALI MUTU', 'QUALITY CONTROL') }}</span>
-                <h3 class="text-xl font-bold text-[#121212]">{{ __trans('Uji Rasa Cupping Internal', 'In-House Cupping QC') }}</h3>
+                <h3 class="text-xl font-bold text-[#121212]">{{ __trans('Uji Cita Rasa Cupping', 'In-House Flavor Cupping') }}</h3>
                 <p class="text-xs text-neutral-600 leading-relaxed font-light">
                     {{ __trans('Setiap batch sangrai diseduh dan diuji rasa (cupping) dengan standar SCA sebelum dikemas atau disajikan di bar kopi.', 'Every roast batch is cupped and tasted to SCA standards before packaging and serving at the coffee bar.') }}
                 </p>
