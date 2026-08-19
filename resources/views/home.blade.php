@@ -226,7 +226,7 @@
             <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-2">
                 <p class="text-3xl lg:text-4xl font-display font-bold text-white">SCA CERTIFIED</p>
                 <p class="label-tiny text-neutral-400">{{ __trans('STANDAR SANGRAI RESMI', 'OFFICIAL ROASTING STANDARD') }}</p>
-                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Proses sangrai dipandu kompetensi resmi Specialty Coffee Association.', 'Roasting process is guided by official Specialty Coffee Association certification.') }}</p>
+                <p class="text-xs text-neutral-400 leading-relaxed font-light">{{ __trans('Disangrai dengan kompetensi resmi Specialty Coffee Association (CSP Roasting).', 'Roasted under official Specialty Coffee Association certification (CSP Roasting).') }}</p>
             </div>
             <div class="space-y-2 p-6 border-l border-neutral-800 reveal-item delay-3">
                 <p class="text-3xl lg:text-4xl font-display font-bold text-white">100% FRESH</p>
