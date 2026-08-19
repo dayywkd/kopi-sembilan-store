@@ -154,9 +154,9 @@
         </div>
         
         <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-            {{-- Foto 1: Hasil Sangrai Biji Kopi --}}
+            {{-- Foto 1: Mesin Sangrai Kopi & Cooling Tray --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
-                <img src="{{ asset('images/beans_product_result.webp') }}" alt="{{ __trans('Hasil Sangrai Biji Kopi Specialty', 'Specialty Roasted Coffee Beans') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
+                <img src="{{ asset('images/roaster_machine_cooling.jpg') }}" alt="{{ __trans('Mesin Sangrai Kopi & Cooling Bin', 'Coffee Roaster Machine & Cooling Bin') }}" class="gallery-img w-full h-full object-cover" loading="lazy" decoding="async">
             </div>
             {{-- Foto 2: Suasana Ambience Kedai --}}
             <div class="gallery-card overflow-hidden border border-neutral-200 aspect-[3/4] group bg-neutral-50">
