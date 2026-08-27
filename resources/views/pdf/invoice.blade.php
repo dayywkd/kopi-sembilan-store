@@ -313,7 +313,7 @@
         <tr>
             <td style="padding-right: 8pt;">
                 <div class="info-box">
-                    <div class="info-label">Penerbit / Roastery</div>
+                    <div class="info-label">Penerbit / Toko</div>
                     <div class="info-name">TOKO KOPI SEMBILAN</div>
                     <div class="info-detail">Kutorejo, Kec. Tuban, Kabupaten Tuban</div>
                     <div class="info-detail">Jawa Timur 62311, Indonesia</div>

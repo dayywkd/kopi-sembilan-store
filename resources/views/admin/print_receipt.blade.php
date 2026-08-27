@@ -425,9 +425,9 @@
             </div>
             <div class="shipping-box">
                 <h4>PENGIRIM:</h4>
-                <p><strong>TOKO KOPI SEMBILAN ROASTERY</strong></p>
+                <p><strong>TOKO KOPI SEMBILAN</strong></p>
                 <p>Jl. Pemuda Kutorejo Gg. II No.230, Kutorejo, Kec. Tuban, Kabupaten Tuban, Jawa Timur 62311</p>
-                <p><strong>WA Roastery:</strong> +62 853-3668-8839</p>
+                <p><strong>Telp/WA:</strong> +62 853-3668-8839</p>
             </div>
         </div>
 
@@ -444,7 +444,7 @@
     </div>
 
     <div class="footer-note">
-        TOKO KOPI SEMBILAN — SPECIALTY COFFEE ROASTERY · TUBAN, JAWA TIMUR
+        TOKO KOPI SEMBILAN · TUBAN, JAWA TIMUR
     </div>
 </div>
 
