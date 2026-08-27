@@ -326,13 +326,7 @@
                     <div class="info-name">{{ trim(($order->first_name ?? '') . ' ' . ($order->last_name ?? '')) ?: 'Pelanggan' }}</div>
                     <div class="info-detail">Email: {{ $order->email ?? '-' }}</div>
                     @php
-                        $courierName = strtoupper($order->courier ?? '');
-                        $serviceName = strtoupper($order->shipping_service ?? '');
-                        if ($courierName === 'PICKUP' || str_contains(strtolower($order->shipping_address ?? ''), 'ambil di toko')) {
-                            $formattedCourier = 'Ambil di Toko (Local Pickup)';
-                        } else {
-                            $formattedCourier = $courierName . ($serviceName && $serviceName !== $courierName ? ' (' . $serviceName . ')' : '');
-                        }
+                        $formattedCourier = $order->courier_display;
 
                         $rawAddr = trim($order->shipping_address ?? '-');
                         $cityVal = trim($order->city ?? '');

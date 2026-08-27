@@ -102,6 +102,52 @@ class Order extends Model
     }
 
     /**
+     * Accessor untuk nama lengkap Kurir & Layanan Pengiriman (contoh: JNE - REG, SiCepat - GOKIL, Ambil di Toko).
+     */
+    public function getCourierDisplayAttribute(): string
+    {
+        $courierCode = strtoupper(trim($this->courier ?? ''));
+        $serviceCode = strtoupper(trim($this->shipping_service ?? ''));
+
+        // Cek jika pesanan adalah pickup / ambil di toko
+        if ($courierCode === 'PICKUP' || str_contains(strtolower($this->shipping_address ?? ''), 'ambil di toko')) {
+            return 'Ambil di Toko (Local Pickup)';
+        }
+
+        // Cek fallback jika kurir disimpan di order_notes lama
+        if (!$courierCode && preg_match('/\[Kurir:\s*([^\]]+)\]/', ($this->order_notes ?? ''), $matches)) {
+            return trim($matches[1]);
+        }
+
+        $brandName = match ($courierCode) {
+            'JNE' => 'JNE',
+            'SICEPAT' => 'SiCepat',
+            'JNT', 'J&T' => 'J&T Express',
+            'POS' => 'POS Indonesia',
+            'ANTERAJA' => 'AnterAja',
+            'LION' => 'Lion Parcel',
+            'TIKI' => 'TIKI',
+            'GOJEK' => 'GoSend',
+            'GRAB' => 'GrabExpress',
+            default => $courierCode ?: '',
+        };
+
+        if ($brandName && $serviceCode && $brandName !== $serviceCode) {
+            return $brandName . ' - ' . $serviceCode;
+        }
+
+        if ($brandName) {
+            return $brandName;
+        }
+
+        if ($serviceCode) {
+            return $serviceCode;
+        }
+
+        return 'Kurir Pengiriman';
+    }
+
+    /**
      * Mencoba melakukan transisi status dengan aturan state machine.
      * Jika transisi tidak diizinkan, melempar exception.
      *

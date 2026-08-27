@@ -29,29 +29,30 @@ class StatsOverview extends BaseWidget
             $query->where('created_at', '<=', Carbon::parse($endDate)->endOfDay());
         }
 
-        $totalRevenue = (clone $query)->sum('total_paid');
+        // Pendapatan Murni Penjualan Produk (Subtotal dikurangi Diskon, Tanpa Ongkir)
+        $totalRevenue = (clone $query)->selectRaw('SUM(subtotal - discount_amount) as total')->value('total') ?? 0;
         $totalOrders = (clone $query)->count();
 
         // Total QTY produk terjual dalam rentang tanggal
         $orderIds = (clone $query)->pluck('id');
         $totalProductsSold = OrderItem::whereIn('order_id', $orderIds)->sum('quantity');
 
-        // Breakdown Per Metode Pembayaran (Data Nyata Database)
+        // Breakdown Per Metode Pembayaran (Penjualan Produk Murni Tanpa Ongkir)
         $qrisQuery = (clone $query)->where('payment_method', 'QRIS');
-        $qrisRevenue = $qrisQuery->sum('total_paid');
+        $qrisRevenue = $qrisQuery->selectRaw('SUM(subtotal - discount_amount) as total')->value('total') ?? 0;
         $qrisCount = $qrisQuery->count();
 
         $bcaQuery = (clone $query)->where('payment_method', 'Transfer BCA');
-        $bcaRevenue = $bcaQuery->sum('total_paid');
+        $bcaRevenue = $bcaQuery->selectRaw('SUM(subtotal - discount_amount) as total')->value('total') ?? 0;
         $bcaCount = $bcaQuery->count();
 
         $briQuery = (clone $query)->where('payment_method', 'Transfer BRI');
-        $briRevenue = $briQuery->sum('total_paid');
+        $briRevenue = $briQuery->selectRaw('SUM(subtotal - discount_amount) as total')->value('total') ?? 0;
         $briCount = $briQuery->count();
 
         return [
             Stat::make('Pendapatan Penjualan', 'Rp ' . number_format($totalRevenue, 0, ',', '.'))
-                ->description('Total omzet dari pesanan lunas/selesai')
+                ->description('Omzet murni produk (tanpa ongkos kirim)')
                 ->descriptionIcon('heroicon-m-banknotes')
                 ->color('success'),
             Stat::make('Produk Terjual', number_format($totalProductsSold, 0, ',', '.'))
@@ -63,17 +64,17 @@ class StatsOverview extends BaseWidget
                 ->descriptionIcon('heroicon-m-clipboard-document-check')
                 ->color('primary'),
 
-            // Breakdown Spesifik Metode Pembayaran
+            // Breakdown Spesifik Metode Pembayaran (Murni Penjualan Produk)
             Stat::make('Pembayaran QRIS', 'Rp ' . number_format($qrisRevenue, 0, ',', '.'))
-                ->description($qrisCount . ' transaksi lunas via QRIS')
+                ->description($qrisCount . ' transaksi lunas via QRIS (omzet produk)')
                 ->descriptionIcon('heroicon-m-qr-code')
                 ->color('emerald'),
             Stat::make('Pembayaran Transfer BCA', 'Rp ' . number_format($bcaRevenue, 0, ',', '.'))
-                ->description($bcaCount . ' transaksi lunas via BCA')
+                ->description($bcaCount . ' transaksi lunas via BCA (omzet produk)')
                 ->descriptionIcon('heroicon-m-building-library')
                 ->color('blue'),
             Stat::make('Pembayaran Transfer BRI', 'Rp ' . number_format($briRevenue, 0, ',', '.'))
-                ->description($briCount . ' transaksi lunas via BRI')
+                ->description($briCount . ' transaksi lunas via BRI (omzet produk)')
                 ->descriptionIcon('heroicon-m-building-office')
                 ->color('amber'),
         ];

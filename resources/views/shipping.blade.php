@@ -622,33 +622,7 @@
                                 <div class="flex items-center gap-2">
                                     <span class="material-symbols-outlined text-[16px] text-neutral-400">local_shipping</span>
                                     <p class="text-neutral-600 font-sans text-sm font-semibold">
-                                        @php
-                                            $courierCode = $order->courier;
-                                            if (!$courierCode && preg_match('/\[Kurir:\s*([^\]\-]+)/', ($order->order_notes ?? ''), $matches)) {
-                                                $courierCode = trim($matches[1]);
-                                            }
-                                            
-                                            $serviceName = $order->shipping_service;
-                                            if (!$serviceName && preg_match('/\[Kurir:\s*[^\]\-]+\-\s*([^\]]+)/', ($order->order_notes ?? ''), $matches)) {
-                                                $serviceName = trim($matches[1]);
-                                            }
-
-                                            $courierDisplay = __trans('Kurir Pengiriman', 'Shipping Courier');
-                                            if ($courierCode) {
-                                                $cClean = strtolower($courierCode);
-                                                if ($cClean === 'jne') {
-                                                    $courierDisplay = 'JNE Reguler';
-                                                } elseif ($cClean === 'jnt' || $cClean === 'j&t') {
-                                                    $courierDisplay = 'J&T';
-                                                } else {
-                                                    $courierDisplay = strtoupper($courierCode);
-                                                }
-                                            }
-                                            if ($serviceName) {
-                                                $courierDisplay .= ' (' . strtoupper($serviceName) . ')';
-                                            }
-                                        @endphp
-                                        {{ $courierDisplay }}
+                                        {{ $order->courier_display }}
                                     </p>
                                 </div>
                             @endif

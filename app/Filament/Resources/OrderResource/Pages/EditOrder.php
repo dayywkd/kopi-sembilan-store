@@ -78,10 +78,28 @@ class EditOrder extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            Actions\Action::make('viewCustomerTracking')
+                ->label('Lihat Halaman Pelanggan')
+                ->icon('heroicon-o-eye')
+                ->color('success')
+                ->url(fn (Order $record): string => route('order.tracking', ['uuid' => $record->uuid]), shouldOpenInNewTab: true),
+
+            Actions\Action::make('printReceipt')
+                ->label('Cetak Invoice')
+                ->icon('heroicon-o-printer')
+                ->color('info')
+                ->url(fn (Order $record): string => route('admin.order.print', $record->transaction_id), shouldOpenInNewTab: true),
+
             Actions\Action::make('createBiteshipOrder')
                 ->label('Order Kurir Biteship')
                 ->icon('heroicon-o-truck')
                 ->color('primary')
+                ->visible(fn (Order $record): bool => 
+                    $record->courier !== 'pickup' && 
+                    empty($record->biteship_order_id) && 
+                    empty($record->tracking_number) && 
+                    !in_array((string) $record->status, ['Shipped', 'Delivered', 'Cancelled'])
+                )
                 ->requiresConfirmation()
                 ->modalHeading('Order Kurir via Biteship')
                 ->modalDescription('Apakah Anda yakin ingin memproses order pengiriman kurir melalui API Biteship?')

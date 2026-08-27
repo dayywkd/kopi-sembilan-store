@@ -133,7 +133,8 @@
             <td style="text-align: right; vertical-align: top;">
                 <strong>Order ID:</strong> #{{ $order->transaction_id }}<br>
                 <strong>Tanggal:</strong> {{ $order->created_at->format('d M Y H:i') }} WIB<br>
-                <strong>Metode Bayar:</strong> {{ $order->payment_method }}
+                <strong>Metode Bayar:</strong> {{ $order->payment_method }}<br>
+                <strong>Kurir Pengiriman:</strong> {{ $order->courier_display }}
             </td>
         </tr>
     </table>

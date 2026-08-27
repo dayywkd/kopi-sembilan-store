@@ -1,13 +1,10 @@
 @php
     $rawNotes = $order->order_notes;
-    $courierInfo = $order->shipping_service ?: ($order->courier ?: null);
+    $courierInfo = $order->courier_display;
     $cleanNotes = $rawNotes;
 
     // Jika ada pola [Kurir: XYZ] di notes (untuk pesanan lama)
     if (preg_match('/^\[Kurir:\s*([^\]]+)\]\s*\r?\n?(.*)$/s', $rawNotes, $matches)) {
-        if (!$courierInfo) {
-            $courierInfo = $matches[1];
-        }
         $cleanNotes = trim($matches[2]);
     }
 @endphp

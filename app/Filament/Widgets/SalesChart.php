@@ -30,7 +30,7 @@ class SalesChart extends ChartWidget
         $salesData = Order::query()
             ->select(
                 DB::raw('DATE(created_at) as date'),
-                DB::raw('SUM(total_paid) as total_sales')
+                DB::raw('SUM(subtotal - discount_amount) as total_sales')
             )
             ->whereIn('status', ['Paid', 'Packing', 'Shipped', 'Delivered'])
             ->whereBetween('created_at', [$start, $end])

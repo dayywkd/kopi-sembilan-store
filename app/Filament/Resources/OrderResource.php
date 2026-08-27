@@ -31,7 +31,7 @@ class OrderResource extends Resource
                             ->disabled()
                             ->label('Metode Pengiriman')
                             ->dehydrated(false)
-                            ->formatStateUsing(fn ($state) => $state === 'pickup' ? 'Ambil di Toko (Local Pickup)' : (empty($state) ? 'Kirim Kurir' : 'Kirim Kurir (' . strtoupper($state) . ')')),
+                            ->formatStateUsing(fn ($state, $record) => $record ? $record->courier_display : ($state ?: 'Kirim Kurir')),
                         Forms\Components\Select::make('status')
                             ->formatStateUsing(fn ($state) => $state instanceof \App\States\Order\OrderStatus ? (string) $state : (string) $state)
                             ->dehydrateStateUsing(fn ($state) => (string) $state)
@@ -188,13 +188,8 @@ class OrderResource extends Resource
                 Tables\Columns\TextColumn::make('courier')
                     ->label('Metode / Kurir')
                     ->badge()
-                    ->formatStateUsing(function (?string $state): string {
-                        if (empty($state)) {
-                            return 'Kirim Kurir';
-                        }
-                        return $state === 'pickup' ? 'Ambil di Toko' : 'Kirim Kurir (' . strtoupper($state) . ')';
-                    })
-                    ->color(fn (?string $state): string => $state === 'pickup' ? 'success' : 'primary')
+                    ->formatStateUsing(fn (?string $state, Order $record): string => $record->courier_display)
+                    ->color(fn (?string $state, Order $record): string => str_contains(strtolower($record->courier_display), 'ambil di toko') ? 'success' : 'primary')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('payment_method')
                     ->label('Metode Bayar')
@@ -260,9 +255,12 @@ class OrderResource extends Resource
                 Tables\Actions\Action::make('createBiteshipOrder')
                     ->label('Kirim via Biteship')
                     ->icon('heroicon-o-truck')
-                    ->color('success')
-                    ->visible(fn (Order $record): bool => $record->courier !== 'pickup' && empty($record->biteship_order_id))
-                    ->requiresConfirmation()
+                    ->visible(fn (Order $record): bool => 
+                        $record->courier !== 'pickup' && 
+                        empty($record->biteship_order_id) && 
+                        empty($record->tracking_number) && 
+                        !in_array((string) $record->status, ['Shipped', 'Delivered', 'Cancelled'])
+                    )
                     ->modalHeading(fn (Order $record) => 'Buat Order Pengiriman Biteship - #' . $record->transaction_id)
                     ->modalDescription('Tindakan ini akan mendaftarkan pengiriman ke API Biteship dan mengambil nomor resi kurir secara otomatis.')
                     ->action(function (Order $record) {
@@ -281,6 +279,12 @@ class OrderResource extends Resource
                                 ->send();
                         }
                     }),
+                Tables\Actions\Action::make('viewCustomerTracking')
+                    ->label('Halaman Pelanggan')
+                    ->icon('heroicon-o-eye')
+                    ->color('success')
+                    ->url(fn (Order $record): string => route('order.tracking', ['uuid' => $record->uuid]))
+                    ->openUrlInNewTab(),
                 Tables\Actions\Action::make('printReceipt')
                     ->label('Cetak Resi')
                     ->icon('heroicon-o-printer')
