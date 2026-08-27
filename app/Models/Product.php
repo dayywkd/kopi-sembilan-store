@@ -17,16 +17,21 @@ class Product extends Model
         parent::boot();
 
         static::saving(function ($product) {
-            $product->stock = max(0, (int) $product->stock);
+            $product->stock = max(0, (int) ($product->stock ?? 0));
             if ($product->stock <= 0) {
                 $product->status = 'SOLD OUT';
             } else {
-                $product->status = 'AVAILABLE';
+                $product->status = $product->status ?: 'AVAILABLE';
+            }
+
+            // Proteksi harga awal agar tidak pernah null
+            if (!isset($product->price) || $product->price === null) {
+                $product->price = 0;
             }
 
             // Proteksi & Normalisasi array harga varian ukuran (sizes)
             if (is_array($product->sizes) && count($product->sizes) > 0) {
-                $sizes = $product->sizes;
+                $sizes = array_values($product->sizes);
                 foreach ($sizes as &$size) {
                     if (isset($size['price'])) {
                         $p = (float) str_replace(['.', ','], '', (string) $size['price']);
@@ -48,7 +53,7 @@ class Product extends Model
                 }
             } else {
                 // Sanitisasi harga utama jika tanpa varian
-                $p = (float) str_replace(['.', ','], '', (string) $product->price);
+                $p = (float) str_replace(['.', ','], '', (string) ($product->price ?? 0));
                 if ($p > 0 && $p < 1000) {
                     $p = $p * 1000;
                 }
@@ -57,6 +62,11 @@ class Product extends Model
                 }
                 $product->price = (float) $p;
             }
+
+            // Fallback default untuk field teks jika kosong
+            if (empty($product->altitude)) $product->altitude = '-';
+            if (empty($product->roast_level)) $product->roast_level = 'Medium';
+            if (empty($product->sensory_notes)) $product->sensory_notes = '-';
         });
     }
 
