@@ -206,29 +206,20 @@
     </section>
     @elseif ($statusStr === 'Shipped')
     <section class="mb-10">
-        <div class="bg-brand-cream border border-brand-accent/20 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div class="flex items-start gap-4">
-                <span class="material-symbols-outlined text-brand-accent text-[28px] flex-shrink-0">
-                    {{ $isPickupOrder ? 'store' : 'local_shipping' }}
-                </span>
-                <div>
-                    <p class="label-tiny text-brand-accent mb-1">{{ $isPickupOrder ? __trans('Pesanan Siap Diambil', 'Order Ready for Pickup') : __trans('Pesanan Dalam Pengiriman', 'Order In Transit') }}</p>
-                    <p class="font-sans text-sm text-brand-accent leading-relaxed">
-                        @if ($isPickupOrder)
-                            {{ __trans('Biji kopi Anda telah siap di Toko Kopi Sembilan Kutorejo, Tuban. Silakan tunjukkan Order ID ini kepada kasir.', 'Your coffee is ready at Toko Kopi Sembilan Kutorejo, Tuban. Show this Order ID to cashier.') }}
-                        @else
-                            {{ __trans('Paket Anda sedang dibawa oleh kurir ekspedisi. Jika sudah menerima barang, silakan konfirmasi penerimaan di bawah.', 'Your package is with the courier. If received, please confirm completion below.') }}
-                        @endif
-                    </p>
-                </div>
+        <div class="bg-brand-cream border border-brand-accent/20 p-6 flex items-start gap-4">
+            <span class="material-symbols-outlined text-brand-accent text-[28px] flex-shrink-0">
+                {{ $isPickupOrder ? 'store' : 'local_shipping' }}
+            </span>
+            <div>
+                <p class="label-tiny text-brand-accent mb-1">{{ $isPickupOrder ? __trans('Pesanan Siap Diambil', 'Order Ready for Pickup') : __trans('Pesanan Dalam Pengiriman', 'Order In Transit') }}</p>
+                <p class="font-sans text-sm text-brand-accent leading-relaxed">
+                    @if ($isPickupOrder)
+                        {{ __trans('Biji kopi Anda telah siap di Toko Kopi Sembilan Kutorejo, Tuban. Silakan tunjukkan Order ID ini kepada kasir.', 'Your coffee is ready at Toko Kopi Sembilan Kutorejo, Tuban. Show this Order ID to cashier.') }}
+                    @else
+                        {{ __trans('Paket Anda sedang dalam perjalanan oleh kurir ekspedisi. Anda dapat memantau posisi paket pada linimasa pelacakan di bawah.', 'Your package is currently in transit with the courier. You can monitor the progress on the tracking timeline below.') }}
+                    @endif
+                </p>
             </div>
-            <form action="{{ route('order.complete', $order->uuid) }}" method="POST">
-                @csrf
-                <button type="submit" class="group flex items-center justify-center gap-2.5 bg-[#121212] text-white hover:bg-black font-bold text-xs uppercase tracking-widest px-6 py-3.5 transition-all flex-shrink-0 cursor-pointer shadow-sm">
-                    <span class="material-symbols-outlined text-[18px] text-neutral-300 transition-colors duration-300 group-hover:text-white">done_all</span>
-                    <span>{{ $isPickupOrder ? __trans('Konfirmasi Pesanan Telah Diambil', 'Confirm Order Picked Up') : __trans('Konfirmasi Pesanan Tiba', 'Confirm Order Received') }}</span>
-                </button>
-            </form>
         </div>
     </section>
     @elseif ($statusStr === 'Delivered')
