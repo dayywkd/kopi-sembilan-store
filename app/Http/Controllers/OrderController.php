@@ -370,13 +370,14 @@ class OrderController extends Controller
         return view('payment', compact('order', 'qrisPayload'));
     }
 
-    public function tracking($uuid)
+    public function tracking($uuid, Request $request)
     {
         $order = Order::with('items.product')
             ->where('uuid', $uuid)
             ->firstOrFail();
 
-        $this->syncTracking($order);
+        $force = $request->has('refresh_tracking') || $request->has('refresh');
+        $this->syncTracking($order, $force);
 
         return view('shipping', compact('order'));
     }
@@ -923,13 +924,13 @@ class OrderController extends Controller
             ->delete();
     }
 
-    private function syncTracking(Order $order): void
+    private function syncTracking(Order $order, bool $force = false): void
     {
         if (!$order->tracking_number || !$order->courier || $order->courier === 'pickup') {
             return;
         }
 
-        if ($order->tracking_synced_at && $order->tracking_synced_at->gt(now()->subMinutes(20))) {
+        if (!$force && $order->tracking_synced_at && $order->tracking_synced_at->gt(now()->subMinutes(10))) {
             return;
         }
 

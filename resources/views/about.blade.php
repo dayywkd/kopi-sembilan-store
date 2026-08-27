@@ -78,30 +78,40 @@
         <!-- Comparison Photos Grid (Side-by-Side) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
             <!-- Left Photo: How It Started -->
-            <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100 border border-neutral-200/80 shadow-sm">
-                <img alt="Gerobak Seduh 9PM Street Coffee Tuban" 
-                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out" 
-                     src="{{ asset('images/origin_9pm_cart.jpg') }}" 
-                     loading="lazy" 
-                     decoding="async"/>
+            <div class="space-y-3">
+                <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100 border border-neutral-200/80 shadow-sm group">
+                    <img alt="Gerobak Seduh 9PM Street Coffee Tuban" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+                         src="{{ asset('images/origin_9pm_cart.jpg') }}" 
+                         loading="lazy" 
+                         decoding="async"/>
+                </div>
+                <p class="text-xs font-mono text-neutral-500 uppercase tracking-wider">
+                    {{ __trans('Awal mula: Kedai gerobak sederhana 9PM di Tuban', 'Where it began: A modest 9PM street cart in Tuban') }}
+                </p>
             </div>
 
             <!-- Right Photo: How It's Going -->
-            <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100 border border-neutral-200/80 shadow-sm">
-                <img alt="Kedai & Roastery Toko Kopi Sembilan Kutorejo Tuban" 
-                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-out" 
-                     src="{{ asset('images/about_store_night.jpg') }}" 
-                     loading="lazy" 
-                     decoding="async"/>
+            <div class="space-y-3">
+                <div class="aspect-[4/3] w-full overflow-hidden bg-neutral-100 border border-neutral-200/80 shadow-sm group">
+                    <img alt="Kedai & Roastery Toko Kopi Sembilan Kutorejo Tuban" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+                         src="{{ asset('images/about_store_night.jpg') }}" 
+                         loading="lazy" 
+                         decoding="async"/>
+                </div>
+                <p class="text-xs font-mono text-neutral-500 uppercase tracking-wider">
+                    {{ __trans('Saat ini: Fasilitas Roastery & Coffee Lab di Kutorejo, Tuban', 'Present day: Roastery & Coffee Lab facility in Kutorejo, Tuban') }}
+                </p>
             </div>
         </div>
 
-        <!-- Narrative Storytelling (1 Professional Unified Paragraph - Centered & Justified) -->
+        <!-- Narrative Storytelling (Centered & Justified) -->
         <div class="max-w-3xl mx-auto pt-6 border-t border-neutral-100">
             <p class="text-sm md:text-[15px] text-neutral-600 font-light leading-relaxed text-justify">
                 {!! __trans(
-                    'Nama Toko Kopi Sembilan berakar dari jam operasional kedai pertama kami yang bermula dari gerobak sederhana di pinggir jalan dan baru mulai menyeduh tepat pukul 9 malam. Dari pengalaman menyeduh setiap malam itulah kami mendalami karakter rasa kopi, mengasah presisi teknik seduh, serta memahami apa yang benar-benar dicari oleh para penikmat kopi. Kini, langkah tersebut telah berkembang menjadi ruang sangrai (<em>roastery</em>) di Kutorejo, Tuban, dengan fokus menyangrai biji kopi pilihan berstandar SCA, di mana nama <strong>Toko Kopi Sembilan</strong> tetap kami pertahankan sebagai identitas sekaligus pengingat dari mana langkah pertama kami dimulai.',
-                    'The name Toko Kopi Sembilan originates from the opening hours of our very first setup, a modest roadside coffee cart that began brewing right at 9:00 PM. Brewing night after night became our foundation in understanding coffee flavor profiles, honing brew precision, and connecting directly with what coffee enthusiasts truly appreciate. Today, that journey has evolved into a dedicated roastery in Kutorejo, Tuban, focused on roasting curated beans to SCA standards, while preserving the name <strong>Toko Kopi Sembilan</strong> as our core identity and a lasting reminder of where our first step began.'
+                    'Nama Toko Kopi Sembilan berasal dari jam operasional kedai pertama kami yang saat itu masih berupa gerobak di pinggir jalan dan baru mulai buka pukul 9 malam. Dari pengalaman menyeduh setiap malam itulah kami belajar banyak hal: mulai dari mengenali karakter rasa kopi, mengasah teknik seduh, hingga memahami apa yang benar-benar dicari oleh para penikmat kopi. Kini, langkah itu berkembang menjadi ruang sangrai (<em>roastery</em>) di Kutorejo, Tuban, dengan fokus menyangrai biji kopi pilihan berstandar SCA. Nama <strong>Toko Kopi Sembilan</strong> tetap kami pertahankan sebagai identitas sekaligus pengingat dari mana langkah pertama kami dimulai.',
+                    'The name Toko Kopi Sembilan originates from the opening hours of our very first setup—a roadside coffee cart that started brewing at 9:00 PM. Brewing night after night became our hands-on learning ground: understanding coffee flavor profiles, honing brew precision, and connecting directly with what coffee enthusiasts enjoy. Today, that journey has evolved into a dedicated roastery in Kutorejo, Tuban, focused on roasting curated beans to SCA standards, while preserving the name <strong>Toko Kopi Sembilan</strong> as our core identity and a reminder of where our first step began.'
                 ) !!}
             </p>
         </div>

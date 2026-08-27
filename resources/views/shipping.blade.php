@@ -391,32 +391,103 @@
                     $rawDate = $evt['datetime'] ?? $evt['timestamp'] ?? $evt['created_at'] ?? $evt['updated_at'] ?? null;
                     if (!$rawDate) return 'Update Kurir';
                     try {
-                        return \Illuminate\Support\Carbon::parse($rawDate)->timezone('Asia/Jakarta')->format('d M Y H:i') . ' WIB';
+                        return \Illuminate\Support\Carbon::parse($rawDate)->timezone('Asia/Jakarta')->format('d M Y, H:i') . ' WIB';
                     } catch (\Throwable $e) {
                         return 'Update Kurir';
                     }
                 };
             @endphp
-            @if (!$isPickupOrder && !empty($trackingEventsList) && is_array($trackingEventsList))
+            @if (!$isPickupOrder && !empty($order->tracking_number))
                 <div class="mt-10 pt-8 border-t border-[#E5E7EB]">
-                    <div class="flex items-center justify-between gap-4 mb-5">
-                        <h2 class="label-tiny text-neutral-500 font-bold">{{ __trans('Tracking Resi Real-Time', 'Real-Time Tracking') }}</h2>
-                        <span class="text-[9px] text-neutral-400 uppercase tracking-widest">
-                            Sync: {{ !empty($order->tracking_synced_at) ? \Illuminate\Support\Carbon::parse($order->tracking_synced_at)->timezone('Asia/Jakarta')->format('d M H:i') : now()->timezone('Asia/Jakarta')->format('d M H:i') }} WIB
-                        </span>
-                    </div>
-                    <div class="space-y-4">
-                        @foreach (array_reverse($trackingEventsList) as $event)
-                            <div class="border border-[#E5E7EB] bg-brand-cream p-4">
-                                <p class="label-tiny text-[9px] text-neutral-400 mb-1">
-                                    {{ $formatEventDate($event) }}
-                                </p>
-                                <p class="font-sans text-sm font-semibold text-[#121212]">{{ is_array($event) ? ($event['status'] ?? $event['note'] ?? 'Update pengiriman') : $event }}</p>
-                                @if (is_array($event) && !empty($event['note']) && !empty($event['status']))
-                                    <p class="font-sans text-xs text-neutral-500 mt-1">{{ $event['note'] }}</p>
-                                @endif
+                    <div class="bg-white border border-[#E5E7EB] p-6 shadow-sm">
+                        {{-- Header Tracking --}}
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#E5E7EB]">
+                            <div>
+                                <span class="label-tiny text-[9px] text-neutral-400 block mb-1 font-bold">{{ __trans('Riwayat Perjalanan Ekspedisi', 'Courier Live Tracking') }}</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-sans text-sm font-bold text-[#121212]">{{ $order->courier_display }}</span>
+                                    <span class="text-neutral-300">·</span>
+                                    <span class="font-mono text-xs text-neutral-700 select-all font-semibold" id="tracking-num-text">{{ $order->tracking_number }}</span>
+                                    <button type="button" 
+                                            onclick="navigator.clipboard.writeText('{{ $order->tracking_number }}'); this.innerText = 'Tersalin!'; setTimeout(() => this.innerText = 'Salin', 2000);"
+                                            class="label-tiny text-[9px] text-brand-accent hover:underline uppercase font-bold cursor-pointer ml-1">
+                                        Salin
+                                    </button>
+                                </div>
                             </div>
-                        @endforeach
+                            <div class="flex items-center gap-3">
+                                <a href="{{ route('order.tracking', ['uuid' => $order->uuid, 'refresh_tracking' => 1]) }}" 
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-100 hover:bg-neutral-200 text-[#121212] text-[10px] font-bold uppercase tracking-wider transition-all border border-neutral-200">
+                                    <span class="material-symbols-outlined text-[14px]">refresh</span>
+                                    <span>{{ __trans('Perbarui Data', 'Refresh') }}</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        {{-- Timeline Events --}}
+                        <div class="pt-6">
+                            @if (!empty($trackingEventsList) && is_array($trackingEventsList))
+                                @php
+                                    $reversedEvents = array_values(array_reverse($trackingEventsList));
+                                    $totalEvt = count($reversedEvents);
+                                @endphp
+                                <div class="relative pl-6 space-y-6 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px] before:bg-neutral-200">
+                                    @foreach ($reversedEvents as $idx => $event)
+                                        @php
+                                            $isLatest = ($idx === 0);
+                                            $eventStatus = is_array($event) ? ($event['status'] ?? $event['note'] ?? 'Update pengiriman') : $event;
+                                            $eventNote = is_array($event) ? ($event['note'] ?? '') : '';
+                                        @endphp
+                                        <div class="relative flex flex-col gap-1">
+                                            {{-- Bullet dot --}}
+                                            <span class="absolute -left-6 top-1 flex h-4 w-4 items-center justify-center">
+                                                @if ($isLatest)
+                                                    <span class="absolute inline-flex h-3.5 w-3.5 animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                                                    <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-600"></span>
+                                                @else
+                                                    <span class="h-2 w-2 rounded-full bg-neutral-300"></span>
+                                                @endif
+                                            </span>
+
+                                            {{-- Event Date & Time --}}
+                                            <span class="label-tiny text-[9px] {{ $isLatest ? 'text-emerald-700 font-bold' : 'text-neutral-400' }}">
+                                                {{ $formatEventDate($event) }}
+                                            </span>
+
+                                            {{-- Event Description --}}
+                                            <p class="font-sans text-xs {{ $isLatest ? 'font-bold text-[#121212]' : 'text-neutral-600' }} leading-snug">
+                                                {{ $eventStatus }}
+                                            </p>
+
+                                            {{-- Location / Note --}}
+                                            @if ($eventNote && $eventNote !== $eventStatus)
+                                                <p class="font-sans text-[11px] text-neutral-400">
+                                                    {{ $eventNote }}
+                                                </p>
+                                            @endif
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @else
+                                <div class="bg-neutral-50 border border-neutral-100 p-4 text-center space-y-2">
+                                    <span class="material-symbols-outlined text-[24px] text-neutral-400">local_shipping</span>
+                                    <p class="font-sans text-xs text-neutral-600 font-semibold">
+                                        {{ __trans('Nomor resi telah terdaftar.', 'Tracking number has been registered.') }}
+                                    </p>
+                                    <p class="font-sans text-[11px] text-neutral-400 max-w-md mx-auto leading-relaxed">
+                                        {{ __trans('Riwayat perjalanan paket akan otomatis muncul di sini begitu kurir melakukan pemindaian (scan) pertama di agen/hub ekspedisi.', 'Live transit milestones will appear here as soon as the courier performs the first barcode scan.') }}
+                                    </p>
+                                </div>
+                            @endif
+                        </div>
+
+                        {{-- Footer sync info --}}
+                        @if (!empty($order->tracking_synced_at))
+                            <div class="mt-6 pt-3 border-t border-neutral-100 flex justify-between items-center text-[9px] text-neutral-400 font-mono">
+                                <span>Status: Real-Time Ekspedisi</span>
+                                <span>Terakhir dicek: {{ \Illuminate\Support\Carbon::parse($order->tracking_synced_at)->timezone('Asia/Jakarta')->format('d M Y H:i') }} WIB</span>
+                            </div>
+                        @endif
                     </div>
                 </div>
             @endif
