@@ -202,9 +202,23 @@ class OrderResource extends Resource
                         default => 'neutral'
                     })
                     ->sortable(),
+                Tables\Columns\TextColumn::make('phone')
+                    ->label('No. Telepon / WA')
+                    ->icon('heroicon-m-phone')
+                    ->url(function (?string $state): ?string {
+                        if (empty($state)) return null;
+                        $clean = preg_replace('/[^0-9]/', '', $state);
+                        if (str_starts_with($clean, '0')) {
+                            $clean = '62' . substr($clean, 1);
+                        }
+                        return 'https://wa.me/' . $clean;
+                    })
+                    ->openUrlInNewTab()
+                    ->color('success')
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Tanggal Order')
-                    ->dateTime()
+                    ->formatStateUsing(fn ($state) => $state ? \Illuminate\Support\Carbon::parse($state)->timezone('Asia/Jakarta')->format('d M Y, H:i:s') . ' WIB' : '-')
                     ->sortable(),
                 Tables\Columns\IconColumn::make('payment_proof_path')
                     ->label('Bukti Bayar')
