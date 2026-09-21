@@ -412,7 +412,7 @@
                         <span class="font-bold text-[#121212]">SCA CSP Intermediate Barista & Roasting</span>
                     </div>
                     <div class="flex justify-between py-2 border-b border-neutral-100 text-xs">
-                        <span class="label-tiny text-neutral-400">{{ __trans('PRESTASI', 'ACCOLADES') }}</span>
+                        <span class="label-tiny text-neutral-400">{{ __trans('PRESTASI', 'ACHIEVEMENTS') }}</span>
                         <span class="font-bold text-[#121212]">2nd Jogja Roasting FRCC '26 · 3rd Future of Milk Jatim</span>
                     </div>
                     <div class="flex justify-between py-2 text-xs">
