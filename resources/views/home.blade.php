@@ -382,10 +382,10 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <!-- Left: Roastery Visual with Zoom Effect -->
             <div class="lg:col-span-6 relative h-[480px] lg:h-[580px] border border-neutral-200 overflow-hidden bg-neutral-100 img-zoom-parallax">
-                <img src="{{ asset('images/about_1.webp') }}" alt="Toko Kopi Sembilan Roastery Tuban" class="w-full h-full object-cover" loading="lazy" decoding="async">
+                <img src="{{ asset('images/owner_muhammad_fahad_sembilan.jpg') }}" alt="Muhammad Fahad - Founder & Lead Roaster Toko Kopi Sembilan" class="w-full h-full object-cover" loading="lazy" decoding="async">
                 <div class="absolute bottom-6 left-6 bg-white p-4 border border-neutral-200 shadow-md">
-                    <p class="label-tiny text-[#121212]">TUBAN ROASTERY LAB</p>
-                    <p class="text-xs text-neutral-500 font-mono">SCA Certified Roasting Facility</p>
+                    <p class="label-tiny text-[#121212] font-bold">MUHAMMAD FAHAD</p>
+                    <p class="text-xs text-neutral-500 font-mono">Founder & Lead Roaster · SCA CSP Certified</p>
                 </div>
             </div>
             
@@ -394,26 +394,30 @@
                 <span class="label-tiny text-neutral-400">{{ __trans('TENTANG KAMI', 'ABOUT US') }}</span>
                 
                 <h2 class="text-3xl sm:text-4xl font-display font-bold text-[#121212] italic leading-tight">
-                    {{ __trans('Seni Pemanggangan Kopi Berkualitas Tinggi di Tuban.', 'The Art of High-Grade Coffee Roasting in Tuban.') }}
+                    {{ __trans('Disangrai Presisi oleh Muhammad Fahad di Tuban.', 'Crafted in Tuban by Muhammad Fahad.') }}
                 </h2>
                 
                 <p class="text-neutral-600 text-sm leading-relaxed font-light">
-                    {{ __trans('Berdiri di Kota Tuban, Toko Kopi Sembilan mendedikasikan diri untuk menyajikan varietas biji kopi pilihan dengan standar pemanggangan internasional. Kami memadukan seni manual dan teknologi roasting modern untuk menghasilkan karakter rasa yang presisi dan konsisten.', 'Based in Tuban City, Toko Kopi Sembilan is dedicated to serving curated specialty coffee beans with international roasting standards.') }}
+                    {{ __trans('Muhammad Fahad memulai Toko Kopi Sembilan dari kedai gerobak sederhana di Tuban pada 2021 yang buka mulai pukul 9 malam. Kini, ia mengelola fasilitas sangrai di Kutorejo dengan sertifikasi resmi SCA CSP Intermediate Barista & Roasting. Kualitas kurasi dan teknik sangrainya teruji lewat raihan Juara 2 di Jogja Coffee Roasting FRCC 2026 serta Juara 3 Future of Milk Jawa Timur.', 'Muhammad Fahad started Toko Kopi Sembilan from a roadside coffee cart in Tuban in 2021, brewing from 9 PM. Today, he runs the roasting facility in Kutorejo backed by official SCA CSP Intermediate Barista & Roasting credentials. His roast profiles and curation are backed by 2nd Place at Jogja Coffee Roasting FRCC 2026 and 3rd Place at Future of Milk East Java.') }}
                 </p>
                 
                 <!-- Specs Table -->
                 <div class="space-y-3 pt-6 border-t border-neutral-200">
                     <div class="flex justify-between py-2 border-b border-neutral-100 text-xs">
-                        <span class="label-tiny text-neutral-400">{{ __trans('FASILITAS', 'FACILITY') }}</span>
-                        <span class="font-bold text-[#121212]">Roastery Lab & Tasting Room</span>
+                        <span class="label-tiny text-neutral-400">{{ __trans('FOUNDER / ROASTER', 'FOUNDER / ROASTER') }}</span>
+                        <span class="font-bold text-[#121212]">Muhammad Fahad</span>
                     </div>
                     <div class="flex justify-between py-2 border-b border-neutral-100 text-xs">
-                        <span class="label-tiny text-neutral-400">{{ __trans('LOKASI', 'LOCATION') }}</span>
-                        <span class="font-bold text-[#121212]">{{ __trans('Kutorejo, Tuban, Jawa Timur', 'Kutorejo, Tuban, East Java') }}</span>
+                        <span class="label-tiny text-neutral-400">{{ __trans('SERTIFIKASI', 'CERTIFICATION') }}</span>
+                        <span class="font-bold text-[#121212]">SCA CSP Intermediate Barista & Roasting</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-neutral-100 text-xs">
+                        <span class="label-tiny text-neutral-400">{{ __trans('PRESTASI', 'ACCOLADES') }}</span>
+                        <span class="font-bold text-[#121212]">2nd Jogja Roasting FRCC '26 · 3rd Future of Milk Jatim</span>
                     </div>
                     <div class="flex justify-between py-2 text-xs">
-                        <span class="label-tiny text-neutral-400">{{ __trans('KURASI', 'CURATION') }}</span>
-                        <span class="font-bold text-[#121212]">Single Origin & Signature Blends</span>
+                        <span class="label-tiny text-neutral-400">{{ __trans('LOKASI', 'LOCATION') }}</span>
+                        <span class="font-bold text-[#121212]">{{ __trans('Kutorejo, Tuban, Jawa Timur', 'Kutorejo, Tuban, East Java') }}</span>
                     </div>
                 </div>
                 
