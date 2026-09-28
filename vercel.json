@@ -42,7 +42,7 @@
         }
     ],
     "env": {
-        "APP_KEY": "base64:uCQvO40vmdo6MdCvQi/WgEc+rhZVeaiOyz080qfePrc=",
+        "APP_KEY": "base64:TestingDummyKeyOnlyNotForProduction00000000=",
         "APP_ENV": "production",
         "APP_DEBUG": "false",
         "DB_CONNECTION": "sqlite",
