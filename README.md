@@ -77,6 +77,12 @@ Aplikasi ini sudah dioptimalkan untuk berjalan di platform cloud seperti Railway
 - Mengaktifkan pengalihan skema HTTPS (`forceScheme('https')`) secara otomatis ketika berada di lingkungan produksi (`production`) untuk menghindari masalah mixed content dan peringatan *"This form is not secure"*.
 - Mengonfigurasi trust proxies (`trustProxies(at: '*')`) agar Laravel mengenali header SSL/TLS termination yang diteruskan oleh load balancer Railway.
 
+## 📚 Dokumentasi Analisis & Perancangan
+Dokumen spesifikasi lengkap tersimpan di direktori [`docs/`](docs/):
+- **[Use Case Diagram & Description](docs/USE_CASE.md)** — Spesifikasi formal 11 use case alur pelanggan (Customer & Guest) beserta diagram interaksi UML.
+- **[Spesifikasi Alur Pelanggan & Bisnis](docs/SPESIFIKASI_ALUR_PELANGGAN.md)** — Rincian teknis aturan bisnis, batas pembayaran 60 menit, alokasi stok, dan integrasi kurir.
+- **[Product Requirement Document (PRD)](docs/PRD.md)** — Gambaran kebutuhan produk dan arsitektur sistem Toko Kopi Sembilan.
+
 ## 📐 Arsitektur & Desain
 Proyek ini mengikuti standar **SCA (Specialty Coffee Association)** dalam penyajian informasi produk, memastikan setiap detail teknis biji kopi tersampaikan dengan akurat kepada pelanggan.
 

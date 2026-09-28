@@ -21,7 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->validateCsrfTokens(except: [
             'api/shipping-cost',
             'api/webhooks/biteship',
+            'api/bot/*',
         ]);
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

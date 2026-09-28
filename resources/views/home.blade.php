@@ -398,7 +398,7 @@
                 </h2>
                 
                 <p class="text-neutral-600 text-sm leading-relaxed font-light">
-                    {{ __trans('Muhammad Fahad memulai Toko Kopi Sembilan dari kedai gerobak sederhana di Tuban pada 2021 yang buka mulai pukul 9 malam. Kini, ia mengelola fasilitas sangrai di Kutorejo dengan sertifikasi resmi SCA CSP Intermediate Barista & Roasting. Kualitas kurasi dan teknik sangrainya teruji lewat raihan Juara 2 di Jogja Coffee Roasting FRCC 2026 serta Juara 2 Future of Milk Competition.', 'Muhammad Fahad started Toko Kopi Sembilan from a roadside coffee cart in Tuban in 2021, brewing from 9 PM. Today, he runs the roasting facility in Kutorejo backed by official SCA CSP Intermediate Barista & Roasting credentials. His roast profiles and curation are backed by 2nd Place at Jogja Coffee Roasting FRCC 2026 and 2nd Place at Future of Milk Competition.') }}
+                    {{ __trans('Muhammad Fahad memulai Toko Kopi Sembilan dari kedai gerobak sederhana di Tuban pada 2021 yang buka mulai pukul 9 malam. Kini, ia mengelola fasilitas sangrai di Kutorejo dengan sertifikasi resmi SCA CSP Intermediate Barista & Roasting. Kualitas kurasi dan teknik sangrainya teruji lewat raihan Juara 2 di Jogja Coffee Roasting FRCC 2026 serta Juara 2 Future of Milk Competition 2025.', 'Muhammad Fahad started Toko Kopi Sembilan from a roadside coffee cart in Tuban in 2021, brewing from 9 PM. Today, he runs the roasting facility in Kutorejo backed by official SCA CSP Intermediate Barista & Roasting credentials. His roast profiles and curation are backed by 2nd Place at Jogja Coffee Roasting FRCC 2026 and 2nd Place at Future of Milk Competition 2025.') }}
                 </p>
                 
                 <!-- Specs Table -->
@@ -413,7 +413,7 @@
                     </div>
                     <div class="flex justify-between py-2 border-b border-neutral-100 text-xs">
                         <span class="label-tiny text-neutral-400">{{ __trans('PRESTASI', 'ACHIEVEMENTS') }}</span>
-                        <span class="font-bold text-[#121212]">2nd Jogja Roasting FRCC '26 · 2nd Future of Milk Competition</span>
+                        <span class="font-bold text-[#121212]">2nd Jogja Roasting FRCC '26 · 2nd Future of Milk Competition '25</span>
                     </div>
                     <div class="flex justify-between py-2 text-xs">
                         <span class="label-tiny text-neutral-400">{{ __trans('LOKASI', 'LOCATION') }}</span>

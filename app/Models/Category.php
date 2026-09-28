@@ -19,4 +19,14 @@ class Category extends Model
     {
         return $this->hasMany(Product::class);
     }
+
+    protected static function booted()
+    {
+        static::saved(function () {
+            \Illuminate\Support\Facades\Cache::forget('all_categories');
+        });
+        static::deleted(function () {
+            \Illuminate\Support\Facades\Cache::forget('all_categories');
+        });
+    }
 }

@@ -338,6 +338,45 @@ class OrderController extends Controller
                 Log::error('Mail Sending Failed: ' . $mailEx->getMessage());
             }
 
+            // Kirim notifikasi WhatsApp ke Owner Toko Kopi Sembilan
+            try {
+                $waGatewayUrl = env('WA_GATEWAY_URL', 'https://web-production-a534e.up.railway.app');
+                $waGatewaySecret = env('WA_GATEWAY_SECRET', 'kopi9_wa_secret_2026');
+                $rawOwnerPhone = env('WA_OWNER_PHONE', '628132869806');
+                $ownerPhones = array_filter(array_map('trim', explode(',', $rawOwnerPhone)));
+                if (empty($ownerPhones)) {
+                    $ownerPhones = ['628132869806'];
+                }
+
+                if ($waGatewayUrl && $waGatewaySecret) {
+                    $itemsText = collect($itemsToSave)->map(function ($it) {
+                        return "- {$it['quantity']}x {$it['product_name']}";
+                    })->implode("\n");
+
+                    $payloadData = [
+                        'transaction_id' => $order->transaction_id,
+                        'customer_name' => trim($order->first_name . ' ' . $order->last_name),
+                        'customer_phone' => $order->phone,
+                        'total_paid' => (float) $order->total_paid,
+                        'payment_method' => $order->payment_method,
+                        'courier_display' => $order->courier . ' (' . $order->shipping_service . ')',
+                        'items_list' => $itemsText ?: '- Produk Pesanan Kopi',
+                        'shipping_address' => $order->shipping_address . ', ' . $order->city,
+                    ];
+
+                    foreach ($ownerPhones as $phone) {
+                        \Illuminate\Support\Facades\Http::timeout(5)->withToken($waGatewaySecret)->post("{$waGatewayUrl}/send-template", [
+                            'type' => 'new_order_owner',
+                            'phone' => $phone,
+                            'data' => $payloadData,
+                        ]);
+                    }
+                }
+            } catch (\Exception $waEx) {
+                Log::warning('WhatsApp Notification Failed: ' . $waEx->getMessage());
+            }
+
+
             // Kembalikan respons redirect sukses ke halaman pembayaran
             return redirect()->route('order.payment', $order->uuid)
                 ->with('checkout_success', 'Pesanan Anda berhasil dikonfirmasi.');

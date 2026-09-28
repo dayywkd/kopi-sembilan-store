@@ -200,3 +200,12 @@ Route::get('/fix-storage', function () {
     ]);
 });
 
+// API WhatsApp Bot Assistant (Toko Kopi Sembilan)
+Route::prefix('api/bot')->group(function () {
+    Route::post('/products', [\App\Http\Controllers\Api\BotApiController::class, 'createProduct']);
+    Route::get('/orders', [\App\Http\Controllers\Api\BotApiController::class, 'getRecentOrders']);
+    Route::get('/products', [\App\Http\Controllers\Api\BotApiController::class, 'getProductsStock']);
+    Route::post('/products/update', [\App\Http\Controllers\Api\BotApiController::class, 'updateProductQuick']);
+});
+
+
