@@ -2,7 +2,7 @@
 
 Toko Kopi Sembilan adalah platform e-commerce premium yang dikembangkan khusus untuk roastery kopi spesialis yang berbasis di Tuban, Indonesia. Platform ini dirancang dengan estetika ultra-minimalist dark mode untuk memberikan pengalaman belanja yang eksklusif dan profesional bagi para penikmat kopi.
 
-🔗 **Live Demo:** [Toko Kopi Sembilan Store](https://kopi-sembilan-store-production.up.railway.app/)
+🔗 **Live Website:** [Toko Kopi Sembilan Store](https://tokokopisembilan.com)
 
 ## 🚀 Teknologi yang Digunakan
 
