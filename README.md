@@ -72,10 +72,17 @@ Toko Kopi Sembilan adalah platform e-commerce premium yang dikembangkan khusus u
    php artisan serve
    ```
 
-## ☁️ Deployment (Railway)
-Aplikasi ini sudah dioptimalkan untuk berjalan di platform cloud seperti Railway dengan penyesuaian:
-- Mengaktifkan pengalihan skema HTTPS (`forceScheme('https')`) secara otomatis ketika berada di lingkungan produksi (`production`) untuk menghindari masalah mixed content dan peringatan *"This form is not secure"*.
-- Mengonfigurasi trust proxies (`trustProxies(at: '*')`) agar Laravel mengenali header SSL/TLS termination yang diteruskan oleh load balancer Railway.
+## ☁️ Deployment & Produksi (Hostinger)
+
+Aplikasi ini telah di-deploy dan berjalan aktif secara *live* di **Hostinger** pada domain resmi:
+🔗 **[tokokopisembilan.com](https://tokokopisembilan.com)**
+
+### Konfigurasi Lingkungan Produksi di Hostinger:
+- **Web Server & Document Root:** Menggunakan server Apache/LiteSpeed Hostinger dengan pengalihan direktori root ke folder `/public` melalui konfigurasi `.htaccess`.
+- **Keamanan SSL/HTTPS:** Enkripsi sertifikat SSL aktif serta pengalihan skema aman (`forceScheme('https')`) di Laravel untuk menjamin seluruh data transaksi dan checkout terlindungi.
+- **Database MySQL:** Terhubung ke basis data MySQL produksi Hostinger dengan pengelolaan via phpMyAdmin dan migrasi tabel terstruktur.
+- **Manajemen Aset & Berkas:** Pemetaan penyimpanan publik (`public/storage`) untuk galeri produk biji kopi dan unggahan bukti transfer pembayaran.
+- **Optimasi Performa:** Menjalankan caching konfigurasi, route, dan view (`php artisan config:cache`, `route:cache`, `view:cache`) untuk kecepatan akses pelanggan maksimal.
 
 ## 📚 Dokumentasi Analisis & Perancangan
 Dokumen spesifikasi lengkap tersimpan di direktori [`docs/`](docs/):
