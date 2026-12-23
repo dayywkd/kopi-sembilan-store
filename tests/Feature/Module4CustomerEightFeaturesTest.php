@@ -6,7 +6,9 @@ use App\Mail\OrderCreated;
 use App\Mail\OrderStatusChanged;
 use App\Models\Category;
 use App\Models\Coupon;
+use App\Models\Courier;
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -24,10 +26,11 @@ use Tests\TestCase;
  * Toko Kopi Sembilan Store (sinkron dengan Modul 1, 2, dan 3).
  *
  * Justifikasi Integration Testing (sesuai Modul 4 hal. 35):
- * Fitur autentikasi, katalog, keranjang, checkout, dan unggah bukti bayar diimplementasikan
- * langsung di Controller Laravel yang tightly coupled dengan FormRequest, Session, Guard Auth,
- * Eloquent/SQLite, Storage, dan Mail Facade sehingga pengujian paling akurat melalui
- * HTTP Integration Test dengan pola Arrange-Act-Assert (AAA) dan isolasi Test Double.
+ * Fitur autentikasi, katalog, keranjang/checkout, ongkir otomatis, unggah bukti bayar, dan
+ * pelacakan status pesanan diimplementasikan langsung di Controller Laravel yang tightly coupled
+ * dengan FormRequest, Session, Guard Auth, Eloquent/SQLite, Storage, dan Mail Facade sehingga
+ * pengujian paling akurat melalui HTTP Integration Test dengan pola Arrange-Act-Assert (AAA)
+ * dan isolasi Test Double.
  */
 class Module4CustomerEightFeaturesTest extends TestCase
 {
@@ -303,7 +306,7 @@ class Module4CustomerEightFeaturesTest extends TestCase
     }
 
     // =========================================================================
-    // FITUR 4: MENELUSURI & FILTER KATALOG PRODUK (ProductController)
+    // FITUR 4: KATALOG DAN FILTER PRODUK (ProductController::index & storeReview)
     // =========================================================================
 
     public function test_f4_catalog_filters_by_category_search_weight_and_sort(): void
@@ -396,7 +399,7 @@ class Module4CustomerEightFeaturesTest extends TestCase
     }
 
     // =========================================================================
-    // FITUR 5: KUSTOMISASI VARIAN & TAMBAH KE KERANJANG (Product & CartController)
+    // FITUR 5: KERANJANG DAN CHECKOUT (Product, CartController & OrderController::process)
     // =========================================================================
 
     public function test_f5_product_saving_hook_normalizes_variant_prices_and_negative_stock(): void
@@ -493,11 +496,7 @@ class Module4CustomerEightFeaturesTest extends TestCase
         $this->assertDatabaseCount('cart_items', 0);
     }
 
-    // =========================================================================
-    // FITUR 6: PENGELOLAAN KERANJANG BELANJA (CartController::update/destroy/sync)
-    // =========================================================================
-
-    public function test_f6_cart_update_changes_quantity_and_zero_removes_item(): void
+    public function test_f5_cart_update_changes_quantity_and_zero_removes_item(): void
     {
         // Arrange
         $user = User::factory()->create();
@@ -530,7 +529,7 @@ class Module4CustomerEightFeaturesTest extends TestCase
         $this->assertDatabaseCount('cart_items', 0);
     }
 
-    public function test_f6_cart_destroy_and_sync_manage_items_cleanly(): void
+    public function test_f5_cart_destroy_and_sync_manage_items_cleanly(): void
     {
         // Arrange
         $user = User::factory()->create();
@@ -574,11 +573,7 @@ class Module4CustomerEightFeaturesTest extends TestCase
         $this->assertSame(2, $syncResponse->json('cart.0.quantity'));
     }
 
-    // =========================================================================
-    // FITUR 7: CHECKOUT PESANAN & EKSPEDISI (OrderController::process + CheckoutRequest)
-    // =========================================================================
-
-    public function test_f7_checkout_pickup_with_coupon_creates_order_reduces_stock_and_uses_mail_fake_and_http_stub(): void
+    public function test_f5_checkout_pickup_with_coupon_creates_order_reduces_stock_and_uses_mail_fake_and_http_stub(): void
     {
         // Arrange: Test Double Fake (Mail) + Stub (Http cegah call ke WhatsApp gateway luar)
         Mail::fake();
@@ -637,7 +632,7 @@ class Module4CustomerEightFeaturesTest extends TestCase
         Mail::assertSent(OrderCreated::class);
     }
 
-    public function test_f7_checkout_rejects_invalid_phone_format_and_disabled_qris_payment(): void
+    public function test_f5_checkout_rejects_invalid_phone_format_and_disabled_qris_payment(): void
     {
         // Arrange
         $invalidPayload = [
@@ -660,10 +655,199 @@ class Module4CustomerEightFeaturesTest extends TestCase
     }
 
     // =========================================================================
-    // FITUR 8: PEMBAYARAN & UNGGAH BUKTI TRANSFER (OrderController::payment & uploadPaymentProof)
+    // FITUR 6: PERHITUNGAN ONGKIR OTOMATIS (OrderController::searchAreas & calculateShipping)
     // =========================================================================
 
-    public function test_f8_upload_valid_payment_proof_uses_storage_fake_and_mail_fake(): void
+    public function test_f6_search_areas_handles_short_query_mock_mode_and_biteship_http_stub(): void
+    {
+        // Arrange: Test Double Stub untuk API pencarian wilayah Biteship
+        config([
+            'services.biteship.mock' => false,
+            'services.biteship.api_key' => 'test-key',
+            'services.biteship.base_url' => 'https://api.biteship.com/v1',
+        ]);
+        Http::fake([
+            'https://api.biteship.com/v1/maps/areas*' => Http::response([
+                'areas' => [
+                    [
+                        'id' => 'ID-JA-ML-KL',
+                        'name' => 'Lowokwaru, Malang, Jawa Timur. 65141',
+                        'postal_code' => '65141',
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        // Act (Kasus 1: query < 3 karakter mengembalikan areas kosong tanpa HTTP call)
+        $shortResponse = $this->getJson('/api/biteship/search-areas?input=ab');
+
+        // Assert (Kasus 1)
+        $shortResponse->assertOk()
+            ->assertJson([
+                'success' => true,
+                'areas' => [],
+            ]);
+
+        // Act (Kasus 2: mode mock mengembalikan area Tuban kode pos 62311)
+        config(['services.biteship.mock' => true]);
+        $mockResponse = $this->getJson('/api/biteship/search-areas?input=Tuban');
+
+        // Assert (Kasus 2)
+        $mockResponse->assertOk()
+            ->assertJson([
+                'success' => true,
+            ]);
+        $this->assertNotEmpty($mockResponse->json('areas'));
+        $this->assertSame('62311', $mockResponse->json('areas.0.postal_code'));
+
+        // Act (Kasus 3: mode API dengan Stub Http::fake)
+        config(['services.biteship.mock' => false]);
+        $stubResponse = $this->getJson('/api/biteship/search-areas?input=Malang');
+
+        // Assert (Kasus 3)
+        $stubResponse->assertOk()
+            ->assertJson([
+                'success' => true,
+            ]);
+        $this->assertSame('65141', $stubResponse->json('areas.0.postal_code'));
+    }
+
+    public function test_f6_calculate_shipping_computes_weight_via_biteship_http_stub_and_mock_mode(): void
+    {
+        // Arrange: Produk 250gr x 2 (500gr), kurir aktif JNE, dan Stub API tarif Biteship
+        $cat = $this->createCategory();
+        $product = $this->createProduct($cat, [
+            'name' => 'Toraja Kalosi',
+            'price' => 85000,
+            'sizes' => [['size' => '250gr', 'price' => 85000]],
+        ]);
+        Courier::create([
+            'code' => 'jne',
+            'name' => 'JNE',
+            'is_active' => true,
+        ]);
+
+        $cartData = json_encode([
+            [
+                'id' => $product->id,
+                'name' => $product->name,
+                'grind_size' => '250gr',
+                'quantity' => 2,
+                'price' => 85000,
+            ],
+        ]);
+
+        config([
+            'services.biteship.mock' => false,
+            'services.biteship.api_key' => 'test-key',
+            'services.biteship.base_url' => 'https://api.biteship.com/v1',
+        ]);
+        Http::fake([
+            'https://api.biteship.com/v1/rates/couriers' => Http::response([
+                'pricing' => [
+                    [
+                        'courier_code' => 'jne',
+                        'courier_service_code' => 'reg',
+                        'courier_service_name' => 'Reguler',
+                        'price' => 18000,
+                        'duration' => '2 - 3 days',
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        // Act (Kasus 1: mode API Biteship via Stub Http::fake)
+        $stubResponse = $this->postJson('/api/shipping-cost', [
+            'destination_postal_code' => '65141',
+            'cart_data' => $cartData,
+        ]);
+
+        // Assert (Kasus 1)
+        $stubResponse->assertOk()
+            ->assertJson(['success' => true]);
+        $this->assertSame('jne', $stubResponse->json('rates.0.courier'));
+        $this->assertSame('reg', $stubResponse->json('rates.0.service'));
+        $this->assertEquals(18000, $stubResponse->json('rates.0.cost'));
+        Http::assertSent(function ($request) {
+            return $request->url() === 'https://api.biteship.com/v1/rates/couriers'
+                && ($request['destination_postal_code'] ?? null) === 65141
+                && ($request['items'][0]['weight'] ?? null) === 250
+                && ($request['items'][0]['quantity'] ?? null) === 2;
+        });
+
+        // Act (Kasus 2: mode mock)
+        config(['services.biteship.mock' => true]);
+        $mockResponse = $this->postJson('/api/shipping-cost', [
+            'destination_postal_code' => '65141',
+            'cart_data' => $cartData,
+        ]);
+
+        // Assert (Kasus 2)
+        $mockResponse->assertOk()
+            ->assertJson(['success' => true]);
+        $this->assertNotEmpty($mockResponse->json('rates'));
+        $this->assertSame('jne', $mockResponse->json('rates.0.courier'));
+    }
+
+    public function test_f6_calculate_shipping_handles_missing_postal_code_and_no_courier_error_40001010(): void
+    {
+        // Arrange
+        $cat = $this->createCategory();
+        $product = $this->createProduct($cat);
+        $cartData = json_encode([
+            [
+                'id' => $product->id,
+                'name' => $product->name,
+                'grind_size' => '250gr',
+                'quantity' => 1,
+                'price' => 85000,
+            ],
+        ]);
+        config([
+            'services.biteship.mock' => false,
+            'services.biteship.api_key' => 'test-key',
+            'services.biteship.base_url' => 'https://api.biteship.com/v1',
+        ]);
+        Http::fake([
+            'https://api.biteship.com/v1/rates/couriers' => Http::response([
+                'success' => false,
+                'code' => 40001010,
+                'error' => 'No courier available',
+            ], 400),
+        ]);
+
+        // Act (Kasus 1: kode pos tujuan kosong)
+        $missingPostalResponse = $this->postJson('/api/shipping-cost', [
+            'destination_postal_code' => '',
+            'biteship_area_id' => '',
+            'cart_data' => $cartData,
+        ]);
+
+        // Assert (Kasus 1)
+        $missingPostalResponse->assertOk()
+            ->assertJson(['success' => false]);
+        $this->assertStringContainsString('Kode pos tujuan belum diisi', (string) $missingPostalResponse->json('message'));
+
+        // Act (Kasus 2: Biteship mengembalikan kode error 40001010)
+        $noCourierResponse = $this->postJson('/api/shipping-cost', [
+            'destination_postal_code' => '99999',
+            'cart_data' => $cartData,
+        ]);
+
+        // Assert (Kasus 2)
+        $noCourierResponse->assertOk()
+            ->assertJson([
+                'success' => false,
+                'code' => 40001010,
+            ]);
+        $this->assertStringContainsString('Tidak ada kurir yang tersedia', (string) $noCourierResponse->json('message'));
+    }
+
+    // =========================================================================
+    // FITUR 7: UNGGAH BUKTI PEMBAYARAN (OrderController::payment & uploadPaymentProof)
+    // =========================================================================
+
+    public function test_f7_upload_valid_payment_proof_uses_storage_fake_and_mail_fake(): void
     {
         // Arrange: Test Double Fake untuk disk public & Mail Facade
         Storage::fake('public');
@@ -688,7 +872,7 @@ class Module4CustomerEightFeaturesTest extends TestCase
         Mail::assertSent(OrderStatusChanged::class);
     }
 
-    public function test_f8_upload_payment_proof_rejects_invalid_mime_and_processed_order(): void
+    public function test_f7_upload_payment_proof_rejects_invalid_mime_and_processed_order(): void
     {
         // Arrange
         Storage::fake('public');
@@ -720,5 +904,189 @@ class Module4CustomerEightFeaturesTest extends TestCase
         $paidOrderResponse->assertRedirect(route('order.payment', $paidOrder->uuid));
         $paidOrderResponse->assertSessionHasErrors('payment_proof');
         $this->assertNull($paidOrder->fresh()->payment_proof_path);
+    }
+
+    // =========================================================================
+    // FITUR 8: PELACAKAN STATUS PESANAN (OrderController::findOrder, tracking, statusJson, confirmDelivery & downloadInvoice)
+    // =========================================================================
+
+    public function test_f8_tracking_lookup_matches_email_or_normalized_phone_and_rejects_mismatch(): void
+    {
+        // Arrange
+        $order = $this->createOrder([
+            'transaction_id' => 'KS9-880011',
+            'email' => 'lacak@kopisembilan.com',
+            'phone' => '081299887766',
+        ]);
+
+        // Act
+        $formResponse = $this->get(route('order.tracking.form'));
+        $phoneLookupResponse = $this->post(route('order.tracking.search'), [
+            'transaction_id' => 'ks9-880011',
+            'email_or_phone' => '6281299887766',
+        ]);
+        $emailLookupResponse = $this->post(route('order.tracking.search'), [
+            'transaction_id' => 'KS9-880011',
+            'email_or_phone' => 'lacak@kopisembilan.com',
+        ]);
+        $mismatchResponse = $this->from(route('order.tracking.form'))->post(route('order.tracking.search'), [
+            'transaction_id' => 'KS9-880011',
+            'email_or_phone' => 'salah@kopisembilan.com',
+        ]);
+
+        // Assert
+        $formResponse->assertOk();
+        $phoneLookupResponse->assertRedirect(route('order.tracking', $order->uuid));
+        $emailLookupResponse->assertRedirect(route('order.tracking', $order->uuid));
+        $mismatchResponse->assertRedirect(route('order.tracking.form'));
+        $mismatchResponse->assertSessionHasErrors('tracking_error');
+    }
+
+    public function test_f8_tracking_page_syncs_biteship_history_via_http_stub_and_skips_pickup(): void
+    {
+        // Arrange: Test Double Stub untuk API tracking Biteship
+        config([
+            'services.biteship.mock' => false,
+            'services.biteship.api_key' => 'test-key',
+            'services.biteship.base_url' => 'https://api.biteship.com/v1',
+        ]);
+        Http::fake([
+            'https://api.biteship.com/v1/trackings/WYB-TKS-999/couriers/jne' => Http::response([
+                'history' => [
+                    [
+                        'updated_at' => '2026-12-20T10:00:00+07:00',
+                        'status' => 'picked',
+                        'note' => 'Paket dijemput kurir Tuban',
+                    ],
+                    [
+                        'updated_at' => '2026-12-21T08:30:00+07:00',
+                        'status' => 'dropping_off',
+                        'note' => 'Paket menuju alamat tujuan',
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $shippedOrder = $this->createOrder([
+            'transaction_id' => 'KS9-TRK001',
+            'courier' => 'JNE',
+            'shipping_service' => 'REG',
+            'shipping_address' => 'Jl. Basuki Rahmat No. 9, Tuban',
+            'tracking_number' => 'WYB-TKS-999',
+            'status' => 'Shipped',
+        ]);
+        $pickupOrder = $this->createOrder([
+            'transaction_id' => 'KS9-PCK001',
+            'courier' => 'pickup',
+            'shipping_service' => 'pickup',
+            'shipping_address' => 'Ambil di Toko (Local Pickup)',
+            'tracking_number' => null,
+            'status' => 'Packing',
+        ]);
+
+        // Act
+        $trackingResponse = $this->get(route('order.tracking', $shippedOrder->uuid) . '?refresh=1');
+        $pickupResponse = $this->get(route('order.tracking', $pickupOrder->uuid) . '?refresh=1');
+
+        // Assert
+        $trackingResponse->assertOk()->assertSee('KS9-TRK001');
+        $freshShipped = $shippedOrder->fresh();
+        $this->assertCount(2, $freshShipped->tracking_events);
+        $this->assertNotNull($freshShipped->tracking_synced_at);
+
+        $pickupResponse->assertOk()->assertSee('KS9-PCK001');
+        $this->assertNull($pickupOrder->fresh()->tracking_events);
+        Http::assertSentCount(1);
+    }
+
+    public function test_f8_status_json_maps_five_stages_and_confirm_delivery_transitions_shipped_to_delivered(): void
+    {
+        // Arrange: Mail::fake mencegah kirim email sungguhan dari hook Order::updated
+        Mail::fake();
+        $shippedOrder = $this->createOrder([
+            'transaction_id' => 'KS9-SHP001',
+            'status' => 'Shipped',
+            'courier' => 'JNE',
+            'shipping_address' => 'Jl. Veteran Tuban',
+        ]);
+        $paidOrder = $this->createOrder([
+            'transaction_id' => 'KS9-PID001',
+            'status' => 'Paid',
+        ]);
+
+        // Act (Tahap 1: Cek mapping JSON 5 tahap & 404 untuk UUID tidak dikenal)
+        $paidJson = $this->getJson(route('order.status.json', $paidOrder->uuid));
+        $shippedJson = $this->getJson(route('order.status.json', $shippedOrder->uuid));
+        $notFoundJson = $this->getJson(route('order.status.json', '00000000-0000-0000-0000-000000000000'));
+
+        // Assert (Tahap 1)
+        $paidJson->assertOk()->assertJson([
+            'status' => 'Paid',
+            'current_idx' => 1,
+            'is_completed' => false,
+        ]);
+        $shippedJson->assertOk()->assertJson([
+            'status' => 'Shipped',
+            'current_idx' => 3,
+            'is_completed' => false,
+        ]);
+        $notFoundJson->assertNotFound();
+
+        // Act (Tahap 2: Konfirmasi terima pesanan Shipped -> Delivered)
+        $confirmOk = $this->from(route('order.tracking', $shippedOrder->uuid))
+            ->post(route('order.confirm_delivery', $shippedOrder->uuid));
+
+        // Assert (Tahap 2 — periksa session confirmOk sebelum request berikutnya)
+        $confirmOk->assertRedirect(route('order.tracking', $shippedOrder->uuid));
+        $confirmOk->assertSessionHas('confirm_success');
+        $this->assertSame('Delivered', (string) $shippedOrder->fresh()->status);
+        Mail::assertSent(OrderStatusChanged::class);
+
+        $deliveredJson = $this->getJson(route('order.status.json', $shippedOrder->uuid));
+        $deliveredJson->assertOk()->assertJson([
+            'status' => 'Delivered',
+            'current_idx' => 4,
+            'is_completed' => true,
+        ]);
+
+        // Act & Assert (Tahap 3: Tolak konfirmasi terima pada pesanan non-Shipped)
+        $confirmRejected = $this->from(route('order.tracking', $paidOrder->uuid))
+            ->post(route('order.confirm_delivery', $paidOrder->uuid));
+        $confirmRejected->assertRedirect(route('order.tracking', $paidOrder->uuid));
+        $confirmRejected->assertSessionHasErrors('error');
+        $this->assertSame('Paid', (string) $paidOrder->fresh()->status);
+    }
+
+    public function test_f8_download_invoice_returns_html_preview_and_pdf_attachment(): void
+    {
+        // Arrange
+        $cat = $this->createCategory();
+        $product = $this->createProduct($cat, ['name' => 'Gayo Natural Invoice']);
+        $order = $this->createOrder([
+            'transaction_id' => 'KS9-INV001',
+            'subtotal' => 85000,
+            'total_paid' => 85000,
+        ]);
+        OrderItem::create([
+            'order_id' => $order->id,
+            'product_id' => $product->id,
+            'product_name' => $product->name,
+            'grind_size' => '250gr',
+            'quantity' => 1,
+            'price' => 85000,
+        ]);
+
+        // Act
+        $htmlResponse = $this->get(route('order.invoice.download', $order->uuid) . '?view=1');
+        $pdfResponse = $this->get(route('order.invoice.download', $order->uuid));
+
+        // Assert
+        $htmlResponse->assertOk()
+            ->assertSee('KS9-INV001')
+            ->assertSee('Toko Kopi Sembilan');
+        $pdfResponse->assertOk();
+        $this->assertStringContainsString('application/pdf', (string) $pdfResponse->headers->get('content-type'));
+        $this->assertStringContainsString('invoice-ks9-inv001.pdf', (string) $pdfResponse->headers->get('content-disposition'));
+        $this->assertStringStartsWith('%PDF', (string) $pdfResponse->getContent());
     }
 }
